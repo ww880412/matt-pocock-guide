@@ -8,6 +8,8 @@ Bring engineering methods, task state, and key decisions into Codex, Claude Code
 
 [简体中文](README.md) · **English**
 
+Start a route and give it a task in one command, such as `$matt-pocock hard-bug Fix the lost selection after switching directories`. The new skills scaffold exercises, prepare Claude handoffs and configure Git checks. Installation does not dispatch a task or enable Git checks.
+
 [Website](https://ww880412.github.io/matt-pocock-guide/index.en.html) · [Architecture](https://ww880412.github.io/matt-pocock-guide/architecture.en.html) · [User guide](https://ww880412.github.io/matt-pocock-guide/guide.en.html) · [Download for Codex](https://ww880412.github.io/matt-pocock-guide/downloads/matt-pocock-codex.zip) · [Download for Devin](https://ww880412.github.io/matt-pocock-guide/downloads/matt-pocock-devin.zip) · [Download for Claude Code](https://ww880412.github.io/matt-pocock-guide/downloads/matt-pocock-claude.zip)
 
 </div>
@@ -26,7 +28,7 @@ Discuss → Specify → Break down tasks → Implement & verify → Review
 | What you need | What Matt provides |
 | --- | --- |
 | Take an idea through implementation | Five engineering routes connecting discussion, specifications, tasks, implementation, and review |
-| Perform one focused action | 41 released Codex capabilities, with direct invocation and task-based recommendations |
+| Perform one focused action | 44 released Codex capabilities, with direct invocation and task-based recommendations |
 | Resume a long task | Session events, source verification, and recovery rules that distinguish active and terminal states |
 | Get a human decision when needed | Native question association and answer provenance checks; no model-supplied answers |
 | Preserve the method's context | Declared procedures and supporting resources, loaded and checked against fixed versions |
@@ -45,9 +47,9 @@ The [architecture page](https://ww880412.github.io/matt-pocock-guide/architectur
 
 | Host | Current status | Availability and limits |
 | --- | --- | --- |
-| Codex | Released native.33 with 41 capabilities | Public ZIP below; includes implement-spec, retro, and full capability consultation; three-option questions are selected on one card, then confirmed |
-| Devin CLI | Released `0.1.12+devin.20261212` with 41 capabilities and full capability consultation | [Separate ZIP](https://ww880412.github.io/matt-pocock-guide/downloads/matt-pocock-devin.zip); interactive questions require TTY; question interaction unchanged in this release |
-| Claude Code | Released `0.1.11` with 41 capabilities | [Separate ZIP](https://ww880412.github.io/matt-pocock-guide/downloads/matt-pocock-claude.zip); historical package 0.1.0 passed 13 functional host cases on 2.1.284. Default-profile model business calls remain unverified (the existing record is BLOCKED_AUTH); human use and business outcomes remain unverified |
+| Codex | Released native.34 with 44 capabilities | Public ZIP below; includes implement-spec, retro, and full capability consultation; three-option questions are selected on one card, then confirmed |
+| Devin CLI | Released `0.1.13+devin.20261212` with 44 capabilities and full capability consultation | [Separate ZIP](https://ww880412.github.io/matt-pocock-guide/downloads/matt-pocock-devin.zip); interactive questions require TTY |
+| Claude Code | Released `0.1.12` with 44 capabilities | [Separate ZIP](https://ww880412.github.io/matt-pocock-guide/downloads/matt-pocock-claude.zip); historical package 0.1.0 passed 13 functional host cases on 2.1.284. Default-profile model business calls remain unverified (the existing record is BLOCKED_AUTH); human use and business outcomes remain unverified |
 
 The tested Devin ACP/print modes have no answer channel: questions are automatically cancelled without a business answer. Local TTY flows and bounded recovery at precise commit boundaries have been verified. The first automatic replay can fail trusted-session validation; a new call recovers the result without duplicate receipts. Cross-device identity and human acceptance remain unverified. See [host support](https://ww880412.github.io/matt-pocock-guide/guide.en.html#hosts).
 
@@ -81,10 +83,10 @@ Earlier verification of three-option questions — 857/857 component checks and 
 
 | Area | Status as of October 24, 2026 |
 | --- | --- |
-| Public download | Codex `0.1.0-native.33+codex.20261212003000`, with 41 capabilities |
+| Public download | Codex `0.1.0-native.34+codex.20261212060000`, with 44 capabilities |
 | Fixed in this release | Fixed a menu issue where selecting More options could leave you on the same page when Codex formatted the request differently. |
-| Devin CLI | `0.1.12+devin.20261212` published separately, with 41 capabilities; local TTY and bounded recovery evidence is historical, and question interaction is unchanged |
-| Claude Code | `0.1.11` published separately; tool calls, resource delivery and recovery of package 0.1.0 on 2.1.284 are historical evidence. Default-profile model business calls remain unverified (the existing record is BLOCKED_AUTH). Human questions, hot reload and new-capability business outcomes remain unverified |
+| Devin CLI | `0.1.13+devin.20261212` published separately, with 44 capabilities; local TTY and bounded recovery evidence is historical |
+| Claude Code | `0.1.12` published separately; tool calls, resource delivery and recovery of package 0.1.0 on 2.1.284 are historical evidence. Default-profile model business calls remain unverified (the existing record is BLOCKED_AUTH). Human questions, hot reload and new-capability business outcomes remain unverified |
 | Codex native questions | Limited human observation for synchronous input; the new two-step confirmation is validated only with a synthetic client; asynchronous cards still have host limitations after a turn ends |
 | General-purpose SDK | Task State SDK 0.5.2 embedded; RAC remains on its component-accepted 0.4.1 snapshot |
 
