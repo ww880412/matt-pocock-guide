@@ -33,21 +33,21 @@
       <h1>从一个想法开始</h1>
       <p class="intro">先完成安装，再用“给任务列表增加标签筛选”走一遍：你提出目标与边界，agent 按进展推进，需要你决定时回到对话。</p>
       <p class="guide-shortcuts">已经安装？<a href="#start">直接开始第一个任务</a> · <a href="#reference">查命令</a> · <a href="#updates">查看升级说明</a></p>
-      <div class="article-meta"><span>已发布：Codex Desktop · native.34</span><span>更新：2026-12-12</span></div>
+      <div class="article-meta"><span>已发布：Codex Desktop · native.35</span><span>更新：2026-12-12</span></div>
 
-      <p class="section-note">安装与日常操作适用于 Codex native.34 的 44 项能力；整规格实施与只读复盘的用法见<a href="#upstream-candidate">新增能力说明</a>。</p>
+      <p class="section-note">安装与日常操作适用于 Codex native.35 的 44 项能力；整规格实施与只读复盘的用法见<a href="#upstream-candidate">新增能力说明</a>。</p>
 
       <section id="hosts"><h2>先确认宿主与可获取的版本</h2>
-        <p>同一套任务核心已适配 Codex、Claude Code 和 Devin CLI。当前公开下载分别是 <strong>Codex native.34 · 44 项能力</strong>、<strong>Devin 0.1.13+devin.20261212 · 44 项能力</strong>和 <strong>Claude Code 0.1.12 · 44 项能力</strong>。以下 Codex 操作说明不自动适用于其他宿主。</p>
+        <p>同一套任务核心已适配 Codex、Claude Code 和 Devin CLI。当前公开下载分别是 <strong>Codex native.35 · 44 项能力</strong>、<strong>Devin 0.1.14+devin.20261212 · 44 项能力</strong>和 <strong>Claude Code 0.1.13 · 44 项能力</strong>。以下 Codex 操作说明不自动适用于其他宿主。</p>
         <h3 id="devin">Devin CLI：独立安装包，使用 TTY 交互</h3>
         <p>真实 Devin CLI 中已验证工作流、菜单、选项作答、自定义输入、Esc 后恢复、可选题、超时与会话恢复。随后对子目录启动和省略问答默认字段的两项修复完成定向复验。</p>
         <p><strong>交互问答使用 TTY 终端。</strong>已测 ACP/print 路径没有作答通道，原生问题会自动取消且没有业务答案，不能用于交互验收。限定真实宿主场景已覆盖压缩后正文重投、残留锁自动恢复，以及答案提交两个精确边界的中断恢复；首次自动重放可能被可信会话校验拒绝，新一次调用可以恢复结果，回执没有重复。跨设备身份与真人交互仍未验证，现有样本不代表所有恢复路径通过。</p>
-        <p><a href="https://ww880412.github.io/matt-pocock-guide/downloads/matt-pocock-devin.zip" download="matt-pocock-devin.zip">下载 Devin 0.1.13+devin.20261212 · ZIP</a>，解压到稳定目录，按包内 README 核对校验值、MCP 和 hooks 后安装。新版包含 44 项能力、implement-spec / retro 与完整 ask-matt 能力咨询；从旧本地候选升级时，先保存原 source 路径和会话状态，不覆盖用户修改。</p>
+        <p><a href="https://ww880412.github.io/matt-pocock-guide/downloads/matt-pocock-devin.zip" download="matt-pocock-devin.zip">下载 Devin 0.1.14+devin.20261212 · ZIP</a>，解压到稳定目录，按包内 README 核对校验值、MCP 和 hooks 后安装。新版包含 44 项能力、implement-spec / retro 与完整 ask-matt 能力咨询；从旧本地候选升级时，先保存原 source 路径和会话状态，不覆盖用户修改。</p>
         <pre><code>devin plugins info matt-pocock
 devin plugins install --local /absolute/path/matt-pocock-devin/plugins/matt-pocock</code></pre>
         <p>安装时按宿主提示完成信任确认，再在新的 Devin TTY 会话中使用 <code>/matt-pocock:matt-pocock</code>。已有任务不会自动切换到新包；随包指南保留构建时的快照，最新分发状态以本网站为准。</p>
-        <h3 id="claude">Claude Code：0.1.12 独立安装包</h3>
-        <p><a href="https://ww880412.github.io/matt-pocock-guide/downloads/matt-pocock-claude.zip" download="matt-pocock-claude.zip">下载 Claude Code 0.1.12 · ZIP</a>，解压到稳定目录，按包内 README 与 SHA256SUMS 核对文件。包内不含账号或用户配置，使用你已有的 Claude 登录。</p>
+        <h3 id="claude">Claude Code：0.1.13 独立安装包</h3>
+        <p><a href="https://ww880412.github.io/matt-pocock-guide/downloads/matt-pocock-claude.zip" download="matt-pocock-claude.zip">下载 Claude Code 0.1.13 · ZIP</a>，解压到稳定目录，按包内 README 与 SHA256SUMS 核对文件。包内不含账号或用户配置，使用你已有的 Claude 登录。</p>
         <pre><code>claude --plugin-dir /absolute/path/matt-pocock-claude/plugins/matt-pocock</code></pre>
         <p>按宿主提示确认信任，在新会话中使用 <code>/matt-pocock:matt-pocock</code>。从旧候选升级时保留旧包与会话状态，不覆盖用户修改；已有会话不会自动热更新。</p>
         <p>历史插件 0.1.0 已在 Claude Code 2.1.284 验证工具声明、路线与阶段、正文及参考资料加载、恢复和结束等13项功能；ask描述完整下发。既有默认 profile 模型调用记录为 BLOCKED_AUTH，未新增该层验收。真人问答体验、其他宿主版本、热加载，以及 implement-spec / retro 的实际业务效果仍未验证。</p>
@@ -268,11 +268,11 @@ codex plugin add matt-pocock@matt-pocock-team</code></pre></div>
 
       <section id="updates"><h2>本版变化与升级</h2>
         <div class="release-current">
-          <p class="release-meta"><span class="release-flag-tag">当前版本</span><span>2026-12-12 · Codex native.34 / Claude Code 0.1.12 / Devin 0.1.13+devin.20261212</span></p>
-          <h3>指定路线时可以直接带上任务</h3>
-          <p><code>$matt-pocock hard-bug 修复切换目录后丢失选择的问题</code></p>
-          <p>同一任务返回已读阶段时减少重复正文，恢复时补回本阶段选读的资料。</p>
-          <p>修复普通选项被误当成自由输入的问题，移除无法打开的自引用。新增练习生成、Claude 后台交接和 Git 操作拦截配置。</p>
+          <p class="release-meta"><span class="release-flag-tag">当前版本</span><span>2026-12-12 · Codex native.35 / Claude Code 0.1.13 / Devin 0.1.14+devin.20261212</span></p>
+          <h3>追加的任务也要核对后才能完成</h3>
+          <p>切换路线时补充的新任务会保留。即使之前的工作已经做完，也要逐项核对新增要求。</p>
+          <p>关掉问题后，如果会话暂时被占用，插件会在解锁后自动清理待答标记。</p>
+          <p>恢复对话时补发缺少的资料。回到较早记录时，保留当前任务的新增要求和完成或取消状态。</p>
         </div>
 
         <h3 id="upgrade">如何更新</h3>
@@ -285,6 +285,13 @@ codex plugin add matt-pocock@matt-pocock-team</code></pre></div>
         <h3 id="history">版本历史</h3>
         <p class="section-note">按发布时间倒序；展开查看各版变化与当时的验证边界。</p>
         <div class="release-history">
+<details><summary><strong>native.34 · 指定路线时可以直接带上任务</strong></summary>
+          <p class="release-meta"><span class="release-flag-tag">历史版本</span><span>2026-12-12 · Codex native.34 / Claude Code 0.1.12 / Devin 0.1.13+devin.20261212</span></p>
+          <h3>指定路线时可以直接带上任务</h3>
+          <p><code>$matt-pocock hard-bug 修复切换目录后丢失选择的问题</code></p>
+          <p>同一任务返回已读阶段时减少重复正文，恢复时补回本阶段选读的资料。</p>
+          <p>修复普通选项被误当成自由输入的问题，移除无法打开的自引用。新增练习生成、Claude 后台交接和 Git 操作拦截配置。</p>
+</details>
 <details><summary><strong>native.33 · 修复 Codex Desktop 菜单翻页</strong></summary>
           <p class="release-meta"><span class="release-flag-tag">历史版本</span><span>2026-12-12 · Codex native.33 / Claude Code 0.1.11 / Devin 0.1.12+devin.20261212</span></p>
           <h3>修复 Codex Desktop 菜单翻页</h3>
