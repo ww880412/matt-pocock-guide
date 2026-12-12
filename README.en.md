@@ -47,9 +47,9 @@ The [architecture page](https://ww880412.github.io/matt-pocock-guide/architectur
 
 | Host | Current status | Availability and limits |
 | --- | --- | --- |
-| Codex | Released native.34 with 44 capabilities | Public ZIP below; includes implement-spec, retro, and full capability consultation; three-option questions are selected on one card, then confirmed |
-| Devin CLI | Released `0.1.13+devin.20261212` with 44 capabilities and full capability consultation | [Separate ZIP](https://ww880412.github.io/matt-pocock-guide/downloads/matt-pocock-devin.zip); interactive questions require TTY |
-| Claude Code | Released `0.1.12` with 44 capabilities | [Separate ZIP](https://ww880412.github.io/matt-pocock-guide/downloads/matt-pocock-claude.zip); historical package 0.1.0 passed 13 functional host cases on 2.1.284. Default-profile model business calls remain unverified (the existing record is BLOCKED_AUTH); human use and business outcomes remain unverified |
+| Codex | Released native.35 with 44 capabilities | Public ZIP below; includes implement-spec, retro, and full capability consultation; three-option questions are selected on one card, then confirmed |
+| Devin CLI | Released `0.1.14+devin.20261212` with 44 capabilities and full capability consultation | [Separate ZIP](https://ww880412.github.io/matt-pocock-guide/downloads/matt-pocock-devin.zip); interactive questions require TTY |
+| Claude Code | Released `0.1.13` with 44 capabilities | [Separate ZIP](https://ww880412.github.io/matt-pocock-guide/downloads/matt-pocock-claude.zip); historical package 0.1.0 passed 13 functional host cases on 2.1.284. Default-profile model business calls remain unverified (the existing record is BLOCKED_AUTH); human use and business outcomes remain unverified |
 
 The tested Devin ACP/print modes have no answer channel: questions are automatically cancelled without a business answer. Local TTY flows and bounded recovery at precise commit boundaries have been verified. The first automatic replay can fail trusted-session validation; a new call recovers the result without duplicate receipts. Cross-device identity and human acceptance remain unverified. See [host support](https://ww880412.github.io/matt-pocock-guide/guide.en.html#hosts).
 
@@ -83,10 +83,10 @@ Earlier verification of three-option questions — 857/857 component checks and 
 
 | Area | Status as of October 24, 2026 |
 | --- | --- |
-| Public download | Codex `0.1.0-native.34+codex.20261212060000`, with 44 capabilities |
+| Public download | Codex `0.1.0-native.35+codex.20261212084500`, with 44 capabilities |
 | Fixed in this release | Fixed a menu issue where selecting More options could leave you on the same page when Codex formatted the request differently. |
-| Devin CLI | `0.1.13+devin.20261212` published separately, with 44 capabilities; local TTY and bounded recovery evidence is historical |
-| Claude Code | `0.1.12` published separately; tool calls, resource delivery and recovery of package 0.1.0 on 2.1.284 are historical evidence. Default-profile model business calls remain unverified (the existing record is BLOCKED_AUTH). Human questions, hot reload and new-capability business outcomes remain unverified |
+| Devin CLI | `0.1.14+devin.20261212` published separately, with 44 capabilities; local TTY and bounded recovery evidence is historical |
+| Claude Code | `0.1.13` published separately; tool calls, resource delivery and recovery of package 0.1.0 on 2.1.284 are historical evidence. Default-profile model business calls remain unverified (the existing record is BLOCKED_AUTH). Human questions, hot reload and new-capability business outcomes remain unverified |
 | Codex native questions | Limited human observation for synchronous input; the new two-step confirmation is validated only with a synthetic client; asynchronous cards still have host limitations after a turn ends |
 | General-purpose SDK | Task State SDK 0.5.2 embedded; RAC remains on its component-accepted 0.4.1 snapshot |
 
