@@ -33,25 +33,25 @@
       <h1>从一个想法开始</h1>
       <p class="intro">先完成安装，再用“给任务列表增加标签筛选”走一遍：你提出目标与边界，agent 按进展推进，需要你决定时回到对话。</p>
       <p class="guide-shortcuts">已经安装？<a href="#start">直接开始第一个任务</a> · <a href="#reference">查命令</a> · <a href="#updates">查看升级说明</a></p>
-      <div class="article-meta"><span>已发布：Codex Desktop · native.33</span><span>更新：2026-12-12</span></div>
+      <div class="article-meta"><span>已发布：Codex Desktop · native.34</span><span>更新：2026-12-12</span></div>
 
-      <p class="section-note">安装与日常操作适用于 Codex native.33 的41项能力；整规格实施与只读复盘的用法见<a href="#upstream-candidate">新增能力说明</a>。</p>
+      <p class="section-note">安装与日常操作适用于 Codex native.34 的 44 项能力；整规格实施与只读复盘的用法见<a href="#upstream-candidate">新增能力说明</a>。</p>
 
       <section id="hosts"><h2>先确认宿主与可获取的版本</h2>
-        <p>同一套任务核心已适配 Codex、Claude Code 和 Devin CLI。当前公开下载分别是 <strong>Codex native.33 · 41 项能力</strong>、<strong>Devin 0.1.12+devin.20261212 · 41 项能力</strong>和 <strong>Claude Code 0.1.11 · 41 项能力</strong>。以下 Codex 操作说明不自动适用于其他宿主。</p>
+        <p>同一套任务核心已适配 Codex、Claude Code 和 Devin CLI。当前公开下载分别是 <strong>Codex native.34 · 44 项能力</strong>、<strong>Devin 0.1.13+devin.20261212 · 44 项能力</strong>和 <strong>Claude Code 0.1.12 · 44 项能力</strong>。以下 Codex 操作说明不自动适用于其他宿主。</p>
         <h3 id="devin">Devin CLI：独立安装包，使用 TTY 交互</h3>
         <p>真实 Devin CLI 中已验证工作流、菜单、选项作答、自定义输入、Esc 后恢复、可选题、超时与会话恢复。随后对子目录启动和省略问答默认字段的两项修复完成定向复验。</p>
         <p><strong>交互问答使用 TTY 终端。</strong>已测 ACP/print 路径没有作答通道，原生问题会自动取消且没有业务答案，不能用于交互验收。限定真实宿主场景已覆盖压缩后正文重投、残留锁自动恢复，以及答案提交两个精确边界的中断恢复；首次自动重放可能被可信会话校验拒绝，新一次调用可以恢复结果，回执没有重复。跨设备身份与真人交互仍未验证，现有样本不代表所有恢复路径通过。</p>
-        <p><a href="https://ww880412.github.io/matt-pocock-guide/downloads/matt-pocock-devin.zip" download="matt-pocock-devin.zip">下载 Devin 0.1.12+devin.20261212 · ZIP</a>，解压到稳定目录，按包内 README 核对校验值、MCP 和 hooks 后安装。新版包含41项能力、implement-spec / retro 与完整 ask-matt 能力咨询；从旧本地候选升级时，先保存原 source 路径和会话状态，不覆盖用户修改。</p>
+        <p><a href="https://ww880412.github.io/matt-pocock-guide/downloads/matt-pocock-devin.zip" download="matt-pocock-devin.zip">下载 Devin 0.1.13+devin.20261212 · ZIP</a>，解压到稳定目录，按包内 README 核对校验值、MCP 和 hooks 后安装。新版包含 44 项能力、implement-spec / retro 与完整 ask-matt 能力咨询；从旧本地候选升级时，先保存原 source 路径和会话状态，不覆盖用户修改。</p>
         <pre><code>devin plugins info matt-pocock
 devin plugins install --local /absolute/path/matt-pocock-devin/plugins/matt-pocock</code></pre>
         <p>安装时按宿主提示完成信任确认，再在新的 Devin TTY 会话中使用 <code>/matt-pocock:matt-pocock</code>。已有任务不会自动切换到新包；随包指南保留构建时的快照，最新分发状态以本网站为准。</p>
-        <h3 id="claude">Claude Code：0.1.11 独立安装包</h3>
-        <p><a href="https://ww880412.github.io/matt-pocock-guide/downloads/matt-pocock-claude.zip" download="matt-pocock-claude.zip">下载 Claude Code 0.1.11 · ZIP</a>，解压到稳定目录，按包内 README 与 SHA256SUMS 核对文件。包内不含账号或用户配置，使用你已有的 Claude 登录。</p>
+        <h3 id="claude">Claude Code：0.1.12 独立安装包</h3>
+        <p><a href="https://ww880412.github.io/matt-pocock-guide/downloads/matt-pocock-claude.zip" download="matt-pocock-claude.zip">下载 Claude Code 0.1.12 · ZIP</a>，解压到稳定目录，按包内 README 与 SHA256SUMS 核对文件。包内不含账号或用户配置，使用你已有的 Claude 登录。</p>
         <pre><code>claude --plugin-dir /absolute/path/matt-pocock-claude/plugins/matt-pocock</code></pre>
         <p>按宿主提示确认信任，在新会话中使用 <code>/matt-pocock:matt-pocock</code>。从旧候选升级时保留旧包与会话状态，不覆盖用户修改；已有会话不会自动热更新。</p>
         <p>历史插件 0.1.0 已在 Claude Code 2.1.284 验证工具声明、路线与阶段、正文及参考资料加载、恢复和结束等13项功能；ask描述完整下发。既有默认 profile 模型调用记录为 BLOCKED_AUTH，未新增该层验收。真人问答体验、其他宿主版本、热加载，以及 implement-spec / retro 的实际业务效果仍未验证。</p>
-        <p>本版的三选项同屏确认只用于 Codex 同步问题卡；Claude Code 与 Devin 的问答交互保持不变。三个宿主的提问规则都加入了“保留完整父目标”的要求。</p>
+        <p>三选项同屏确认只用于 Codex 同步问题卡。三个宿主都会检查新问题的选项是否为空、是否重复，以及推荐项是否与原文匹配。</p>
         <p class="section-note">三种宿主分别打包、分别验收。正式分发状态以各自下载入口为准，不能把验收时的临时安装当作持续安装。</p>
       </section>
 
@@ -79,6 +79,7 @@ codex plugin add matt-pocock@matt-pocock-team</code></pre></div>
       </section>
 
       <section id="start"><h2>01 / 发起第一个任务</h2>
+        <p id="direct-route-example">已确定路线时，把路线和任务写在一起。例如 <code>$matt-pocock hard-bug 修复切换目录后丢失选择的问题</code>。只想单独使用同名能力时，请写 <code>$matt-pocock use triage</code>。</p>
         <p>在输入框通过 <code>@</code> 选择插件，随后输入你要讨论的任务。这里的 <code>@</code> 是宿主里的插件选择入口，不需要在消息里手写插件工具名。</p>
         <div class="code-block"><div class="code-top"><span>选中插件后输入 · 示例</span><button class="copy" type="button" data-copy="prompt-start" aria-label="复制启动示例">复制</button></div><pre><code id="prompt-start">给任务列表增加标签筛选。先讨论行为，再形成规格、拆解任务、实现并评审。复用现有组件，不新增依赖；文档保存在项目内，不发布到外部平台，不提交或推送代码。</code></pre></div>
         <p>这类新功能通常会推荐 <strong>Idea to Ship</strong>。选择该路线后，从需求讨论开始；也可单独发送 <code>$matt-pocock idea-to-ship</code> 明确启动。你可以补充使用者是谁、单选还是多选、没有结果时如何显示，以及哪些事这次不做。</p>
@@ -109,6 +110,7 @@ codex plugin add matt-pocock@matt-pocock-team</code></pre></div>
       </section>
 
       <section id="completion"><h2>完成、取消与遗留要求</h2>
+        <p>用 <code>$matt-pocock status</code> 查看当前阶段和可选的下一步。用 <code>$matt-pocock complete</code> 检查完成条件。要停止任务并留下原因，可以发送 <code>$matt-pocock cancel 计划已变更</code>。</p>
         <p>例如你要求“先做原型，规格稍后补”，agent 可以按你的明确指令改变路径，并保留“规格待补”及其来源。只有等价成果已满足要求，或你明确取消该要求，才能关闭它；换一步不代表少做一项。</p>
         <p>你可以让 agent <strong>“列出本轮范围、未完成要求和对应证据”</strong>。agent 负责登记范围与要求、引用产物及验证结果；插件检查这些记录是否齐备，不代替你判断最终成果是否有用。</p>
         <div class="table-scroll"><table><thead><tr><th scope="col">情况</th><th scope="col">处理方式</th></tr></thead><tbody>
@@ -132,6 +134,8 @@ codex plugin add matt-pocock@matt-pocock-team</code></pre></div>
           <tr><td>切换到规格 / 实现 / 评审</td><td><code>$matt-pocock transition to-spec</code><br><code>$matt-pocock transition implement</code><br><code>$matt-pocock transition code-review</code></td></tr>
           <tr><td>一起查看保存的工作流和待答问题</td><td>请查看 Matt 当前任务的工作流和问题状态</td></tr>
           <tr><td>恢复当前任务的未答问题</td><td>继续回答问题</td></tr>
+          <tr><td>核对证据并尝试完成当前工作流</td><td><code>$matt-pocock complete</code></td></tr>
+          <tr><td>取消并记录原因</td><td><code>$matt-pocock cancel 计划已变更</code></td></tr>
           <tr><td>取消当前工作流，保留遗留要求</td><td><code>$matt-pocock end</code></td></tr>
           <tr><td>明确取消一项已登记要求</td><td><code>$matt-pocock cancel-requirement 要求ID</code>（先让 agent 列出实际 ID）</td></tr>
           <tr><td>单独清理指定范围的代码</td><td><code>$matt-pocock use deslop</code></td></tr>
@@ -153,15 +157,18 @@ codex plugin add matt-pocock@matt-pocock-team</code></pre></div>
       <section id="capabilities">
 <!-- CAPABILITIES:START -->
 <h2>能力目录与独立使用</h2>
-<p>41 项公开能力都能独立调用；其中 20 项也作为路线阶段。能力数量包含这些阶段，不与六条路线相加。</p>
+<p>44 项公开能力都能独立调用；其中 20 项也作为路线阶段。能力数量包含这些阶段，不与六条路线相加。</p>
 <p>不知道名称时，发送 <code>$matt-pocock skills 你的任务</code> 获得推荐；选定后使用 <code>$matt-pocock use 能力名</code> 并说明目标与范围。<a href="index.html#everyday">先看六个常用场景 →</a></p>
-<p>三端均提供 41 项能力，包括新增的独立 Beta 能力 perfect-docs。</p>
+<p>三端均可查询下列能力。后台交接和 Git 拦截依赖 Claude Code，安装插件不会自动派发任务或启用拦截。</p>
+<div class="code-block"><div class="code-top"><span>Codex · 复制后发送</span><button class="copy" data-copy="exercise-example" aria-label="复制示例">复制</button></div><pre id="exercise-example">$matt-pocock use scaffold-exercises 按课程提纲生成编号练习和参考解答，保留已有学员文件。</pre></div>
+<div class="code-block"><div class="code-top"><span>Codex · 复制后发送</span><button class="copy" data-copy="handoff-example" aria-label="复制示例">复制</button></div><pre id="handoff-example">$matt-pocock use claude-handoff 准备脱敏交接稿，先给我核对，不启动后台任务。</pre></div>
+<div class="code-block"><div class="code-top"><span>Codex · 复制后发送</span><button class="copy" data-copy="guardrails-example" aria-label="复制示例">复制</button></div><pre id="guardrails-example">$matt-pocock use git-guardrails-claude-code 检查当前项目的规则，列出可能被拦截的操作，不改配置。</pre></div>
 <div class="code-block"><div class="code-top"><span>Codex · 复制后发送</span><button class="copy" data-copy="beta-factory" aria-label="复制示例">复制</button></div><pre id="beta-factory">$matt-pocock 用 software-factory 设计处理积压 PR 的审查流程，交付设计草稿。</pre></div>
 <div class="code-block"><div class="code-top"><span>Codex · 复制后发送</span><button class="copy" data-copy="beta-chief" aria-label="复制示例">复制</button></div><pre id="beta-chief">$matt-pocock 用 chief-of-staff 协调两项调查，把结论和下一步写入我指定的交接记录。</pre></div>
 <div class="code-block"><div class="code-top"><span>Codex · 复制后发送</span><button class="copy" data-copy="beta-docs" aria-label="复制示例">复制</button></div><pre id="beta-docs">$matt-pocock use perfect-docs 只读审查库文档站，列出失效示例、遗漏的 API 和断链，附上依据。</pre></div>
 <p>只想了解用法时可以问“chief-of-staff 怎么用”；选好能力后可以直接说明要它执行的任务。</p>
 <div class="catalog-controls" hidden><div><label for="cap-search">搜索名称、用途或产出</label><input id="cap-search" type="search" placeholder="例如：解释、测试、skill" autocomplete="off"></div><div><label for="cap-category">按任务筛选</label><select id="cap-category"><option value="">全部任务</option><option>理解与规划</option><option>实现与质量</option><option>写作与学习</option><option>项目设置</option><option>复盘与交付</option></select></div><button type="button" class="filter-reset" id="cap-reset">重置</button></div>
-<p id="cap-count" role="status" aria-live="polite">显示 41 / 41 项能力</p><p id="cap-empty" hidden>没有匹配的能力。试试其他关键词，或重置筛选。</p>
+<p id="cap-count" role="status" aria-live="polite">显示 44 / 44 项能力</p><p id="cap-empty" hidden>没有匹配的能力。试试其他关键词，或重置筛选。</p>
 <div class="capability-list"><details class="capability" id="cap-ask-matt" data-capability="ask-matt" data-category="理解与规划"><summary><span><strong>选择能力或工程路线，理解触发与交接</strong><code>ask-matt</code></span><span class="relation-tag">未编入路线依赖</span></summary><div class="capability-body"><p><strong>产出：</strong>能力与流程地图</p><p><strong>任务类别：</strong>理解与规划 · engineering</p><p><strong>与路线的关系：</strong>未编入路线依赖。所有公开能力都可独立调用，完成后保留原路线。</p><div class="code-block"><div class="code-top"><span>Codex · 复制后发送</span><button class="copy" data-copy="cap-command-ask-matt" aria-label="复制 ask-matt 命令">复制</button></div><pre id="cap-command-ask-matt">$matt-pocock use ask-matt</pre></div></div></details>
 <details class="capability" id="cap-loop-me" data-capability="loop-me" data-category="理解与规划"><summary><span><strong>梳理反复进行的业务活动</strong><code>loop-me</code></span><span class="relation-tag">未编入路线依赖</span></summary><div class="capability-body"><p><strong>产出：</strong>业务循环规格</p><p><strong>任务类别：</strong>理解与规划 · Beta（上游层级）</p><p><strong>与路线的关系：</strong>未编入路线依赖。所有公开能力都可独立调用，完成后保留原路线。</p><div class="code-block"><div class="code-top"><span>Codex · 复制后发送</span><button class="copy" data-copy="cap-command-loop-me" aria-label="复制 loop-me 命令">复制</button></div><pre id="cap-command-loop-me">$matt-pocock use loop-me</pre></div></div></details>
 <details class="capability" id="cap-writing-fragments" data-capability="writing-fragments" data-category="写作与学习"><summary><span><strong>访谈并积累原始写作素材</strong><code>writing-fragments</code></span><span class="relation-tag">也作为路线阶段</span></summary><div class="capability-body"><p><strong>产出：</strong>素材 Markdown</p><p><strong>任务类别：</strong>写作与学习 · Beta（上游层级）</p><p><strong>与路线的关系：</strong>也作为路线阶段。所有公开能力都可独立调用，完成后保留原路线。</p><div class="code-block"><div class="code-top"><span>Codex · 复制后发送</span><button class="copy" data-copy="cap-command-writing-fragments" aria-label="复制 writing-fragments 命令">复制</button></div><pre id="cap-command-writing-fragments">$matt-pocock use writing-fragments</pre></div></div></details>
@@ -202,7 +209,10 @@ codex plugin add matt-pocock@matt-pocock-team</code></pre></div>
 <details class="capability" id="cap-pr" data-capability="pr" data-category="复盘与交付"><summary><span><strong>编写便于审阅的 PR 正文</strong><code>pr</code></span><span class="relation-tag">未编入路线依赖</span></summary><div class="capability-body"><p><strong>产出：</strong>图示摘要、前后证据与合并风险说明</p><p><strong>任务类别：</strong>复盘与交付 · engineering</p><p><strong>与路线的关系：</strong>未编入路线依赖。所有公开能力都可独立调用，完成后保留原路线。</p><div class="code-block"><div class="code-top"><span>Codex · 复制后发送</span><button class="copy" data-copy="cap-command-pr" aria-label="复制 pr 命令">复制</button></div><pre id="cap-command-pr">$matt-pocock use pr</pre></div></div></details>
 <details class="capability" id="cap-software-factory" data-capability="software-factory" data-category="理解与规划"><summary><span><strong>为积压工单或待审 PR 设计自动化任务和服务</strong><code>software-factory</code></span><span class="relation-tag">可按需引用</span></summary><div class="capability-body"><p><strong>产出：</strong>服务表、逐任务流程、去重、限速与人工接管点</p><p><strong>任务类别：</strong>理解与规划 · Beta（上游层级）</p><p><strong>与路线的关系：</strong>可按需引用。所有公开能力都可独立调用，完成后保留原路线。</p><div class="code-block"><div class="code-top"><span>Codex · 复制后发送</span><button class="copy" data-copy="cap-command-software-factory" aria-label="复制 software-factory 命令">复制</button></div><pre id="cap-command-software-factory">$matt-pocock use software-factory</pre></div></div></details>
 <details class="capability" id="cap-chief-of-staff" data-capability="chief-of-staff" data-category="理解与规划"><summary><span><strong>按明确范围跨任务、跨会话委派并追踪决定</strong><code>chief-of-staff</code></span><span class="relation-tag">未编入路线依赖</span></summary><div class="capability-body"><p><strong>产出：</strong>执行者回报与证据、已授权的共享 wiki 历史记录</p><p><strong>任务类别：</strong>理解与规划 · Beta（上游层级）</p><p><strong>与路线的关系：</strong>未编入路线依赖。所有公开能力都可独立调用，完成后保留原路线。</p><div class="code-block"><div class="code-top"><span>Codex · 复制后发送</span><button class="copy" data-copy="cap-command-chief-of-staff" aria-label="复制 chief-of-staff 命令">复制</button></div><pre id="cap-command-chief-of-staff">$matt-pocock use chief-of-staff</pre></div></div></details>
-<details class="capability" id="cap-perfect-docs" data-capability="perfect-docs" data-category="写作与学习"><summary><span><strong>编写、重组或审查库文档站，核对示例和 API 覆盖</strong><code>perfect-docs</code></span><span class="relation-tag">未编入路线依赖</span></summary><div class="capability-body"><p><strong>产出：</strong>分使用方式的快速上手、文档结构或带依据的差距清单</p><p><strong>任务类别：</strong>写作与学习 · Beta（上游层级）</p><p><strong>与路线的关系：</strong>未编入路线依赖。所有公开能力都可独立调用，完成后保留原路线。</p><div class="code-block"><div class="code-top"><span>Codex · 复制后发送</span><button class="copy" data-copy="cap-command-perfect-docs" aria-label="复制 perfect-docs 命令">复制</button></div><pre id="cap-command-perfect-docs">$matt-pocock use perfect-docs</pre></div></div></details></div>
+<details class="capability" id="cap-perfect-docs" data-capability="perfect-docs" data-category="写作与学习"><summary><span><strong>编写、重组或审查库文档站，核对示例和 API 覆盖</strong><code>perfect-docs</code></span><span class="relation-tag">未编入路线依赖</span></summary><div class="capability-body"><p><strong>产出：</strong>分使用方式的快速上手、文档结构或带依据的差距清单</p><p><strong>任务类别：</strong>写作与学习 · Beta（上游层级）</p><p><strong>与路线的关系：</strong>未编入路线依赖。所有公开能力都可独立调用，完成后保留原路线。</p><div class="code-block"><div class="code-top"><span>Codex · 复制后发送</span><button class="copy" data-copy="cap-command-perfect-docs" aria-label="复制 perfect-docs 命令">复制</button></div><pre id="cap-command-perfect-docs">$matt-pocock use perfect-docs</pre></div></div></details>
+<details class="capability" id="cap-scaffold-exercises" data-capability="scaffold-exercises" data-category="写作与学习"><summary><span><strong>按课程提纲创建或调整编号练习</strong><code>scaffold-exercises</code></span><span class="relation-tag">未编入路线依赖</span></summary><div class="capability-body"><p><strong>产出：</strong>学员题目、参考解答或讲解目录及校验结果</p><p><strong>任务类别：</strong>写作与学习 · misc</p><p><strong>与路线的关系：</strong>未编入路线依赖。所有公开能力都可独立调用，完成后保留原路线。</p><div class="code-block"><div class="code-top"><span>Codex · 复制后发送</span><button class="copy" data-copy="cap-command-scaffold-exercises" aria-label="复制 scaffold-exercises 命令">复制</button></div><pre id="cap-command-scaffold-exercises">$matt-pocock use scaffold-exercises</pre></div></div></details>
+<details class="capability" id="cap-claude-handoff" data-capability="claude-handoff" data-category="复盘与交付"><summary><span><strong>准备下一会话，获准后交给具名 Claude 后台代理</strong><code>claude-handoff</code></span><span class="relation-tag">未编入路线依赖</span></summary><div class="capability-body"><p><strong>产出：</strong>脱敏交接稿、启动与接收证据或手动接续步骤</p><p><strong>任务类别：</strong>复盘与交付 · Beta（上游层级）</p><p><strong>与路线的关系：</strong>未编入路线依赖。所有公开能力都可独立调用，完成后保留原路线。</p><div class="code-block"><div class="code-top"><span>Codex · 复制后发送</span><button class="copy" data-copy="cap-command-claude-handoff" aria-label="复制 claude-handoff 命令">复制</button></div><pre id="cap-command-claude-handoff">$matt-pocock use claude-handoff</pre></div></div></details>
+<details class="capability" id="cap-git-guardrails-claude-code" data-capability="git-guardrails-claude-code" data-category="项目设置"><summary><span><strong>检查或按授权配置 Claude Code 执行 Git 前的拦截规则</strong><code>git-guardrails-claude-code</code></span><span class="relation-tag">未编入路线依赖</span></summary><div class="capability-body"><p><strong>产出：</strong>项目或全局规则、隔离测试与撤销步骤</p><p><strong>任务类别：</strong>项目设置 · misc</p><p><strong>与路线的关系：</strong>未编入路线依赖。所有公开能力都可独立调用，完成后保留原路线。</p><div class="code-block"><div class="code-top"><span>Codex · 复制后发送</span><button class="copy" data-copy="cap-command-git-guardrails-claude-code" aria-label="复制 git-guardrails-claude-code 命令">复制</button></div><pre id="cap-command-git-guardrails-claude-code">$matt-pocock use git-guardrails-claude-code</pre></div></div></details></div>
 <p class="section-note">“自动加载 / 按需引用”描述当前目录中的资料关系，不代表该能力已经执行，也不涵盖所有业务关联。推荐后仍需选择；不会因为安装就自动使用全部能力。内部模板与参考资料不计入公开能力。</p>
 <p class="section-note">以上命令面向 Codex。loop-me 只形成业务循环规格；pr 只写 PR 正文；设置类能力仍需核对修改范围与授权。<a href="#hosts">查看其他宿主 →</a></p>
 <!-- CAPABILITIES:END -->
@@ -258,10 +268,11 @@ codex plugin add matt-pocock@matt-pocock-team</code></pre></div>
 
       <section id="updates"><h2>本版变化与升级</h2>
         <div class="release-current">
-          <p class="release-meta"><span class="release-flag-tag">当前版本</span><span>2026-12-12 · Codex native.33 / Claude Code 0.1.11 / Devin 0.1.12+devin.20261212</span></p>
-          <h3>修复 Codex Desktop 菜单翻页</h3>
-          <p>修复了点击“更多选项”后因字段写法不同而停在原页的问题。</p>
-          <p>翻页只切换菜单页面，不会启动工作流。插件仍会核对题面、选项顺序和宿主确认的回答。</p>
+          <p class="release-meta"><span class="release-flag-tag">当前版本</span><span>2026-12-12 · Codex native.34 / Claude Code 0.1.12 / Devin 0.1.13+devin.20261212</span></p>
+          <h3>指定路线时可以直接带上任务</h3>
+          <p><code>$matt-pocock hard-bug 修复切换目录后丢失选择的问题</code></p>
+          <p>同一任务返回已读阶段时减少重复正文，恢复时补回本阶段选读的资料。</p>
+          <p>修复普通选项被误当成自由输入的问题，移除无法打开的自引用。新增练习生成、Claude 后台交接和 Git 操作拦截配置。</p>
         </div>
 
         <h3 id="upgrade">如何更新</h3>
@@ -274,7 +285,13 @@ codex plugin add matt-pocock@matt-pocock-team</code></pre></div>
         <h3 id="history">版本历史</h3>
         <p class="section-note">按发布时间倒序；展开查看各版变化与当时的验证边界。</p>
         <div class="release-history">
-<details><summary><strong>native.32 · 修复 Codex 同步回答收集</strong></summary>
+<details><summary><strong>native.33 · 修复 Codex Desktop 菜单翻页</strong></summary>
+          <p class="release-meta"><span class="release-flag-tag">历史版本</span><span>2026-12-12 · Codex native.33 / Claude Code 0.1.11 / Devin 0.1.12+devin.20261212</span></p>
+          <h3>修复 Codex Desktop 菜单翻页</h3>
+          <p>修复了点击“更多选项”后因字段写法不同而停在原页的问题。</p>
+          <p>翻页只切换菜单页面，不会启动工作流。插件仍会核对题面、选项顺序和宿主确认的回答。</p>
+        </details>
+        <details><summary><strong>native.32 · 修复 Codex 同步回答收集</strong></summary>
           <p class="release-meta"><span class="release-flag-tag">历史版本</span><span>2026-12-11 · Codex native.32 / Claude Code 0.1.10 / Devin 0.1.11+devin.20261211</span></p>
           <h3>修复 Codex 同步回答收集</h3>
           <p>修复了 Codex 通过 exec 提问后，已选择的答案仍显示待答的问题。</p>

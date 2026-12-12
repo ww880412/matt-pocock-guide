@@ -8,6 +8,8 @@
 
 **简体中文** · [English](README.en.md)
 
+本版支持把路线和任务写在同一条命令里，例如 `$matt-pocock hard-bug 修复切换目录后丢失选择的问题`。新增练习生成、Claude 交接和 Git 操作拦截配置。安装插件不会派发后台任务或配置 Git 拦截。
+
 [产品主页](https://ww880412.github.io/matt-pocock-guide/) · [架构设计](https://ww880412.github.io/matt-pocock-guide/architecture.html) · [使用指南](https://ww880412.github.io/matt-pocock-guide/guide.html) · [下载 Codex 插件](https://ww880412.github.io/matt-pocock-guide/downloads/matt-pocock-codex.zip) · [下载 Devin 插件](https://ww880412.github.io/matt-pocock-guide/downloads/matt-pocock-devin.zip) · [下载 Claude 插件](https://ww880412.github.io/matt-pocock-guide/downloads/matt-pocock-claude.zip)
 
 </div>
@@ -26,7 +28,7 @@
 | 你需要做的事 | Matt 提供的支撑 |
 | --- | --- |
 | 把想法推进到实现 | 五条工程路线，连接讨论、规格、任务、实现与评审 |
-| 只完成一个明确动作 | Codex 已发布41项能力，支持独立调用和任务推荐 |
+| 只完成一个明确动作 | Codex 已发布44 项能力，支持独立调用和任务推荐 |
 | 中断后继续长任务 | 会话事件、来源核对与恢复规则，区分进行中和终态 |
 | 在关键位置让人决定 | 原生问题关联与答复来源核验，不接受模型代填答案 |
 | 保留方法的完整上下文 | 按声明加载方法正文与支撑资料，校验固定资源 |
@@ -45,9 +47,9 @@
 
 | 宿主 | 当前状态 | 获取方式与限制 |
 | --- | --- | --- |
-| Codex | 已发布 native.33，41 项能力 | 下方公开 ZIP；包含整规格实施、复盘与完整能力咨询；三选项问题同屏暂选后确认 |
-| Devin CLI | 已发布 `0.1.12+devin.20261212`，41 项能力及完整能力咨询 | [独立 ZIP](https://ww880412.github.io/matt-pocock-guide/downloads/matt-pocock-devin.zip)；交互问答使用 TTY，本版问答交互未改 |
-| Claude Code | 已发布 `0.1.11`，41项能力 | [独立 ZIP](https://ww880412.github.io/matt-pocock-guide/downloads/matt-pocock-claude.zip)；历史插件 0.1.0 在 2.1.284 的13项功能验收通过；默认 profile 的模型业务调用仍未验证（既有记录为 BLOCKED_AUTH），未外推真人体验与业务效果 |
+| Codex | 已发布 native.34，44 项能力 | 下方公开 ZIP；包含整规格实施、复盘与完整能力咨询；三选项问题同屏暂选后确认 |
+| Devin CLI | 已发布 `0.1.13+devin.20261212`，44 项能力及完整能力咨询 | [独立 ZIP](https://ww880412.github.io/matt-pocock-guide/downloads/matt-pocock-devin.zip)；交互问答使用 TTY |
+| Claude Code | 已发布 `0.1.12`，44 项能力 | [独立 ZIP](https://ww880412.github.io/matt-pocock-guide/downloads/matt-pocock-claude.zip)；历史插件 0.1.0 在 2.1.284 的13项功能验收通过；默认 profile 的模型业务调用仍未验证（既有记录为 BLOCKED_AUTH），未外推真人体验与业务效果 |
 
 Devin 的 ACP/print 在已测环境没有作答通道，问题自动取消且无业务答案。本机 TTY 与限定精确提交中断恢复已验；首次自动重放可能因可信会话校验失败而需要新一次调用，恢复后的回执不重复。跨设备身份与真人 U 未验证。详见[宿主支持说明](https://ww880412.github.io/matt-pocock-guide/guide.html#hosts)。
 
@@ -81,10 +83,10 @@ $matt-pocock 我想给项目增加一个导出功能，先帮我把需求和边�
 
 | 项目 | 状态（2026-10-24） |
 | --- | --- |
-| 公开下载 | Codex `0.1.0-native.33+codex.20261212003000`，41项能力 |
+| 公开下载 | Codex `0.1.0-native.34+codex.20261212060000`，44 项能力 |
 | 本版修复 | 修复了点击“更多选项”后因字段写法不同而停在原页的问题。 |
-| Devin CLI | `0.1.12+devin.20261212` 独立分发，41项能力；本机 TTY 与限定恢复证据为历史记录，本版问答交互未改 |
-| Claude Code | `0.1.11` 更新分发；插件 0.1.0 在 2.1.284 的功能调用、资料加载和恢复验收为历史记录；默认 profile 模型业务调用仍未验证（既有记录为 BLOCKED_AUTH），真人问答、热加载及新增能力业务效果保留 |
+| Devin CLI | `0.1.13+devin.20261212` 独立分发，44 项能力；本机 TTY 与限定恢复证据为历史记录 |
+| Claude Code | `0.1.12` 更新分发；插件 0.1.0 在 2.1.284 的功能调用、资料加载和恢复验收为历史记录；默认 profile 模型业务调用仍未验证（既有记录为 BLOCKED_AUTH），真人问答、热加载及新增能力业务效果保留 |
 | Codex 原生问答 | 同步已有有限真人观察；新两步确认仅有合成客户端验证；异步卡片在回合结束后的入口仍受宿主限制 |
 | 通用 SDK | Task State SDK 0.5.2 已嵌入本版；RAC 仍使用已通过第二消费者组件验收的 0.4.1 固定快照 |
 
