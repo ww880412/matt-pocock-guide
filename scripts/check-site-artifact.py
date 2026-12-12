@@ -37,11 +37,11 @@ def check(site, source, stage=None):
             manifest = json.loads(z.read(f'{prefix}/plugins/matt-pocock/.{host}-plugin/plugin.json'))
             assert manifest['name'] == 'matt-pocock', f'{host} manifest name differs'
             assert manifest['version'] == artifact['version'], f'{host} manifest version differs'
+            build = json.loads(z.read(f'{prefix}/plugins/matt-pocock/lib/BUILD.json'))
+            assert build.get('package') == manifest['name'] and build.get('host') == host and build.get('version') == artifact['version'], f'{host} build identity differs'
+            assert (build.get('variant') == 'codex-native' if host == 'codex' else 'variant' not in build), f'{host} build identity differs'
             if host == 'codex':
                 assert manifest['interface']['websiteURL'].rstrip('/') == target['siteURL'].rstrip('/'), 'wrong website'
-            else:
-                build = json.loads(z.read(f'{prefix}/plugins/matt-pocock/lib/BUILD.json'))
-                assert build['host'] == host and build['version'] == artifact['version'], f'{host} build identity differs'
             assert (target['siteURL'] + 'guide.html') in z.read(f'{prefix}/README.md').decode(), 'wrong install guide'
     public_files = json.loads((source / 'packaging/site-files.json').read_text())
     expected = set(public_files) | {name for a in artifacts.values() for name in (a['downloadPath'], a['downloadPath'] + '.sha256')}
