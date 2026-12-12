@@ -33,21 +33,21 @@
       <h1>Start with an idea</h1>
       <p class="intro">Install first, then try “Add tag filtering to the task list”: you describe the goal and boundaries, the agent proceeds with the work, and returns to the conversation when you need to decide.</p>
       <p class="guide-shortcuts">Already installed? <a href="#start">Start your first task</a> · <a href="#reference">Find a command</a> · <a href="#updates">Read upgrade notes</a></p>
-      <div class="article-meta"><span>Released: Codex Desktop · native.34</span> <span>Updated: 2026-12-12</span></div>
+      <div class="article-meta"><span>Released: Codex Desktop · native.35</span> <span>Updated: 2026-12-12</span></div>
 
-      <p class="section-note">Installation and daily operations cover the 44 capabilities in Codex native.34. For whole-spec implementation and read-only retrospectives, see <a href="#upstream-candidate">New capabilities</a>. </p>
+      <p class="section-note">Installation and daily operations cover the 44 capabilities in Codex native.35. For whole-spec implementation and read-only retrospectives, see <a href="#upstream-candidate">New capabilities</a>. </p>
 
       <section id="hosts"><h2>Check your host and available version first</h2>
-        <p>The same task core supports Codex, Claude Code, and Devin CLI. Current public downloads are <strong>Codex native.34 · 44 capabilities</strong>, <strong>Devin 0.1.13+devin.20261212 · 44 capabilities</strong> and <strong>Claude Code 0.1.12 · 44 capabilities</strong>. The Codex instructions below do not automatically apply to other hosts.</p>
+        <p>The same task core supports Codex, Claude Code, and Devin CLI. Current public downloads are <strong>Codex native.35 · 44 capabilities</strong>, <strong>Devin 0.1.14+devin.20261212 · 44 capabilities</strong> and <strong>Claude Code 0.1.13 · 44 capabilities</strong>. The Codex instructions below do not automatically apply to other hosts.</p>
         <h3 id="devin">Devin CLI: separate package with TTY interaction</h3>
         <p>Real Devin CLI tests covered workflows, menus, choice answers, custom input, recovery after Esc, optional questions, timeouts, and session recovery. Two later fixes for subdirectory startup and omitted question defaults received targeted rechecks.</p>
         <p><strong>Interactive questions use a TTY terminal.</strong> The tested ACP/print path has no answer channel: native questions cancel automatically without a business answer, so it cannot validate interaction. Bounded real-host scenarios covered content redelivery after compaction, stale-lock recovery, and interruption recovery at two exact answer-submission boundaries. Trusted-session validation may reject the first automatic replay; a new invocation can recover the result without duplicate receipts. Cross-device identity and human interaction remain unverified; these samples do not cover every recovery path.</p>
-        <p><a href="https://ww880412.github.io/matt-pocock-guide/downloads/matt-pocock-devin.zip" download="matt-pocock-devin.zip">Download Devin 0.1.13+devin.20261212 · ZIP</a>, extract to a stable directory, then follow the bundled README to verify checksums, MCP, and hooks before installing. This version includes 44 capabilities, implement-spec / retro, and full ask-matt capability consultation. When upgrading an older local candidate, save its source path and session state first; preserve user changes.</p>
+        <p><a href="https://ww880412.github.io/matt-pocock-guide/downloads/matt-pocock-devin.zip" download="matt-pocock-devin.zip">Download Devin 0.1.14+devin.20261212 · ZIP</a>, extract to a stable directory, then follow the bundled README to verify checksums, MCP, and hooks before installing. This version includes 44 capabilities, implement-spec / retro, and full ask-matt capability consultation. When upgrading an older local candidate, save its source path and session state first; preserve user changes.</p>
         <pre><code>devin plugins info matt-pocock
 devin plugins install --local /absolute/path/matt-pocock-devin/plugins/matt-pocock</code></pre>
         <p>Complete the host trust confirmation during installation, then use a new Devin TTY session to run <code>/matt-pocock:matt-pocock</code>. Existing tasks do not switch packages automatically. The bundled guide is a build-time snapshot; this website carries the latest distribution status.</p>
-        <h3 id="claude">Claude Code: standalone 0.1.12 package</h3>
-        <p><a href="https://ww880412.github.io/matt-pocock-guide/downloads/matt-pocock-claude.zip" download="matt-pocock-claude.zip">Download Claude Code 0.1.12 · ZIP</a>, extract to a stable directory, and verify files against the bundled README and SHA256SUMS. The package contains no account or user configuration; use your existing Claude login.</p>
+        <h3 id="claude">Claude Code: standalone 0.1.13 package</h3>
+        <p><a href="https://ww880412.github.io/matt-pocock-guide/downloads/matt-pocock-claude.zip" download="matt-pocock-claude.zip">Download Claude Code 0.1.13 · ZIP</a>, extract to a stable directory, and verify files against the bundled README and SHA256SUMS. The package contains no account or user configuration; use your existing Claude login.</p>
         <pre><code>claude --plugin-dir /absolute/path/matt-pocock-claude/plugins/matt-pocock</code></pre>
         <p>Confirm trust when the host prompts you, then use a new session to run <code>/matt-pocock:matt-pocock</code>. Keep the old package and session state when upgrading a candidate, and preserve user changes. Existing sessions do not hot-update automatically.</p>
         <p>Historical package 0.1.0 passed 13 functional checks on Claude Code 2.1.284, including tool declarations, routes and phases, main content and reference loading, recovery, and ending workflows; the full ask description was delivered. The existing default-profile model invocation record is BLOCKED_AUTH, adding no acceptance evidence at that layer. Human question-answering experience, other host versions, hot loading, and business outcomes of implement-spec / retro remain unverified.</p>
@@ -268,11 +268,11 @@ codex plugin add matt-pocock@matt-pocock-team</code></pre></div>
 
       <section id="updates"><h2>Release changes and upgrades</h2>
         <div class="release-current">
-          <p class="release-meta"><span class="release-flag-tag">Current release</span> <span>2026-12-12 · Codex native.34 / Claude Code 0.1.12 / Devin 0.1.13+devin.20261212</span></p>
-          <h3>Start a route with a task</h3>
-          <p><code>$matt-pocock hard-bug Fix the lost selection after switching directories</code></p>
-          <p>When you return to a step in the same task, Matt avoids repeating material you already received. On resume, it restores the references you chose for that step.</p>
-          <p>A literal option no longer opens a custom input field. Reference lists omit links back to the same procedure. New skills create exercises, prepare Claude handoffs and configure Git checks in Claude Code.</p>
+          <p class="release-meta"><span class="release-flag-tag">Current release</span> <span>2026-12-12 · Codex native.35 / Claude Code 0.1.13 / Devin 0.1.14+devin.20261212</span></p>
+          <h3>Check added tasks before completing a workflow</h3>
+          <p>Tasks added when you switch routes stay open until accounted for. Completing earlier work does not close them.</p>
+          <p>When a session is busy, the plugin retries clearing a closed question once the lock is free.</p>
+          <p>Resuming a conversation restores missing material. Returning to an earlier point keeps added requirements and preserves completed or cancelled status.</p>
         </div>
 
         <h3 id="upgrade">How to update</h3>
@@ -285,6 +285,13 @@ codex plugin add matt-pocock@matt-pocock-team</code></pre></div>
         <h3 id="history">Release history</h3>
         <p class="section-note">Newest first. Expand an entry to see its changes and the validation limits at that time.</p>
         <div class="release-history">
+<details><summary><strong>native.34 · Start a route with a task</strong></summary>
+          <p class="release-meta"><span class="release-flag-tag">Previous release</span> <span>2026-12-12 · Codex native.34 / Claude Code 0.1.12 / Devin 0.1.13+devin.20261212</span></p>
+          <h3>Start a route with a task</h3>
+          <p><code>$matt-pocock hard-bug Fix the lost selection after switching directories</code></p>
+          <p>When you return to a step in the same task, Matt avoids repeating material you already received. On resume, it restores the references you chose for that step.</p>
+          <p>A literal option no longer opens a custom input field. Reference lists omit links back to the same procedure. New skills create exercises, prepare Claude handoffs and configure Git checks in Claude Code.</p>
+</details>
 <details><summary><strong>native.33 · Codex Desktop menu navigation</strong></summary>
           <p class="release-meta"><span class="release-flag-tag">Previous release</span> <span>2026-12-12 · Codex native.33 / Claude Code 0.1.11 / Devin 0.1.12+devin.20261212</span></p>
           <h3>Codex Desktop menu navigation</h3>
