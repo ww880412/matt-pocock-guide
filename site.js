@@ -11,7 +11,7 @@ document.querySelectorAll('[data-copy]').forEach((button) => {
     try {
       await navigator.clipboard.writeText(code.textContent);
       button.textContent = '已复制';
-      status.textContent = '已复制，请在 Codex 输入框粘贴。';
+      status.textContent = '已复制。';
     } catch {
       const range = document.createRange();
       range.selectNodeContents(code);
@@ -58,7 +58,7 @@ if (capabilityCards.length) {
 }
 
 // The frozen Live Panel keeps its original layout; only its public seek(t) is driven here.
-const atlasSource = document.getElementById('atlas-source');
+const atlasSource = document.getElementById('atlas-frame');
 if (atlasSource) {
   const frame = document.getElementById('atlas-frame');
   const toggle = document.getElementById('atlas-toggle');
@@ -71,7 +71,7 @@ if (atlasSource) {
     toggle.hidden = !desktop.matches;
   };
   const draw = () => {
-    if (frame.contentWindow?.__ready) frame.contentWindow.seek(time);
+    if (location.protocol !== 'file:' && frame.contentWindow?.__ready) frame.contentWindow.seek(time);
   };
   const running = () => playing && visible && desktop.matches && !document.hidden;
   const tick = now => {
@@ -81,7 +81,7 @@ if (atlasSource) {
     last = now; draw(); raf = requestAnimationFrame(tick);
   };
   const sync = () => {
-    if (desktop.matches && !frame.srcdoc) frame.srcdoc = JSON.parse(atlasSource.textContent);
+
     if (!running()) { cancelAnimationFrame(raf); raf = null; last = null; }
     else if (raf === null) raf = requestAnimationFrame(tick);
     syncButton();
@@ -105,10 +105,10 @@ function setActive(id) {
   });
 }
 if (links.length) {
-  const sections = links.map((link) => document.querySelector(link.hash)).filter(Boolean);
+  const sections = [...document.querySelectorAll(links.map(link=>link.hash).join(','))];
   let scheduled = false;
   const update = () => {
-    const offset = document.querySelector('.header').offsetHeight + 52;
+    const offset = document.querySelector('.mast').offsetHeight + 52;
     let current = sections[0];
     for (const section of sections) if (section.getBoundingClientRect().top <= offset) current = section;
     if (current) setActive(current.id);
@@ -118,6 +118,7 @@ if (links.length) {
     if (!scheduled) { scheduled = true; requestAnimationFrame(update); }
   }, { passive: true });
   window.addEventListener('hashchange', () => requestAnimationFrame(update));
+  window.addEventListener('load',update);
   update();
 }
 

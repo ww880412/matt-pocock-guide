@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>下载与版本发布 · Matt Pocock</title>
+<meta name="description" content="在 Codex、Claude Code 和 Devin CLI 中记录需求、恢复任务和核对交付。">
+<link rel="stylesheet" href="matt.css"><script src="language.js"></script><script src="matt.js" defer></script></head>
+<body class="downloads"><a href="#main" class="jump">跳到正文</a>
+  <header class="mast"><div class="shell mastin">
+  <a class="wordmark" href="index.html"><span class="mark" aria-hidden="true">m<span>.</span></span>Matt Pocock</a>
+  <button type="button" id="hamburger" class="menuBtn" aria-label="导航菜单" aria-controls="primary" aria-expanded="false"><i aria-hidden="true" class="ic" style="--symbol:url('assets/menu.svg')"></i></button>
+  <nav id="primary" aria-label="主导航"><a href="index.html">产品</a><a href="index.html#workflows">工作流</a><a href="guide.html">使用指南</a><a href="architecture.html">架构设计</a><a href="releases.html" aria-current="page">版本发布</a></nav>
+  <div class="navtools"><a href="releases.en.html?lang=en" class="lang" data-language="en" lang="en"><i aria-hidden="true" class="ic" style="--symbol:url('assets/globe.svg')"></i>English</a>
+  <a href="#install" class="btn mini"><i aria-hidden="true" class="ic" style="--symbol:url('assets/book-open.svg')"></i>安装步骤</a>
+  </div></div></header><main id="main">
+ <div class="shell rel">
+ <section class="reltop"><div><div class="kicker">最新发布<span>2026.12.13</span></div>
+ <h1>下载与发布</h1>
+ <p>单独取消一项要求，保留其余进度。 <a class="more" href="#changes">本版变化 <i aria-hidden="true" class="ic" style="--symbol:url('assets/arrow-right.svg')"></i></a></p></div><img class="art" alt="" fetchpriority="high" width="1020" height="378" src="assets/parcel.webp"></section>
+ <section class="get" aria-label="选择宿主">
+ <nav class="switch" aria-label="插件下载"><a class="pick" href="releases.html?host=codex" data-choice="codex" aria-current="true"><img src="assets/codex.svg" alt="" width="24" height="24">Codex</a><a class="pick" href="releases.html?host=claude" data-choice="claude" aria-current="false"><img src="assets/claude.svg" alt="" width="24" height="24">Claude Code</a><a class="pick" href="releases.html?host=devin" data-choice="devin" aria-current="false"><img src="assets/devin.svg" alt="" width="24" height="24">Devin CLI</a></nav>
+ <div aria-live="polite"><div data-host="codex"><div class="downloadbox">
+  <div class="fileline"><div class="filelabel"><i aria-hidden="true" class="ic" style="--symbol:url('assets/file-archive.svg')"></i><div><h2>matt-pocock-codex.zip</h2><code>0.1.0-native.36+codex.20261213071000</code></div></div>
+  <a class="btn blue" href="downloads/matt-pocock-codex.zip" download="matt-pocock-codex.zip"><i aria-hidden="true" class="ic" style="--symbol:url('assets/download.svg')"></i>下载 Codex ZIP <span>1.19 MB</span></a></div>
+  <p class="summary">适用于 Codex Desktop，使用原生问题卡。 <a href="#install">查看安装步骤<i aria-hidden="true" class="ic" style="--symbol:url('assets/arrow-right.svg')"></i></a></p>
+  <div class="checkarea"><div class="digest"><span>SHA-256</span><code>08abeef00ebd5d19e8411dfa9230efa8881dde1082a1a9cc973eb697a623ff4f</code><button type="button" data-clip class="clip" aria-label="复制 SHA-256"><i aria-hidden="true" class="ic" style="--symbol:url('assets/copy.svg')"></i></button>
+  <a href="downloads/matt-pocock-codex.zip.sha256" download="matt-pocock-codex.zip.sha256">下载校验文件 <i aria-hidden="true" class="ic" style="--symbol:url('assets/download.svg')"></i></a></div>
+  <div class="checker"><input type="file" id="file-codex" hidden>
+  <button type="button" data-check="codex" data-bytes="1187488" class="verify" ><i aria-hidden="true" class="ic" style="--symbol:url('assets/shield-check.svg')"></i>校验本地 ZIP</button>
+  <span role="status">仅在浏览器内计算，不上传文件。</span></div></div>
+  </div></div><div data-host="claude" hidden><div class="downloadbox">
+  <div class="fileline"><div class="filelabel"><i aria-hidden="true" class="ic" style="--symbol:url('assets/file-archive.svg')"></i><div><h2>matt-pocock-claude.zip</h2><code>0.1.14</code></div></div>
+  <a class="btn blue" href="downloads/matt-pocock-claude.zip" download="matt-pocock-claude.zip"><i aria-hidden="true" class="ic" style="--symbol:url('assets/download.svg')"></i>下载 Claude Code ZIP <span>0.58 MB</span></a></div>
+  <p class="summary">通过本地插件目录加载，沿用 Claude Code 登录。 <a href="#install">查看安装步骤<i aria-hidden="true" class="ic" style="--symbol:url('assets/arrow-right.svg')"></i></a></p>
+  <div class="checkarea"><div class="digest"><span>SHA-256</span><code>b0bada3948c74e276104bb90b1551116024f1bd649846007be7f52c099a49a87</code><button type="button" data-clip class="clip" aria-label="复制 SHA-256"><i aria-hidden="true" class="ic" style="--symbol:url('assets/copy.svg')"></i></button>
+  <a href="downloads/matt-pocock-claude.zip.sha256" download="matt-pocock-claude.zip.sha256">下载校验文件 <i aria-hidden="true" class="ic" style="--symbol:url('assets/download.svg')"></i></a></div>
+  <div class="checker"><input type="file" id="file-claude" hidden>
+  <button type="button" data-check="claude" data-bytes="577298" class="verify" ><i aria-hidden="true" class="ic" style="--symbol:url('assets/shield-check.svg')"></i>校验本地 ZIP</button>
+  <span role="status">仅在浏览器内计算，不上传文件。</span></div></div>
+  </div></div><div data-host="devin" hidden><div class="downloadbox">
+  <div class="fileline"><div class="filelabel"><i aria-hidden="true" class="ic" style="--symbol:url('assets/file-archive.svg')"></i><div><h2>matt-pocock-devin.zip</h2><code>0.1.15+devin.20261213</code></div></div>
+  <a class="btn blue" href="downloads/matt-pocock-devin.zip" download="matt-pocock-devin.zip"><i aria-hidden="true" class="ic" style="--symbol:url('assets/download.svg')"></i>下载 Devin CLI ZIP <span>0.58 MB</span></a></div>
+  <p class="summary">在 Devin CLI 中安装，问答需要交互终端。 <a href="#install">查看安装步骤<i aria-hidden="true" class="ic" style="--symbol:url('assets/arrow-right.svg')"></i></a></p>
+  <div class="checkarea"><div class="digest"><span>SHA-256</span><code>122ea461b708cb1eba65b927f3193aa6e0a55ba20c57f6ca2de4286e8bc918d8</code><button type="button" data-clip class="clip" aria-label="复制 SHA-256"><i aria-hidden="true" class="ic" style="--symbol:url('assets/copy.svg')"></i></button>
+  <a href="downloads/matt-pocock-devin.zip.sha256" download="matt-pocock-devin.zip.sha256">下载校验文件 <i aria-hidden="true" class="ic" style="--symbol:url('assets/download.svg')"></i></a></div>
+  <div class="checker"><input type="file" id="file-devin" hidden>
+  <button type="button" data-check="devin" data-bytes="576835" class="verify" ><i aria-hidden="true" class="ic" style="--symbol:url('assets/shield-check.svg')"></i>校验本地 ZIP</button>
+  <span role="status">仅在浏览器内计算，不上传文件。</span></div></div>
+  </div></div></div></section>
+ <section id="install" class="split"><div><div class="kicker">安装步骤</div>
+ <h2><span data-current>Codex</span><br>安装与验证</h2>
+ <a class="more" href="guide.html#upgrade">更新与回退说明 <i aria-hidden="true" class="ic" style="--symbol:url('assets/arrow-right.svg')"></i></a></div><div><div data-host="codex"><ol class="install-steps"><li><h3>核对来源和权限</h3><p>准备好已登录的宿主和 Node.js。先核对下载摘要，查看 hooks 读取哪些数据。更新前请退出旧进程，备份配置、旧包和任务状态。</p><a class="more" href="guide.html#control">数据、备份与撤销 <i aria-hidden="true" class="ic" style="--symbol:url('assets/arrow-up-right.svg')"></i></a></li>
+ <li><h3>把 ZIP 拖进 Codex Desktop</h3><p>在对话中附上已校验的 ZIP，复制下方提示。安装与信任分别确认。</p><div class="code"><code>请检查包内校验文件、插件清单、MCP 和 hooks，再安装。保留已有配置和其他插件。信任前先展示实际命令、路径和权限，等我单独确认。</code><button type="button" data-clip class="clip" ><i aria-hidden="true" class="ic" style="--symbol:url('assets/copy.svg')"></i><span>复制</span></button></div></li>
+ <li><h3>在新会话检查响应</h3><p>确认两项 hooks 已受信并启用。重启后在新会话中发送下方命令。只启用一个 Codex 变体。</p><div class="code"><code>$matt-pocock status</code><button type="button" data-clip class="clip" ><i aria-hidden="true" class="ic" style="--symbol:url('assets/copy.svg')"></i><span>复制</span></button></div>
+ <p>返回当前进度或提示暂无活动任务，都表示已响应。</p>
+ </li>
+ <li><h3>核对进程实际加载的版本</h3>
+ <p>完全退出并重开 Codex。对照当前插件详情中的启用来源、两个受信 hook 与 MCP 的实际启动路径，确认它们来自同一版本目录，再读该目录下的 .codex-plugin/plugin.json。 只核对 ZIP、目录或 status 响应都无法确认实际版本。</p>
+ <div class="version-test" data-version="0.1.0-native.36+codex.20261213071000">
+ <p>期望版本 <code>0.1.0-native.36+codex.20261213071000</code></p>
+ <label><input type="checkbox" data-answer> 新会话已响应</label>
+ <label>从当前进程核实的版本号<input type="text" autocomplete="off" spellcheck="false" placeholder="无法核实时留空"></label>
+ <p role="status">当前版本尚未确认</p>
+ <button type="button" data-record class="record" >复制为 JSON</button></div>
+ <a class="more" href="guide.html#troubleshooting">排查旧版本或无响应 <i aria-hidden="true" class="ic" style="--symbol:url('assets/arrow-right.svg')"></i></a>
+ <a class="more" href="guide.html#first-task">验证后试第一个任务 <i aria-hidden="true" class="ic" style="--symbol:url('assets/arrow-right.svg')"></i></a>
+ <a class="more" href="guide.html#before">Codex 完整指南 <i aria-hidden="true" class="ic" style="--symbol:url('assets/arrow-right.svg')"></i></a></li></ol></div><div data-host="claude" hidden><ol class="install-steps"><li><h3>核对来源和权限</h3><p>准备好已登录的宿主和 Node.js。先核对下载摘要，查看 hooks 读取哪些数据。更新前请退出旧进程，备份配置、旧包和任务状态。</p><a class="more" href="guide.html#control">数据、备份与撤销 <i aria-hidden="true" class="ic" style="--symbol:url('assets/arrow-up-right.svg')"></i></a></li>
+ <li><h3>从本地目录加载 Claude Code 插件</h3><p>检查清单、MCP、hooks 和 SHA256SUMS。在 macOS 或 Linux 终端进入解压后的 matt-pocock-claude 目录，确认能看到 plugins 后执行。</p><div class="code"><code>claude --plugin-dir &quot;$PWD/plugins/matt-pocock&quot;</code><button type="button" data-clip class="clip" ><i aria-hidden="true" class="ic" style="--symbol:url('assets/copy.svg')"></i><span>复制</span></button></div></li>
+ <li><h3>在新会话检查响应</h3><p>确认授权内容后，在新会话发送下方命令。恢复时使用 claude --resume，并保留相同的 --plugin-dir。</p><div class="code"><code>/matt-pocock:matt-pocock status</code><button type="button" data-clip class="clip" ><i aria-hidden="true" class="ic" style="--symbol:url('assets/copy.svg')"></i><span>复制</span></button></div>
+ <p>返回当前进度或提示暂无活动任务，都表示已响应。</p>
+ </li>
+ <li><h3>核对进程实际加载的版本</h3>
+ <p>退出旧进程。以刚才的 --plugin-dir 重新启动，在 /plugin 中核对加载来源和版本，排除重复安装。对照实际启动路径下 .claude-plugin/plugin.json 的 version。 只核对 ZIP、目录或 status 响应都无法确认实际版本。</p>
+ <div class="version-test" data-version="0.1.14">
+ <p>期望版本 <code>0.1.14</code></p>
+ <label><input type="checkbox" data-answer> 新会话已响应</label>
+ <label>从当前进程核实的版本号<input type="text" autocomplete="off" spellcheck="false" placeholder="无法核实时留空"></label>
+ <p role="status">当前版本尚未确认</p>
+ <button type="button" data-record class="record" >复制为 JSON</button></div>
+ <a class="more" href="guide.html#troubleshooting">排查旧版本或无响应 <i aria-hidden="true" class="ic" style="--symbol:url('assets/arrow-right.svg')"></i></a>
+ <a class="more" href="guide.html#first-task">验证后试第一个任务 <i aria-hidden="true" class="ic" style="--symbol:url('assets/arrow-right.svg')"></i></a>
+ <a class="more" href="guide.html#claude">Claude Code 完整指南 <i aria-hidden="true" class="ic" style="--symbol:url('assets/arrow-right.svg')"></i></a></li></ol></div><div data-host="devin" hidden><ol class="install-steps"><li><h3>核对来源和权限</h3><p>准备好已登录的宿主和 Node.js。先核对下载摘要，查看 hooks 读取哪些数据。更新前请退出旧进程，备份配置、旧包和任务状态。</p><a class="more" href="guide.html#control">数据、备份与撤销 <i aria-hidden="true" class="ic" style="--symbol:url('assets/arrow-up-right.svg')"></i></a></li>
+ <li><h3>在交互终端安装 Devin CLI 插件</h3><p>解压到固定位置并检查清单、MCP、hooks 和 SHA256SUMS。先查看已有插件。确认无冲突且接受权限后，在 macOS 或 Linux 终端进入解压后的 matt-pocock-devin 目录，确认能看到 plugins 再执行第二条。</p><div class="code"><code>devin plugins info matt-pocock</code><button type="button" data-clip class="clip" ><i aria-hidden="true" class="ic" style="--symbol:url('assets/copy.svg')"></i><span>复制</span></button></div><div class="code"><code>devin plugins install --local &quot;$PWD/plugins/matt-pocock&quot;</code><button type="button" data-clip class="clip" ><i aria-hidden="true" class="ic" style="--symbol:url('assets/copy.svg')"></i><span>复制</span></button></div></li>
+ <li><h3>在新会话检查响应</h3><p>在新的 TTY 会话发送下方命令。问答需要交互终端，恢复使用 devin -r SESSION_ID。</p><div class="code"><code>/matt-pocock:matt-pocock status</code><button type="button" data-clip class="clip" ><i aria-hidden="true" class="ic" style="--symbol:url('assets/copy.svg')"></i><span>复制</span></button></div>
+ <p>返回当前进度或提示暂无活动任务，都表示已响应。</p>
+ </li>
+ <li><h3>核对进程实际加载的版本</h3>
+ <p>退出旧进程。用 devin plugins info matt-pocock 核对登记位置，重开 TTY。确认当前 hooks 和 MCP 实际从该目录启动，再读 .devin-plugin/plugin.json 的 version。 只核对 ZIP、目录或 status 响应都无法确认实际版本。</p>
+ <div class="version-test" data-version="0.1.15+devin.20261213">
+ <p>期望版本 <code>0.1.15+devin.20261213</code></p>
+ <label><input type="checkbox" data-answer> 新会话已响应</label>
+ <label>从当前进程核实的版本号<input type="text" autocomplete="off" spellcheck="false" placeholder="无法核实时留空"></label>
+ <p role="status">当前版本尚未确认</p>
+ <button type="button" data-record class="record" >复制为 JSON</button></div>
+ <a class="more" href="guide.html#troubleshooting">排查旧版本或无响应 <i aria-hidden="true" class="ic" style="--symbol:url('assets/arrow-right.svg')"></i></a>
+ <a class="more" href="guide.html#first-task">验证后试第一个任务 <i aria-hidden="true" class="ic" style="--symbol:url('assets/arrow-right.svg')"></i></a>
+ <a class="more" href="guide.html#devin">Devin CLI 完整指南 <i aria-hidden="true" class="ic" style="--symbol:url('assets/arrow-right.svg')"></i></a></li></ol></div></div></section>
+ </div>
+ <section id="changes" class="wash"><div class="shell rel split"><div><div class="kicker">本版变化</div><div class="release-version"><span data-tool>Codex</span><div data-host="codex"><code>0.1.0-native.36+codex.20261213071000</code></div><div data-host="claude" hidden><code>0.1.14</code></div><div data-host="devin" hidden><code>0.1.15+devin.20261213</code></div></div><p>2026.12.13</p></div>
+ <div class="notes"><h3>只取消指定要求</h3>
+ <p>先核对实际 ID，处理待答问题。现在 ID 中可以包含中文和空格。下面以 user docs 为例，其余要求保持原状态。</p>
+ <div data-host="codex"><div class="code"><code>$matt-pocock cancel-requirement user docs</code><button type="button" data-clip class="clip" ><i aria-hidden="true" class="ic" style="--symbol:url('assets/copy.svg')"></i><span>复制</span></button></div></div><div data-host="claude" hidden><div class="code"><code>/matt-pocock:matt-pocock cancel-requirement user docs</code><button type="button" data-clip class="clip" ><i aria-hidden="true" class="ic" style="--symbol:url('assets/copy.svg')"></i><span>复制</span></button></div></div><div data-host="devin" hidden><div class="code"><code>/matt-pocock:matt-pocock cancel-requirement user docs</code><button type="button" data-clip class="clip" ><i aria-hidden="true" class="ic" style="--symbol:url('assets/copy.svg')"></i><span>复制</span></button></div></div>
+ <h3>重复的结束指令不会影响新任务</h3><p>宿主重复投递相同标识的旧结束指令时，新任务仍能继续。从符号链接目录也可以启动插件。</p>
+ <h3>补全数据说明和许可</h3><p>安装前可查阅本地记录与撤销方法。新版补上 native.35 遗漏的 Archify 查看器许可，并移除架构图中的远程字体。</p>
+ <details class="faq" ><summary>哪些行为经过验证？<i aria-hidden="true" class="ic" style="--symbol:url('assets/chevron-down.svg')"></i></summary><div class="body">三端都用真实模型审查过示例文档。恢复原会话并取消指定要求在独立 Codex CLI、Claude Code 和 Devin CLI 验证通过。Codex Desktop 内置进程只验证了文档审查，自动恢复和原生翻页尚未验证。</div></details>
+ </div></div></section>
+ <section class="shell rel split" id="history"><div><div class="kicker">近期发布</div><h2>版本记录</h2>
+ <a class="more" href="guide.html#history">查看完整历史 <i aria-hidden="true" class="ic" style="--symbol:url('assets/arrow-right.svg')"></i></a></div><div><details class="faq" ><summary><span class="past"><code>native.35</code><span>追加的任务也要核对后才能完成</span></span><i aria-hidden="true" class="ic" style="--symbol:url('assets/chevron-down.svg')"></i></summary><div class="body">
+          <p class="release-meta"><span class="release-flag-tag">历史版本</span><span>2026-12-12 · Codex native.35 / Claude Code 0.1.13 / Devin 0.1.14+devin.20261212</span></p>
+          
+          <p>切换路线时补充的新任务会保留。即使之前的工作已经做完，也要逐项核对新增要求。</p>
+          <p>关掉问题后，如果会话暂时被占用，插件会在解锁后自动清理待答标记。</p>
+          <p>恢复对话时补发缺少的资料。回到较早记录时，保留当前任务的新增要求和完成或取消状态。</p>
+</div></details><details class="faq" ><summary><span class="past"><code>native.34</code><span>指定路线时可以直接带上任务</span></span><i aria-hidden="true" class="ic" style="--symbol:url('assets/chevron-down.svg')"></i></summary><div class="body">
+          <p class="release-meta"><span class="release-flag-tag">历史版本</span><span>2026-12-12 · Codex native.34 / Claude Code 0.1.12 / Devin 0.1.13+devin.20261212</span></p>
+          
+          <p><code>$matt-pocock hard-bug 修复切换目录后丢失选择的问题</code></p>
+          <p>同一任务返回已读阶段时减少重复正文，恢复时补回本阶段选读的资料。</p>
+          <p>修复普通选项被误当成自由输入的问题，移除无法打开的自引用。新增练习生成、Claude 后台交接和 Git 操作拦截配置。</p>
+</div></details><details class="faq" ><summary><span class="past"><code>native.33</code><span>修复 Codex Desktop 菜单翻页</span></span><i aria-hidden="true" class="ic" style="--symbol:url('assets/chevron-down.svg')"></i></summary><div class="body">
+          <p class="release-meta"><span class="release-flag-tag">历史版本</span><span>2026-12-12 · Codex native.33 / Claude Code 0.1.11 / Devin 0.1.12+devin.20261212</span></p>
+          
+          <p>修复了点击“更多选项”后因字段写法不同而停在原页的问题。</p>
+          <p>翻页只切换菜单页面，不会启动工作流。插件仍会核对题面、选项顺序和宿主确认的回答。</p>
+        </div></details><details class="faq" ><summary><span class="past"><code>native.32</code><span>修复 Codex 同步回答收集</span></span><i aria-hidden="true" class="ic" style="--symbol:url('assets/chevron-down.svg')"></i></summary><div class="body">
+          <p class="release-meta"><span class="release-flag-tag">历史版本</span><span>2026-12-11 · Codex native.32 / Claude Code 0.1.10 / Devin 0.1.11+devin.20261211</span></p>
+          
+          <p>修复了 Codex 通过 exec 提问后，已选择的答案仍显示待答的问题。</p>
+          <p>插件会核对原题、宿主验证记录和工具返回值。菜单翻页不会提交选择，留空时菜单仍可恢复。</p>
+        </div></details></div></section></main><footer><div class="shell">
+  <div class="foot-top"><a class="wordmark" href="index.html"><span class="mark" aria-hidden="true">m<span>.</span></span>Matt Pocock</a>
+  <a href="guide.html#reference">命令速查</a><a href="guide.html#control">数据与权限</a><a href="guide.html#troubleshooting">常见问题</a><a href="index.html#sources">项目来源</a>
+  <a href="#history">版本记录</a></div>
+  <div class="foot-base"><span>独立社区插件，基于 Matt Pocock 的工程方法。</span>
+  <span>图标 <a href="assets/lucide-license.txt">Lucide</a> · <a href="assets/lobe-license.txt">LobeHub</a></span></div>
+ </div></footer></body></html>

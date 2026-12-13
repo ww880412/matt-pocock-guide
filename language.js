@@ -2,7 +2,7 @@
 (() => {
   const url = new URL(location.href);
   const file = url.pathname.split('/').pop() || 'index.html';
-  if (!/^(index|guide|architecture|harness-map)(\.en)?\.html$/.test(file)) return;
+  if (!/^(index|guide|architecture|harness-map|releases|workflows)(\.en)?\.html$/.test(file)) return;
   const current = file.endsWith('.en.html') ? 'en' : 'zh';
   const explicit = url.searchParams.get('lang');
   let saved;

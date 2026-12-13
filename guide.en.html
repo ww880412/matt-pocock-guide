@@ -6,25 +6,27 @@
   <meta name="theme-color" content="#ffffff"><title>Complete user guide · Matt Pocock engineering workflows</title>
   <link rel="stylesheet" href="styles.css"><script src="site.en.js" defer></script>
   <link rel="stylesheet" href="language.css"><script src="language.js"></script>
-</head>
+<link rel="stylesheet" href="matt.css"><script src="matt.js" defer></script></head>
 <body>
   <a class="skip" href="#main">Skip to main content</a>
-  <header class="header"><div class="header-inner">
-    <a class="brand" href="index.en.html" aria-label="Matt Pocock home"><span class="brand-mark" aria-hidden="true">m<span>.</span></span> <span>Matt Pocock<span class="brand-sub">Engineering workflows</span></span></a>
-    <nav aria-label="Main navigation"><a href="index.en.html">Overview</a> <a href="architecture.en.html">Architecture</a> <a href="guide.en.html" aria-current="page">User guide</a> <a href="#reference">Quick reference</a></nav>
-    <span class="edition">Host support and guide</span>
-    <div class="language-switch" data-site-language role="group" aria-label="Language"><a data-language="zh" href="guide.html?lang=zh">Chinese</a> <a data-language="en" aria-current="true" href="guide.en.html?lang=en">English</a></div>
-  </div></header>
+  
+  <header class="mast"><div class="shell mastin">
+  <a class="wordmark" href="index.en.html"><span class="mark" aria-hidden="true">m<span>.</span></span>Matt Pocock</a>
+  <button type="button" id="hamburger" class="menuBtn" aria-label="Toggle menu" aria-controls="primary" aria-expanded="false"><i aria-hidden="true" class="ic" style="--symbol:url('assets/menu.svg')"></i></button>
+  <nav id="primary" aria-label="Navigation"><a href="index.en.html">Product</a><a href="index.en.html#workflows">Workflows</a><a href="guide.en.html" aria-current="page">Guide</a><a href="architecture.en.html">Architecture</a><a href="releases.en.html">Releases</a></nav>
+  <div class="navtools"><a href="guide.html?lang=zh" class="lang" data-language="zh" lang="zh-CN"><i aria-hidden="true" class="ic" style="--symbol:url('assets/globe.svg')"></i>中文</a>
+  <a href="releases.en.html" class="btn mini"><i aria-hidden="true" class="ic" style="--symbol:url('assets/download.svg')"></i>Download</a>
+  </div></div></header>
   <div class="doc-layout">
     <aside class="doc-sidebar" aria-label="On this page"><div class="doc-sidebar-inner">
       <p class="sidebar-label">User guide</p>
       <nav class="doc-nav" aria-label="Chapter navigation">
         <span class="doc-nav-group">First use</span>
-        <a href="#control">Access and data</a> <a href="#hosts">Host support and downloads</a> <a href="#before">Install and enable in Codex</a> <a href="#first-task">First task and resume</a> <span class="doc-nav-group">Feature example</span> <a href="#feature">01 Discuss requirements</a> <a href="#spec">02 How the agent proceeds</a> <a href="#tickets">03 How you participate</a> <a href="#completion">Complete or cancel</a>
+        <a href="#control">Access and data</a> <a href="#hosts">Host support and downloads</a> <a href="#devin">Devin CLI</a><a href="#claude">Claude Code</a><a href="#before">Install and enable in Codex</a> <a href="#first-task">First task and resume</a> <span class="doc-nav-group">Feature example</span> <a href="#feature">01 Discuss requirements</a> <a href="#spec">02 How the agent proceeds</a> <a href="#tickets">03 How you participate</a> <a href="#completion">Complete or cancel</a>
         <span class="doc-nav-group">Daily reference</span>
         <a href="#reference">Manual commands</a> <a href="#entry">Entry points and automatic triggers</a> <a href="#capabilities">Use a capability on its own</a> <a href="#routes">Engineering routes</a> <a href="#writing">Optional writing route</a> <a href="#questions">Questions and recovery</a> <a href="#troubleshooting">Common problems</a>
         <span class="doc-nav-group">Upgrade and learn more</span>
-        <a href="#updates">Release changes and upgrades</a> <a href="#history">Release history</a> <a href="#upstream-candidate">Whole-spec implementation and retrospectives</a> <a href="#resources">How references load</a> <a href="#deslop">Review and code cleanup</a>
+        <a href="#updates">Release changes and upgrades</a> <a href="#upgrade">Upgrade and rollback</a><a href="#history">Release history</a> <a href="#upstream-candidate">Whole-spec implementation and retrospectives</a> <a href="#resources">How references load</a> <a href="#deslop">Review and code cleanup</a>
       </nav>
       <p class="sidebar-foot"><strong>Clarify, then proceed.</strong> The task and discussion<br>determine what comes next.</p>
     </div></aside>
@@ -76,15 +78,15 @@
         <p>Read about <a href="#control">data and access</a> first. Use a signed-in Devin CLI, Node.js and a TTY.</p>
         <p>Earlier Devin CLI checks covered workflows, menus, choices, custom answers, recovery after Esc, optional questions, timeouts and session resume.</p>
         <p><strong>Interactive questions use a TTY terminal.</strong> The tested ACP/print path has no answer channel: native questions cancel automatically without a business answer, so it cannot validate interaction. Bounded real-host scenarios covered content redelivery after compaction, stale-lock recovery, and interruption recovery at two exact answer-submission boundaries. Trusted-session validation may reject the first automatic replay; a new invocation can recover the result without duplicate receipts. Cross-device identity and human interaction remain unverified; these samples do not cover every recovery path.</p>
-        <p><a href="https://ww880412.github.io/matt-pocock-guide/downloads/matt-pocock-devin.zip" download="matt-pocock-devin.zip">Download Devin 0.1.15+devin.20261213 · ZIP</a>, extract to a stable directory, then follow the bundled README to verify checksums, MCP, and hooks before installing. This version includes 44 capabilities, implement-spec / retro, and full ask-matt capability consultation. When upgrading an older local candidate, save its source path and session state first; preserve user changes.</p>
+        <p><a href="downloads/matt-pocock-devin.zip" download="matt-pocock-devin.zip">Download Devin 0.1.15+devin.20261213 · ZIP</a>, extract to a stable directory, then follow the bundled README to verify checksums, MCP, and hooks before installing. This version includes 44 capabilities, implement-spec / retro, and full ask-matt capability consultation. When upgrading an older local candidate, save its source path and session state first; preserve user changes.</p>
         <pre><code>devin plugins info matt-pocock</code></pre>
-        <p>If already installed, record the source and keep the previous package and session state. When ready to install, substitute the actual extraction path in the next command.</p>
-        <pre><code>devin plugins install --local /absolute/path/matt-pocock-devin/plugins/matt-pocock</code></pre>
+        <p>If already installed, record the source and keep the previous package and session state. Install only after resolving conflicts and reviewing access.</p>
+        <p>In a macOS or Linux terminal, enter the extracted folder <code>matt-pocock-devin</code></p><pre><code>devin plugins install --local "$PWD/plugins/matt-pocock"</code></pre>
         <p>After approving trust, start a new Devin TTY session and enter <code>/matt-pocock:matt-pocock</code>. Existing tasks do not switch packages automatically. The bundled guide is a build-time snapshot; this website carries the latest distribution status.</p>
         <h3 id="claude">Claude Code: standalone 0.1.14 package</h3>
         <p>Read about <a href="#control">data and access</a> first. Use a signed-in Claude Code and Node.js.</p>
-        <p><a href="https://ww880412.github.io/matt-pocock-guide/downloads/matt-pocock-claude.zip" download="matt-pocock-claude.zip">Download Claude Code 0.1.14 · ZIP</a>, extract to a stable directory, and verify files against the bundled README and SHA256SUMS. The package contains no account or user configuration; use your existing Claude login.</p>
-        <pre><code>claude --plugin-dir /absolute/path/matt-pocock-claude/plugins/matt-pocock</code></pre>
+        <p><a href="downloads/matt-pocock-claude.zip" download="matt-pocock-claude.zip">Download Claude Code 0.1.14 · ZIP</a>, extract to a stable directory, and verify files against the bundled README and SHA256SUMS. The package contains no account or user configuration; use your existing Claude login.</p>
+        <p>In a macOS or Linux terminal, enter the extracted folder <code>matt-pocock-claude</code></p><pre><code>claude --plugin-dir "$PWD/plugins/matt-pocock"</code></pre>
         <p>Check the requested permissions and approve only if you agree. In a new session, enter <code>/matt-pocock:matt-pocock</code>. Keep the old package and session state when upgrading a candidate, and preserve user changes. Existing sessions do not hot-update automatically.</p>
         <p>On either CLI, send <code>/matt-pocock:matt-pocock status</code> to check status, then try <a href="#first-task">interrupting and resuming a task</a>. </p>
         <p>Three-option confirmation on one card applies only to synchronous Codex questions. All three hosts check new questions for blank or duplicate options and verify that the recommendation matches an option exactly.</p>
@@ -94,7 +96,7 @@
       <section id="before"><h2>Install and enable</h2>
         <p>Read about <a href="#control">data, backups and revocation</a> first. Check your Codex login, Node.js and the plugin source. Enable only one Codex variant.</p>
         <p>This plugin connects Matt Pocock methods into resumable workflows and integrates Codex native questions. For suitable use cases, see <a href="index.en.html#comparison">Two ways to use it</a>; the instructions below target Codex Desktop.</p>
-        <p><a class="button primary" href="https://ww880412.github.io/matt-pocock-guide/downloads/matt-pocock-codex.zip" download="matt-pocock-codex.zip">Download Codex plugin · ZIP <span aria-hidden="true">↓</span></a></p>
+        <p><a class="button primary" href="downloads/matt-pocock-codex.zip" download="matt-pocock-codex.zip">Download Codex plugin · ZIP <span aria-hidden="true">↓</span></a></p>
         <ol>
           <li>Download the ZIP package above.</li>
           <li>Drag the ZIP into a Codex Desktop conversation.</li>
@@ -128,8 +130,8 @@ codex plugin add matt-pocock@matt-pocock-team</code></pre></div>
         </ul>
         <p>Expect the current route and stage. Ask the assistant to identify checked links, the pending uninstall check, open questions and the next step. If you only see a task reference, consult the original message. Resolve any path, account or session mismatch before closing.</p>
         <h3>4 · Supply evidence, drop one requirement or stop</h3>
-        <p>Ask for the second check and evidence or gaps for each item. Pending questions and unresolved requirements block completion. After reviewing, send <code>$matt-pocock complete</code>. To cancel the whole workflow with open items preserved, send <code>$matt-pocock end</code>. Check the resulting status again.</p>
-        <p>To cancel one item, check its exact ID and send the command by itself. This release supports Chinese characters and internal spaces, as in <code>$matt-pocock cancel-requirement user docs</code>. For leading or trailing whitespace, quotes or escapes in an old ID, use an exact JSON string such as <code>$matt-pocock cancel-requirement-json " user docs "</code>. Verify only that item is cancelled and the remaining items and evidence are intact.</p>
+        <p>Ask for the second check and evidence or gaps for each item. Pending questions and unresolved requirements block completion. After reviewing, send <code data-command>$matt-pocock complete</code>. To cancel the whole workflow with open items preserved, send <code data-command>$matt-pocock end</code>. Check the resulting status again.</p>
+        <p>To cancel one item, check its exact ID and send the command by itself. This release supports Chinese characters and internal spaces, as in <code data-command>$matt-pocock cancel-requirement user docs</code>. For leading or trailing whitespace, quotes or escapes in an old ID, use an exact JSON string such as <code data-command>$matt-pocock cancel-requirement-json " user docs "</code>. Verify only that item is cancelled and the remaining items and evidence are intact.</p>
         <p class="section-note">The published ZIPs in the native.35 release lack this fix. If an old package cannot cancel an ID, preserve the records and a backup and retry on a fixed build. Avoid ending the whole workflow to cancel one item.</p>
       </section>
 
@@ -165,13 +167,13 @@ codex plugin add matt-pocock@matt-pocock-team</code></pre></div>
       </section>
 
       <section id="completion"><h2>Completion, cancellation, and outstanding requirements</h2>
-        <p>Use <code>$matt-pocock status</code> to see your current step and available next steps. Use <code>$matt-pocock complete</code> to check whether the task can finish. To stop it and record a reason, enter <code>$matt-pocock cancel Plans have changed</code>. </p>
+        <p>Use <code>$matt-pocock status</code> to see your current step and available next steps. Use <code data-command>$matt-pocock complete</code> to check whether the task can finish. To stop it and record a reason, enter <code data-command>$matt-pocock cancel Plans have changed</code>. </p>
         <p>For example, if you ask for a prototype first and a specification later, the agent can change the path on your explicit instruction while retaining the pending specification requirement and its source. Close it only when an equivalent result satisfies it or you explicitly cancel it. Changing steps does not remove requirements.</p>
         <p>You can ask the agent to <strong>“List this round's scope, outstanding requirements, and supporting evidence.”</strong> The agent records scope and requirements and cites artifacts and validation results. The plugin checks that these records are complete; it does not decide for you whether the final result is useful.</p>
         <div class="table-scroll"><table><thead><tr><th scope="col">Situation</th><th scope="col">What happens</th></tr></thead><tbody>
           <tr><td>All registered requirements are resolved and no questions are pending</td><td>The agent checks evidence and records completion with a result summary. Repeating that operation does not end a new task started later.</td></tr>
           <tr><td>Requirements or questions remain open</td><td>Keep the work incomplete and list what remains. Do not clear a question by changing phases and then claim completion.</td></tr>
-          <tr><td>You decide to stop this round</td><td>Send <code>$matt-pocock end</code> to cancel the workflow, preserve outstanding requirements, and avoid marking the result as accepted.</td></tr>
+          <tr><td>You decide to stop this round</td><td>Send <code data-command>$matt-pocock end</code> to cancel the workflow, preserve outstanding requirements, and avoid marking the result as accepted.</td></tr>
           <tr><td>Recover an older record</td><td>Resume recognizable steps. Do not invent completion when the old record lacks evidence.</td></tr>
         </tbody></table></div>
         <p>If natural language does not establish the source of a route change, the agent asks you to use an existing switch command or menu. You do not need to justify a clear choice again. Switching or ending a phase never expands authorization for external actions.</p>
@@ -213,7 +215,7 @@ codex plugin add matt-pocock@matt-pocock-team</code></pre></div>
 <!-- CAPABILITIES:START -->
 <h2>Capability catalog and standalone use</h2>
 <p>All 44 public capabilities can run independently; 20 also serve as route phases. The capability count includes these phases and is not added to the six routes.</p>
-<p>If you do not know the name, send <code>$matt-pocock skills YOUR_TASK</code> for recommendations. After choosing, use <code>$matt-pocock use CAPABILITY_NAME</code> and describe your goal and scope. <a href="index.en.html#everyday">Explore six common scenarios →</a></p>
+<p>If you do not know the name, send <code data-command>$matt-pocock skills YOUR_TASK</code> for recommendations. After choosing, use <code data-command>$matt-pocock use CAPABILITY_NAME</code> and describe your goal and scope. <a href="index.en.html#everyday">Explore six common scenarios →</a></p>
 <p>All three hosts list these capabilities. Background handoffs and Git checks require Claude Code. Installing the plugin does not dispatch a task or enable any checks.</p>
 <div class="code-block"><div class="code-top"><span>Codex · Copy and send</span><button class="copy" data-copy="exercise-example" aria-label="Copy example">Copy</button></div><pre id="exercise-example">$matt-pocock use scaffold-exercises Create numbered exercises and solutions from the course outline. Preserve existing student work.</pre></div>
 <div class="code-block"><div class="code-top"><span>Codex · Copy and send</span><button class="copy" data-copy="handoff-example" aria-label="Copy example">Copy</button></div><pre id="handoff-example">$matt-pocock use claude-handoff Prepare a redacted handoff for my review. Leave the background task unstarted.</pre></div>
@@ -274,7 +276,7 @@ codex plugin add matt-pocock@matt-pocock-team</code></pre></div>
       </section>
 
       <section id="routes"><h2>Five engineering routes and an optional writing route</h2>
-        <p>Describe a task through the plugin entry point, or use <code>$matt-pocock ROUTE_NAME</code> to start a specific route explicitly.</p>
+        <p>Describe a task through the plugin entry point, or use <code data-command>$matt-pocock ROUTE_NAME</code> to start a specific route explicitly.</p>
         <div class="route-detail" id="idea-to-ship"><div><h3>Idea to ship</h3><code>idea-to-ship</code></div><p>For new features and multi-step implementation. Start with requirements discussion, then move into research, prototypes, specifications, task breakdown, implementation, review, and handoff as needed. native.29 offers whole-spec implementation and optional retrospectives. See <a href="#upstream-candidate">New branches</a>. </p></div>
         <div class="route-detail" id="hard-bug"><div><h3>Difficult bugs</h3><code>hard-bug</code></div><p>For hard-to-reproduce, intermittent, or regression issues. Establish feedback that can verify a fix, identify the cause, then implement and review.</p></div>
         <div class="route-detail" id="triage"><div><h3>Organize requirements</h3><code>triage</code></div><p>For scattered requests and open issues. Turn them into clear task descriptions, then specify, break down, and implement as needed.</p></div>
@@ -282,7 +284,7 @@ codex plugin add matt-pocock@matt-pocock-team</code></pre></div>
         <div class="route-detail" id="architecture"><div><h3>Improve architecture</h3><code>architecture</code></div><p>For modules, interfaces, and code structure. Find improvement opportunities, then choose a module for deeper design, implementation, and review.</p></div>
       </section>
 
-      <section id="writing"><h2>Optional writing route</h2><p><code>$matt-pocock writing</code> Start by collecting material. If material already exists, ask to enter <code>writing-shape</code> to draft paragraph by paragraph, or <code>writing-beats</code> to choose each narrative beat without repeating the interview.</p><p>Each round writes only the paragraph or beat you confirm. Files are reread before writing, your edits are preserved, and source material remains unchanged during drafting. Recovery checks material, article path, and continuation point, asking only for missing information. The route does not publish automatically; you judge each passage and the actual result.</p></section>
+      <section id="writing"><h2>Optional writing route</h2><p><code data-command>$matt-pocock writing</code> Start by collecting material. If material already exists, ask to enter <code>writing-shape</code> to draft paragraph by paragraph, or <code>writing-beats</code> to choose each narrative beat without repeating the interview.</p><p>Each round writes only the paragraph or beat you confirm. Files are reread before writing, your edits are preserved, and source material remains unchanged during drafting. Recovery checks material, article path, and continuation point, asking only for missing information. The route does not publish automatically; you judge each passage and the actual result.</p></section>
 
       <section id="questions"><h2>Question cards and recovery</h2>
         <details open><summary>When does the agent ask a question?</summary><p>The agent asks when a scope, cost, compatibility, or experience tradeoff needs your decision. Settled choices, independently verifiable facts, and authorized implementation should proceed directly. No card does not imply a capability was not executed.</p><p>If the host cannot collect a required product decision through a card, the agent explains the limitation and discusses it in the conversation. If a related card is already pending, you must explicitly cancel that old question before the agent can proceed with the conversational decision. Ordinary chat is not recorded as an answer to the original card, and cancellation does not make a business choice for you.</p></details>
@@ -310,8 +312,8 @@ codex plugin add matt-pocock@matt-pocock-team</code></pre></div>
       <section id="upstream-candidate"><h2>Whole-spec implementation and read-only retrospectives</h2>
         <p><strong>Included in Codex native.29.</strong> Adds <code>implement-spec</code> and <code>retro</code> to the existing 36 capabilities for a total of 38, with effective-content consultation completed in ask-matt. Both are also included in the separate Devin release and Claude 0.1.7. Their business validation and human experience remain independently tracked.</p>
         <div class="table-scroll" role="region" tabindex="0" aria-label="Whole-spec implementation and retrospective comparison"><table><thead><tr><th>What you want to do</th><th>Standalone entry</th><th>What you get</th></tr></thead><tbody>
-          <tr><td>Implement multiple tickets from a whole specification</td><td><code>$matt-pocock use implement-spec</code></td><td>An integration branch, per-ticket evidence, a unified review, and remaining blockers</td></tr>
-          <tr><td>Review a session to improve future work</td><td><code>$matt-pocock use retro</code></td><td>Evidence-backed improvement proposals that check existing project controls first</td></tr>
+          <tr><td>Implement multiple tickets from a whole specification</td><td><code data-command>$matt-pocock use implement-spec</code></td><td>An integration branch, per-ticket evidence, a unified review, and remaining blockers</td></tr>
+          <tr><td>Review a session to improve future work</td><td><code data-command>$matt-pocock use retro</code></td><td>Evidence-backed improvement proposals that check existing project controls first</td></tr>
         </tbody></table></div>
         <p><strong>New branches in Idea to Ship:</strong> <code>to-tickets</code> can lead to per-ticket <code>implement</code> or whole-spec <code>implement-spec</code>; both lead to <code>code-review</code>. After review, complete or hand off directly, or run <code>retro</code> first. The five engineering routes and writing route remain. Other routes can call a retrospective independently without changing their route, phase, or pending questions.</p>
         <p>Whole-spec implementation first checks the specification, tickets, dependencies, and authorization. Each ticket gets one owner and a separate worktree; only tickets whose dependencies are complete can start. The integration owner checks the latest integration tip, merges serially, and resolves conflicts. Each ticket uses TDD; the final integrated candidate receives a unified review. Failures, blockers, or pauses preserve the task ledger and handoff information. Dispatched work is not completed work.</p>
@@ -333,7 +335,7 @@ codex plugin add matt-pocock@matt-pocock-team</code></pre></div>
         <h3 id="upgrade">How to update</h3>
         <ol class="upgrade-steps">
           <li>Download the new ZIP for your host. In Codex, drag it into the conversation and have Codex save the old plugin package and workflow state first, then update while keeping existing configuration; see <a href="#before">Install and enable</a>. For Claude Code and Devin, follow <a href="#hosts">their own installation notes</a> to update.</li>
-          <li>Start a new task to confirm the new version is active. Saved pending cards keep their original form; recover them with “continue answering questions”. They are not converted to two-step confirmation.</li>
+          <li><a class="more" href="releases.en.html#install">Restart and verify the running version <i aria-hidden="true" class="ic" style="--symbol:url('assets/arrow-right.svg')"></i></a>. Saved pending cards keep their original form; recover them with “continue answering questions”. They are not converted to two-step confirmation.</li>
         </ol>
         <p><strong>Upgrading older versions:</strong> Back up existing state and use the new version in a new task. Save progress before continuing an old Matt task, then restart Codex after other tasks finish to prevent old and new servers writing the same task. native.17 cannot read v2 logs written by the new version; rollback requires an isolated old-state snapshot. Updating does not automatically answer or cancel pending questions.</p>
 
