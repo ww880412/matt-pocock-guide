@@ -15,7 +15,7 @@ body.product,body.downloads{margin:0;font:16px/1.65 var(--sans);color:var(--navy
 .jump{position:fixed;top:-100px;left:20px;padding:12px;background:white;z-index:50}
 .jump:focus{top:8px}
 .mast{position:sticky;top:0;background:#fff;z-index:20;border-bottom:1px solid #e8edf5;color:var(--navy);font:15px/1.45 var(--sans)}
-.mastin,.wordmark,.navtools,.mast nav,.lang,.btn,.more,.for,.for a,.note,.cta,.kicker,.spread,.termbar,.termend,.step,.entry,.hint,.route summary,.faq summary,.clip,.filelabel,.pick,.fileline,.summary a,.checker,.verify,.digest,.foot-top,.foot-base,.linkrow{display:flex;align-items:center}
+.mastin,.wordmark,.navtools,.mast nav,.lang,.btn,.more,.for,.for a,.note,.cta,.kicker,.spread,.termbar,.termend,.step,.hint,.route summary,.faq summary,.clip,.filelabel,.pick,.fileline,.summary a,.checker,.verify,.digest,.foot-top,.foot-base,.linkrow{display:flex;align-items:center}
 .mastin{height:76px;justify-content:space-between;gap:18px}
 .wordmark{gap:11px;font-size:21px;font-weight:740;letter-spacing:-.75px;white-space:nowrap;color:var(--navy)!important}
 .mark{display:grid;place-content:center;grid-auto-flow:column;background:var(--navy);width:35px;height:35px;border-radius:9px;font:bold 26px/1 Arial,sans-serif;padding-bottom:3px;color:white;letter-spacing:-1.6px}
@@ -79,15 +79,39 @@ a.note{display:inline-flex;color:#26447e;gap:9px;font-size:13px;font-weight:540}
 .termbody{padding:25px 30px 16px;min-height:289px}
 .message{margin:0 0 24px auto;background:#1f395e;border-radius:8px;padding:12px 16px;width:fit-content;max-width:95%;font:14px/1.6 var(--mono);color:#f3f8ff;overflow-wrap:anywhere}
 .response{display:block;margin-bottom:12px}
-.entry{gap:10px;color:#e6edff;font-size:15px;padding:9px 0}
-.entry .ic,.entry em{color:#ffc08c}
-.entry.green .ic,.entry.green em{color:#6adbc7}
-.entry em{font:13px var(--sans);margin-left:auto;flex:none}
 .hint{border-top:1px solid #354562;padding-top:15px;margin-top:10px;color:#bcd1f1;font-size:14px;gap:8px}
 .termend{justify-content:space-between;border-top:1px solid #2e3e5b;padding-block:14px}
 .termend small{font-size:12px}
 .termend .next{color:white;font-size:14px;flex:none}
 .next .ic{--sz:16px}
+.paths,.trail,.trail-links,.command-host,.answers{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.paths{font-size:15px;font-weight:600;color:var(--cobalt);margin-top:16px}
+.paths a+a{padding-left:12px;border-left:1px solid #becfe7}
+.paths a:hover,.trail a:hover{text-decoration:underline;text-underline-offset:4px}
+.trail{gap:10px;font-size:14px;color:#415a81}
+.trail>span{color:var(--muted2);font-size:13px}
+.trail-links{gap:6px}
+.demo-flow{display:none}
+.steps .step:disabled{opacity:.65;cursor:default}
+.steps .step:disabled:hover{background:none;color:var(--text)}
+.trail .ic{--sz:14px;color:#7387a7}
+.termbody p{font-size:15px;color:#dbe8ff}
+.termbody .message{display:block}
+.sample-export .record{font-size:13px;min-height:34px;color:#bed6ff;text-decoration:underline;text-underline-offset:3px}
+.sample-export textarea{display:block;width:100%}
+.answers{margin:14px 0 18px;gap:10px}
+.answers .answer{padding:9px 15px;font-size:14px;color:#eef5ff;border:1px solid #6481aa;border-radius:7px}
+.answers .answer[aria-pressed=true]{color:#102346;background:#dbeaff;font-weight:650;border-color:#dbeaff}
+.answers .answer[aria-pressed=true]:before{content:'✓ ';color:#15459e}
+.answers .answer:hover{border-color:#fff}
+.terminal :focus-visible{outline-color:#b8d7ff!important}
+.starts .spread{align-items:center;flex-wrap:wrap;margin-bottom:18px;gap:16px}
+.starts .spread h2{margin:0}
+.command-host{gap:4px;font-size:14px;color:var(--muted2)}
+.command-host a{padding:9px 13px;border-radius:7px}
+.command-host a[aria-current=true],.command-host a:hover{background:#eaf1ff;color:#184dcb}
+.command-host a[aria-current=true]{font-weight:650}
+.shell .route-intro{font-size:16px;max-width:47em;color:var(--text);margin-top:14px}
 .spread{justify-content:space-between;gap:24px;align-items:end}
 .flowlist,.skilllist{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:52px;align-items:start;margin-top:36px}
 details summary{cursor:pointer}
@@ -201,6 +225,7 @@ details summary{cursor:pointer}
 }
 @media(max-width:800px){
  .hero{display:flex;flex-direction:column;align-items:center;padding:44px 0 23px;text-align:center}
+ .paths{justify-content:center}
  .hero .art{width:min(100%,495px);margin:20px 0 0}
  .hero h1{font-size:49px;margin:22px 0 17px}.intro{max-width:455px}
  .cta,.for{justify-content:center}.cta{margin:23px 0}.for{gap:20px}
@@ -237,8 +262,8 @@ details summary{cursor:pointer}
  .step .ordinal{font-size:12px}.steps .step{padding:13px 10px 13px 12px;gap:12px}
  .band,.demo,.split{padding-block:45px}.shell h2{font-size:26px}
  .route summary,.faq summary{font-size:16px;min-height:65px;gap:12px}
- .termbar,.termend,.termbody{padding-inline:16px}.termbar,.entry{font-size:13px}.termbody{min-height:0}
- .hint,.termend .next,.entry em{font-size:12px}
+ .termbar,.termend,.termbody{padding-inline:16px}.termbar{font-size:13px}.termbody{min-height:0}
+ .hint,.termend .next{font-size:12px}
  .message{font-size:13px;max-width:100%}.termend{gap:9px}
  .termbar>span{font-size:10px}.kicker{font-size:12px;margin-bottom:9px}
  .code{padding:12px;gap:8px;grid-template-columns:minmax(0,1fr) auto}.code code{font-size:13px}
@@ -302,13 +327,34 @@ details summary{cursor:pointer}
  .fileline .btn span{display:none}
 }
 @media(max-width:540px){
+ html:has(body.product){scroll-padding-top:64px}
  .demo h2{font-size:22px}
  .demo .kicker{display:none}
- .termbar{display:none}
  .demo .try .ic{display:none}
- .entry{padding-block:5px}
+ .paths{font-size:13px;justify-content:center;gap:9px}
+ .paths a+a{padding-left:9px}
+ .command-host{font-size:13px}
+ .command-host a{padding:10px 8px}
+ .termbody p{font-size:14px}
+ .answers .answer{padding:9px 11px}
+ .trail{display:none}
+ .demo .demo-flow{display:block;margin-top:8px;color:#244c99;font-size:12px;line-height:1.5}
+ .demo-flow .ic{--sz:13px}
+ .steps{margin-bottom:0}
+ .demo .termbar{font-size:12px}
+ .termbar>span{display:block;font-size:10px;white-space:nowrap}
+ .termend .next{min-height:40px}
+ .termend small{font-size:11px}
  .version-test{margin-left:-36px}
 }
 
 .version-test .record{margin-top:6px;font-size:14px;font-weight:600;color:var(--cobalt)}
 .version-test textarea{width:100%;display:block}
+@media(max-width:360px){
+ .demo{padding-top:16px;gap:10px}
+ .demo .message{font-size:12px;line-height:1.45}
+ .demo .termbody p{font-size:13px;line-height:1.5}
+ .demo .termbody{padding:10px 13px}
+ .demo .steps{margin-top:8px}
+ .demo .demo-flow{font-size:11px}
+}
