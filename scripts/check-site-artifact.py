@@ -27,7 +27,7 @@ def check(site, source, stage=None):
         assert re.fullmatch(r'[a-f0-9]{64}', artifact['sha256']), 'invalid artifact hash'
         archive = site / path
         assert hashlib.sha256(archive.read_bytes()).hexdigest() == artifact['sha256'], f'{host} ZIP is not the approved release'
-        assert pathlib.Path(str(archive) + '.sha256').read_text().split()[0] == artifact['sha256'], f'{host} checksum differs'
+        assert pathlib.Path(str(archive) + '.sha256').read_text().strip() == artifact['sha256'] + '  ' + archive.name, f'{host} checksum differs'
         prefix = f'matt-pocock-{host}'
         with zipfile.ZipFile(archive) as z:
             names = z.namelist()
@@ -52,10 +52,14 @@ def check(site, source, stage=None):
             if host == 'codex':
                 assert manifest['interface']['websiteURL'].rstrip('/') == target['siteURL'].rstrip('/'), 'wrong website'
             assert (target['siteURL'] + 'guide.html') in z.read(f'{prefix}/README.md').decode(), 'wrong install guide'
-    public_files = json.loads((source / 'packaging/site-files.json').read_text())
+    policy = json.loads((source / 'packaging/web-files.json').read_text())
+    public_files = policy['files']
+    assert isinstance(public_files, dict) and {'index.html', 'guide.html', 'releases.html', 'releases.en.html'} <= set(public_files), 'missing public pages'
+    assert set(policy['sizes']) == set(artifacts), 'website and approved download hosts differ'
     expected = set(public_files) | {name for a in artifacts.values() for name in (a['downloadPath'], a['downloadPath'] + '.sha256')}
     for name in expected:
         path = pathlib.PurePosixPath(name)
+        assert str(path) == name and len(path.parts) in (1, 2), 'invalid public path'
         assert not path.is_absolute() and '..' not in path.parts, 'unsafe public path'
         for parent in (path, *path.parents):
             assert not (site / parent).is_symlink(), f'public symlink: {name}'
@@ -65,9 +69,16 @@ def check(site, source, stage=None):
         observed.update(p.relative_to(site).as_posix() for p in (site / directory).rglob('*') if p.is_file())
     assert observed == expected, f'public file set differs: {sorted(observed ^ expected)}'
     for name in public_files:
-        assert (site / name).read_bytes() == (source / 'docs/site' / name).read_bytes(), f'{name} differs from approved source'
+        assert hashlib.sha256((site / name).read_bytes()).hexdigest() == public_files[name], f'{name} differs from approved source'
     for host, artifact in artifacts.items():
         assert f'href="{target["siteURL"]}{artifact["downloadPath"]}"' in (site / 'index.html').read_text(), f'{host} download link differs'
+        size = (site / artifact['downloadPath']).stat().st_size
+        assert size == policy['sizes'][host], f'{host} download size differs'
+        for page in ('releases.html', 'releases.en.html'):
+            html = (site / page).read_text()
+            for marker in (f'href="{artifact["downloadPath"]}"', f'href="{artifact["downloadPath"]}.sha256"',
+                           f'data-version="{artifact["version"]}"', artifact['sha256'], f'data-check="{host}" data-bytes="{size}"'):
+                assert marker in html, f'{page} {host} release metadata differs: {marker}'
     for name in ('README.md','README.en.md'):
         for host, artifact in artifacts.items():
             assert artifact['version'] in (site / name).read_text(), f'{host} {name} version differs'
