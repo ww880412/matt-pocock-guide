@@ -35,9 +35,9 @@
       <h1>中断后，接着做原来的任务</h1>
       <p class="intro">从检查安装文档开始，中途再加一项要求。回到原会话，看看哪些已完成、哪些还欠证据。</p>
       <p class="guide-shortcuts"><a href="#control">启用前先看数据说明</a> · <a href="#first-task">直接开始第一个任务</a> · <a href="#reference">查命令</a> · <a href="#updates">查看升级说明</a></p>
-      <div class="article-meta"><span>已发布：Codex Desktop · native.36</span><span>更新：2026-12-13</span></div>
+      <div class="article-meta"><span>已发布：Codex Desktop · native.37</span><span>更新：2026-12-13</span></div>
 
-      <p class="section-note">安装与日常操作适用于 Codex native.36 的 44 项能力；整规格实施与只读复盘的用法见<a href="#upstream-candidate">新增能力说明</a>。</p>
+      <p class="section-note">安装与日常操作适用于 Codex native.37 的 44 项能力；整规格实施与只读复盘的用法见<a href="#upstream-candidate">新增能力说明</a>。</p>
 
       <section id="control"><h2>启用前，先看 Matt 会记录什么</h2>
         <p><strong>即使还没启动工作流，普通消息也可能留下本机记录。</strong>三个宿主都会在 <code>SessionStart</code> 读取会话和项目路径，在 <code>UserPromptSubmit</code> 读取输入以识别命令。hooks 可以写入路径索引、会话元数据和状态标记，并把上下文交回宿主。</p>
@@ -71,21 +71,21 @@
       </section>
 
       <section id="hosts"><h2>先确认宿主与可获取的版本</h2>
-        <p>同一套任务核心已适配 Codex、Claude Code 和 Devin CLI。当前公开下载分别是 <strong>Codex native.36 · 44 项能力</strong>、<strong>Devin 0.1.15+devin.20261213 · 44 项能力</strong>和 <strong>Claude Code 0.1.14 · 44 项能力</strong>。以下 Codex 操作说明不自动适用于其他宿主。</p>
+        <p>同一套任务核心已适配 Codex、Claude Code 和 Devin CLI。当前公开下载分别是 <strong>Codex native.37 · 44 项能力</strong>、<strong>Devin 0.1.16+devin.20261213 · 44 项能力</strong>和 <strong>Claude Code 0.1.15 · 44 项能力</strong>。以下 Codex 操作说明不自动适用于其他宿主。</p>
         <p>准备可用的宿主账号、Node.js 和测试项目。先看<a href="#control">数据和退出说明</a>，核对包内 SHA256SUMS、插件清单、MCP 和 hooks，再决定是否安装。</p>
         <p>三端已发布版都做过样例文档的模型检查。这里的中断、恢复和退出步骤供你在本机复核，尚未逐端完成本例的真人验收。Codex native 和兼容 MCP 变体只能启用一个。原生 Desktop 卡片仍需现场确认。</p>
         <h3 id="devin">Devin CLI：独立安装包，使用 TTY 交互</h3>
         <p>先看<a href="#control">数据与授权</a>，需要已登录的 Devin CLI、Node.js 和 TTY。</p>
         <p>此前的 Devin CLI 实测覆盖工作流、菜单、选项作答、自定义输入、Esc 后恢复、可选题、超时与会话恢复。</p>
         <p><strong>交互问答使用 TTY 终端。</strong>已测 ACP/print 路径没有作答通道，原生问题会自动取消且没有业务答案，不能用于交互验收。限定真实宿主场景已覆盖压缩后正文重投、残留锁自动恢复，以及答案提交两个精确边界的中断恢复；首次自动重放可能被可信会话校验拒绝，新一次调用可以恢复结果，回执没有重复。跨设备身份与真人交互仍未验证，现有样本不代表所有恢复路径通过。</p>
-        <p><a href="downloads/matt-pocock-devin.zip" download="matt-pocock-devin.zip">下载 Devin 0.1.15+devin.20261213 · ZIP</a>，解压到稳定目录，按包内 README 核对校验值、MCP 和 hooks 后安装。新版包含 44 项能力、implement-spec / retro 与完整 ask-matt 能力咨询；从旧本地候选升级时，先保存原 source 路径和会话状态，不覆盖用户修改。</p>
+        <p><a href="downloads/matt-pocock-devin.zip" download="matt-pocock-devin.zip">下载 Devin 0.1.16+devin.20261213 · ZIP</a>，解压到稳定目录，按包内 README 核对校验值、MCP 和 hooks 后安装。新版包含 44 项能力、implement-spec / retro 与完整 ask-matt 能力咨询；从旧本地候选升级时，先保存原 source 路径和会话状态，不覆盖用户修改。</p>
         <pre><code>devin plugins info matt-pocock</code></pre>
         <p>已有安装时，先记录来源，保留旧包和会话状态。确认无冲突并接受权限后再安装。</p>
         <p>在 macOS 或 Linux 终端进入解压目录 <code>matt-pocock-devin</code></p><pre><code>devin plugins install --local "$PWD/plugins/matt-pocock"</code></pre>
         <p>确认信任后，在新的 Devin TTY 会话中使用 <code>/matt-pocock:matt-pocock</code>。已有任务不会自动切换到新包；随包指南保留构建时的快照，最新分发状态以本网站为准。</p>
-        <h3 id="claude">Claude Code：0.1.14 独立安装包</h3>
+        <h3 id="claude">Claude Code：0.1.15 独立安装包</h3>
         <p>先看<a href="#control">数据与授权</a>，需要已登录的 Claude Code 和 Node.js。</p>
-        <p><a href="downloads/matt-pocock-claude.zip" download="matt-pocock-claude.zip">下载 Claude Code 0.1.14 · ZIP</a>，解压到稳定目录，按包内 README 与 SHA256SUMS 核对文件。包内不含账号或用户配置，使用你已有的 Claude 登录。</p>
+        <p><a href="downloads/matt-pocock-claude.zip" download="matt-pocock-claude.zip">下载 Claude Code 0.1.15 · ZIP</a>，解压到稳定目录，按包内 README 与 SHA256SUMS 核对文件。包内不含账号或用户配置，使用你已有的 Claude 登录。</p>
         <p>在 macOS 或 Linux 终端进入解压目录 <code>matt-pocock-claude</code></p><pre><code>claude --plugin-dir "$PWD/plugins/matt-pocock"</code></pre>
         <p>核对宿主提示的权限，认可后再确认信任。在新会话中使用 <code>/matt-pocock:matt-pocock</code>。从旧候选升级时保留旧包与会话状态，不覆盖用户修改；已有会话不会自动热更新。</p>
         <p>两端均可发送 <code>/matt-pocock:matt-pocock status</code> 查询当前状态，再试<a href="#first-task">中断与恢复</a>。</p>
@@ -325,11 +325,11 @@ codex plugin add matt-pocock@matt-pocock-team</code></pre></div>
 
       <section id="updates"><h2>本版变化与升级</h2>
         <div class="release-current">
-          <p class="release-meta"><span class="release-flag-tag">当前版本</span><span>2026-12-13 · Codex native.36 / Claude Code 0.1.14 / Devin 0.1.15+devin.20261213</span></p>
-          <h3>单独取消一项要求，保留其他进度</h3>
-          <p>要求 ID 可以包含中文和空格。有待答问题时，先回答或明确取消该问题，再取消单项要求。</p>
-          <p>宿主重复发送带相同标识的旧结束命令时，新任务仍可继续。链接目录也能启动插件。</p>
-          <p>安装前可查看数据使用与退出说明。本版修正 native.35 的查看器许可遗漏，中英文架构图均附 Archify 许可并移除远程字体。</p>
+          <p class="release-meta"><span class="release-flag-tag">当前版本</span><span>2026-12-13 · Codex native.37 / Claude Code 0.1.15 / Devin 0.1.16+devin.20261213</span></p>
+          <h3>追加任务逐项核对，避免提前完成</h3>
+          <p>只在证据里写下任务编号，任务仍会留在待办里。用 status 查看尚未核对的任务。</p>
+          <p>如果已有要求确实覆盖了追加任务，助手要指出已满足的要求并写明理由。扩大范围时仍需登记新要求。</p>
+          <p>Codex 同步提问减少了重复读取。连接失败时，诊断日志记录错误类别，省略异常正文。</p>
         </div>
 
         <h3 id="upgrade">如何更新</h3>
@@ -342,6 +342,13 @@ codex plugin add matt-pocock@matt-pocock-team</code></pre></div>
         <h3 id="history">版本历史</h3>
         <p class="section-note">按发布时间倒序；展开查看各版变化与当时的验证边界。</p>
         <div class="release-history">
+<details><summary><strong>native.36 · 单独取消一项要求，保留其他进度</strong></summary>
+          <p class="release-meta"><span class="release-flag-tag">历史版本</span><span>2026-12-13 · Codex native.36 / Claude Code 0.1.14 / Devin 0.1.15+devin.20261213</span></p>
+          <h3>单独取消一项要求，保留其他进度</h3>
+          <p>要求 ID 可以包含中文和空格。有待答问题时，先回答或明确取消该问题，再取消单项要求。</p>
+          <p>宿主重复发送带相同标识的旧结束命令时，新任务仍可继续。链接目录也能启动插件。</p>
+          <p>安装前可查看数据使用与退出说明。本版修正 native.35 的查看器许可遗漏，中英文架构图均附 Archify 许可并移除远程字体。</p>
+</details>
 <details><summary><strong>native.35 · 追加的任务也要核对后才能完成</strong></summary>
           <p class="release-meta"><span class="release-flag-tag">历史版本</span><span>2026-12-12 · Codex native.35 / Claude Code 0.1.13 / Devin 0.1.14+devin.20261212</span></p>
           <h3>追加的任务也要核对后才能完成</h3>

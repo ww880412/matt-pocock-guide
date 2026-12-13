@@ -44,11 +44,11 @@ The [architecture page](https://ww880412.github.io/matt-pocock-guide/architectur
 
 | Host | Version | Package and instructions |
 | --- | --- | --- |
-| Codex | `0.1.0-native.36+codex.20261213071000` | [ZIP · SHA-256 · Setup](https://ww880412.github.io/matt-pocock-guide/releases.en.html?host=codex) |
-| Claude Code | `0.1.14` | [ZIP · SHA-256 · Setup](https://ww880412.github.io/matt-pocock-guide/releases.en.html?host=claude) |
-| Devin CLI | `0.1.15+devin.20261213` | [ZIP · SHA-256 · Setup](https://ww880412.github.io/matt-pocock-guide/releases.en.html?host=devin) |
+| Codex | `0.1.0-native.37+codex.20261213134500` | [ZIP · SHA-256 · Setup](https://ww880412.github.io/matt-pocock-guide/releases.en.html?host=codex) |
+| Claude Code | `0.1.15` | [ZIP · SHA-256 · Setup](https://ww880412.github.io/matt-pocock-guide/releases.en.html?host=claude) |
+| Devin CLI | `0.1.16+devin.20261213` | [ZIP · SHA-256 · Setup](https://ww880412.github.io/matt-pocock-guide/releases.en.html?host=devin) |
 
-These packages include Task State SDK 0.6.5 and 44 capabilities. You need Node.js and a working host account. Devin questions require an interactive TTY. Use one Codex variant at a time.
+These packages include Task State SDK 0.6.6 and 44 capabilities. You need Node.js and a working host account. Devin questions require an interactive TTY. Use one Codex variant at a time.
 
 1. Review [local data and removal](https://ww880412.github.io/matt-pocock-guide/guide.en.html#control). Verify the ZIP and inspect its manifest, MCP and hooks. Back up state and stop old processes before an upgrade.
 2. Choose your host above. Follow its installation steps and review trust separately. In a new session, verify the active path and version. A response to `status` alone does not identify the loaded release.
@@ -56,7 +56,7 @@ These packages include Task State SDK 0.6.5 and 44 capabilities. You need Node.j
 
 ## Release notes · 2026-12-13
 
-You can [cancel one requirement](https://ww880412.github.io/matt-pocock-guide/releases.en.html#changes) without clearing other work. The standalone Codex CLI, Claude Code and Devin CLI were tested for resume and single cancellation. Codex Desktop’s bundled process was tested for document review. Automatic Desktop recovery and native pagination remain unverified.
+This release [checks each added task](https://ww880412.github.io/matt-pocock-guide/releases.en.html#changes). Mentioning a task ID in evidence leaves it pending. Use status to check outstanding items. Pagination in the native Desktop window still awaits user verification.
 
 ## Credits
 
