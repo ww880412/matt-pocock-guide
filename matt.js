@@ -33,7 +33,11 @@ function reveal(){
  const id=location.hash.slice(1);
  const el=document.getElementById(anchors.get(id)||id);
  if(anchors.has(id)&&el&&!el.matches('details'))el.scrollIntoView();
- if(el?.matches('details')) {el.open=true;requestAnimationFrame(()=>el.scrollIntoView({block:'start'}))}
+ if(el?.matches('details')) {
+  el.open=true;
+  const target=el.closest('#get-started')||el;
+  requestAnimationFrame(()=>target.scrollIntoView({block:'start'}));
+ }
 }
 addEventListener('hashchange',reveal);
 const steps=all('[data-demo]'),next=$('[data-next]');
@@ -47,29 +51,75 @@ function refreshSwitch(current=location){
  url.hash=current.hash;
  alt.href=url;
 }
-function show(idx,update=true){
+const answers=all('#demo [data-answer]');
+const sample=$('.sample-export');
+const starts=$('#get-started');
+const current=()=>steps.findIndex(el=>el.getAttribute('aria-pressed')==='true');
+const selected=()=>answers.find(el=>el.getAttribute('aria-pressed')==='true')?.dataset.answer;
+function refreshExamples(){
+ // The visible example is authoritative even where file URLs cannot use replaceState.
+ const open=$('details[open]',starts);
+ const answer=selected();
+ for(const a of [...all('[data-example-host]',starts),$('[data-language]')]){
+  const url=new URL(a.href);
+  if(a.dataset.exampleHost)url.hash=open?.id||starts.id;
+  url.searchParams.set('step',String(current()+1));
+  if(answer)url.searchParams.set('filter',answer);
+  else url.searchParams.delete('filter');
+  a.href=url;
+ }
+}
+function show(idx,answer,update=true){
+ if(idx===2&&!answer)idx=1;
  if(update){
   const url=new URL(location.href);
   url.searchParams.set('step',String(idx+1));
+  if(answer)url.searchParams.set('filter',answer);
+  else url.searchParams.delete('filter');
   url.hash='demo';
   if(url.protocol!=='file:')history.replaceState(history.state,'',url);
   refreshSwitch(url);
  }
+ sample.hidden=idx===0||!answer;
+ next.disabled=idx===1&&!answer;
+ steps[2].disabled=!answer;
+ resetRecord(sample);
  prev.disabled=idx===0;
  steps.forEach((step,n)=>step.setAttribute('aria-pressed',String(n===idx)));
+ answers.forEach(el=>el.setAttribute('aria-pressed',String(el.dataset.answer===answer)));
+ all('[data-result]').forEach(el=>el.hidden=el.dataset.result!==(answer||'none'));
  all('[data-screen]').forEach((el,i)=>el.hidden=i!==idx);
+ refreshExamples();
  $('[data-number]').textContent='0'+(idx+1);
  next.lastChild.textContent=idx===2?t('重新演示','Replay'):t('下一步','Next step');
  next.firstChild.style.setProperty('--symbol','url("assets/'+(idx===2?'rotate-ccw':'arrow-right')+'.svg")');
 }
-steps.forEach((el,id)=>el.addEventListener('click',()=>show(id)));
 if(steps.length){
- const current=()=>steps.findIndex(el=>el.getAttribute('aria-pressed')==='true');
- const restore=()=>show(Math.max(0,['1','2','3'].indexOf(new URL(location.href).searchParams.get('step'))),false);
+ steps.forEach((el,id)=>el.addEventListener('click',()=>show(id,selected())));
+ answers.forEach(el=>el.addEventListener('click',()=>show(current(),el.dataset.answer)));
+ starts.addEventListener('toggle',refreshExamples,true);
+ // language.js rebuilds the language link from the address bar on anchor jumps.
+ addEventListener('hashchange',refreshExamples);
+ $('[data-sample]').addEventListener('click',()=>copyRecord(sample,{
+  simulation:true,route:'idea-to-ship',defaultFilter:selected(),
+  expectedTasks:selected()==='open'?['fix-login']:['write-docs','fix-login'],
+  ...(current()===2?{exampleResult:['fix-login'],matchesExample:selected()==='open'}:{})
+ }));
+ const restore=()=>{
+  const params=new URL(location.href).searchParams;
+  const step=Math.max(0,steps.findIndex((_,i)=>String(i+1)===params.get('step')));
+  const answer=answers.find(el=>el.dataset.answer===params.get('filter'));
+  show(step,answer?.dataset.answer,false);
+ };
  restore();
- addEventListener('popstate',restore);
- next.addEventListener('click',()=>show((current()+1)%steps.length));
- prev.addEventListener('click',()=>show(current()-1));
+ if(location.protocol!=='file:')addEventListener('popstate',restore);
+ function move(idx){
+  show(idx,current()===2&&idx===0?undefined:selected());
+  if(idx===1)(answers.find(a=>a.getAttribute('aria-pressed')==='true')||answers[0]).focus({preventScroll:true});
+  if(idx===0)next.focus({preventScroll:true});
+ }
+ next.addEventListener('click',()=>move((current()+1)%steps.length));
+ prev.addEventListener('click',()=>move(current()-1));
 }
 const input=$('.search input');
 if(input){
@@ -118,6 +168,7 @@ function choose(){
  choices.forEach(el=>el.setAttribute('aria-current',String(el.dataset.choice===host)));
  all('[data-host]').forEach(el=>el.hidden=el.dataset.host!==host);
  all('[data-current],[data-tool]').forEach(el=>el.textContent=hosts[host]);
+ all('[data-example-host]').forEach(a=>a.setAttribute('aria-current',String(a.dataset.exampleHost===host)));
  for(const a of links){
   const url=new URL(a.href);
   if(host==='codex'&&!requested)url.searchParams.delete('host');
@@ -132,7 +183,7 @@ if(!choices.length&&['claude','devin'].includes(host)){
  // Adapt copyable workflow examples, leaving host-specific installation instructions intact.
  const badge=$('[data-release-label]');
  if(badge)badge.textContent=badge.dataset[host];
- const examples=all('.product .code code,[data-screen] .message,[data-command],#completion code');
+ const examples=all('.product .code code,[data-command],#completion code');
  for(const button of all('[data-copy]')){
   const code=document.getElementById(button.dataset.copy);
   if(code&&code.textContent.startsWith('$matt-pocock'))examples.push(code);
@@ -155,6 +206,22 @@ choices.forEach(el=>el.addEventListener('click',e=>{
  history.pushState(null,'',url);choose();
 }));
 addEventListener('popstate',choose);
+function resetRecord(panel){
+ $('textarea',panel)?.remove();
+ $('.record',panel).textContent=t('复制为 JSON','Copy as JSON');
+}
+async function copyRecord(panel,snapshot){
+ const copy=$('.record',panel);
+ const json=JSON.stringify(snapshot,null,2);
+ try{
+  await navigator.clipboard.writeText(json);
+  copy.textContent=t('已复制 JSON','JSON copied');
+ }catch{
+  const output=$('textarea',panel)||panel.appendChild(document.createElement('textarea'));
+  output.readOnly=true;output.value=json;output.select();
+  copy.textContent=t('请手动复制','Copy selection');
+ }
+}
 all('[data-version]').forEach(panel=>{
  const response=$('[data-answer]',panel),field=$('input[type=text]',panel);
  const status=$('[role=status]',panel);
@@ -165,25 +232,11 @@ all('[data-version]').forEach(panel=>{
   else if(version!==panel.dataset.version)status.textContent=t('版本不匹配。检查旧进程、重复安装和加载路径。','Version mismatch. Check old processes, duplicate installations and the active path.');
   else status.textContent=t('你核实的版本与本次发布一致。','The version you verified matches this release.');
  };
- const copy=$('[data-record]',panel);
- copy.addEventListener('click',async()=>{
-  const snapshot={host:panel.closest('[data-host]').dataset.host,expected:panel.dataset.version,
-   responded:response.checked,reportedVersion:field.value.trim(),result:status.textContent};
-  const json=JSON.stringify(snapshot,null,2);
-  try{
-   await navigator.clipboard.writeText(json);
-   copy.textContent=t('已复制 JSON','JSON copied');
-  }catch{
-   const output=$('textarea',panel)||panel.appendChild(document.createElement('textarea'));
-   output.readOnly=true;output.value=json;output.select();
-   copy.textContent=t('请手动复制','Copy selection');
-  }
- });
- panel.addEventListener('input',()=>{
-  compare();
-  $('textarea',panel)?.remove();
-  copy.textContent=t('复制为 JSON','Copy as JSON');
- });
+ $('[data-record]',panel).addEventListener('click',()=>copyRecord(panel,{
+  host:panel.closest('[data-host]').dataset.host,expected:panel.dataset.version,
+  responded:response.checked,reportedVersion:field.value.trim(),result:status.textContent
+ }));
+ panel.addEventListener('input',()=>{compare();resetRecord(panel)});
  addEventListener('pageshow',compare);
 });
 all('[data-check]').forEach(btn=>{
