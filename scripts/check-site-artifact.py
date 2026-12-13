@@ -34,6 +34,15 @@ def check(site, source, stage=None):
             assert len(names) == len(set(names)), 'duplicate ZIP entries'
             assert all(not n.startswith('/') and '..' not in pathlib.PurePosixPath(n).parts and '\\' not in n for n in names), 'unsafe ZIP'
             assert all(not stat.S_ISLNK(i.external_attr >> 16) for i in z.infolist()), 'ZIP symlink'
+            lib = f'{prefix}/plugins/matt-pocock/lib/'
+            for legal in ('LICENSE', 'NOTICE.md', 'resources/LICENSE', 'resources/NOTICE.md', 'resources/matt/LICENSE', 'docs/open-source/Archify-LICENSE.txt'):
+                assert z.read(lib + legal).strip(), f'{host} empty license or notice: {legal}'
+            if host == 'codex':
+                license_text = z.read(lib + 'docs/open-source/Archify-LICENSE.txt').strip()
+                assert b'tt-a1i' in license_text and b'Cocoon AI' in license_text
+                for page in ('harness-map.html', 'harness-map.en.html'):
+                    assert license_text in z.read(lib + 'docs/site/' + page), f'{page} missing Archify license'
+                    assert license_text in (site / page).read_bytes(), f'site {page} missing Archify license'
             manifest = json.loads(z.read(f'{prefix}/plugins/matt-pocock/.{host}-plugin/plugin.json'))
             assert manifest['name'] == 'matt-pocock', f'{host} manifest name differs'
             assert manifest['version'] == artifact['version'], f'{host} manifest version differs'

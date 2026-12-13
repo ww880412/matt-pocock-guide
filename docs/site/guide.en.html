@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
   <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="First use of the Matt Pocock plugin in Codex: start a workflow, discuss requirements, write a specification, break down tasks, recover questions, and use common commands.">
+  <meta name="description" content="Set up Matt on Codex, Claude Code or Devin CLI, add a requirement, resume the original session and check progress or stop.">
   <meta name="theme-color" content="#ffffff"><title>Complete user guide · Matt Pocock engineering workflows</title>
   <link rel="stylesheet" href="styles.css"><script src="site.en.js" defer></script>
   <link rel="stylesheet" href="language.css"><script src="language.js"></script>
@@ -20,7 +20,7 @@
       <p class="sidebar-label">User guide</p>
       <nav class="doc-nav" aria-label="Chapter navigation">
         <span class="doc-nav-group">First use</span>
-        <a href="#hosts">Host support and downloads</a> <a href="#before">Install and enable in Codex</a> <a href="#start">01 Start your first task</a> <a href="#spec">02 How the agent proceeds</a> <a href="#tickets">03 How you participate</a> <a href="#completion">Complete or cancel</a>
+        <a href="#control">Access and data</a> <a href="#hosts">Host support and downloads</a> <a href="#before">Install and enable in Codex</a> <a href="#first-task">First task and resume</a> <span class="doc-nav-group">Feature example</span> <a href="#feature">01 Discuss requirements</a> <a href="#spec">02 How the agent proceeds</a> <a href="#tickets">03 How you participate</a> <a href="#completion">Complete or cancel</a>
         <span class="doc-nav-group">Daily reference</span>
         <a href="#reference">Manual commands</a> <a href="#entry">Entry points and automatic triggers</a> <a href="#capabilities">Use a capability on its own</a> <a href="#routes">Engineering routes</a> <a href="#writing">Optional writing route</a> <a href="#questions">Questions and recovery</a> <a href="#troubleshooting">Common problems</a>
         <span class="doc-nav-group">Upgrade and learn more</span>
@@ -30,32 +30,69 @@
     </div></aside>
     <main class="article" id="main">
       <div class="breadcrumb"><a href="index.en.html">Documentation home</a> <span aria-hidden="true">/</span> <span>User guide</span></div>
-      <h1>Start with an idea</h1>
-      <p class="intro">Install first, then try “Add tag filtering to the task list”: you describe the goal and boundaries, the agent proceeds with the work, and returns to the conversation when you need to decide.</p>
-      <p class="guide-shortcuts">Already installed? <a href="#start">Start your first task</a> · <a href="#reference">Find a command</a> · <a href="#updates">Read upgrade notes</a></p>
-      <div class="article-meta"><span>Released: Codex Desktop · native.35</span> <span>Updated: 2026-12-12</span></div>
+      <h1>Pick up where you left off</h1>
+      <p class="intro">Check an installation guide, add a requirement partway through and come back to the original session. See what is done and what still needs evidence.</p>
+      <p class="guide-shortcuts"><a href="#control">Review data use before enabling</a> · <a href="#first-task">Start your first task</a> · <a href="#reference">Find a command</a> · <a href="#updates">Read upgrade notes</a></p>
+      <div class="article-meta"><span>Released: Codex Desktop · native.36</span> <span>Updated: 2026-12-13</span></div>
 
-      <p class="section-note">Installation and daily operations cover the 44 capabilities in Codex native.35. For whole-spec implementation and read-only retrospectives, see <a href="#upstream-candidate">New capabilities</a>. </p>
+      <p class="section-note">Installation and daily operations cover the 44 capabilities in Codex native.36. For whole-spec implementation and read-only retrospectives, see <a href="#upstream-candidate">New capabilities</a>. </p>
+
+      <section id="control"><h2>Before enabling Matt, review what it records</h2>
+        <p><strong>Even an ordinary message outside a workflow can leave a local record.</strong> On all three hosts, <code>SessionStart</code> reads session and project information. <code>UserPromptSubmit</code> reads your input to recognize commands. The hooks can write a path index, session metadata and state markers, then return context to the host.</p>
+        <p>Task records can include scope, requirements, evidence, questions and receipts containing answers. A follow-up may leave only a reference and a hash. Do not rely on a full copy of every message or enter secrets. The host manages its own chats, logs and model requests separately.</p>
+        <ul>
+          <li><strong>Codex</strong> may read the current transcript when starting a session, following a fork or reconciling a changed history path. It looks in <code>sessions</code> and <code>archived_sessions</code> for parent records up to the fork point. The native package also checks the transcript for questions and actual replies.</li>
+          <li><strong>Claude Code</strong> may read the host transcript and follow parent messages on the selected branch. Both hosts verify markers against local records. A fork can inherit progress. Returning to an earlier stage can retain later requirements and the final status of the same task.</li>
+          <li><strong>Devin CLI</strong> resumes by session ID without following parent transcripts. <code>PreToolUse</code> handles Matt tool identity and binds <code>ask_user_question</code> prompts. <code>PostToolUse</code> saves matched answers and output from successful calls. <code>PostCompaction</code> resets material delivery state.</li>
+        </ul>
+        <p>Matt uses the first configured state root below and falls back to the last path.</p>
+        <p><code>MATT_POCOCK_STATE_ROOT</code> → <code>$XDG_STATE_HOME/matt-pocock</code> → <code>~/.local/state/matt-pocock/</code></p>
+        <p>Event logs accumulate and may remain after ending a task, disabling Matt or uninstalling it. The Codex guide and diagrams work offline. Older packages may contact Google Fonts. Downloads and external links require internet access. Downloads point to the published version.</p>
+        <details><summary>Decline, revoke access or uninstall</summary>
+          <p>Before enabling Matt, inspect the manifest, MCP server, hook events, commands and actual paths. You can decline or cancel installation. Review changes to definitions or paths again. Ending a workflow leaves permissions in place.</p>
+          <ul>
+            <li>In Codex, disable both Matt hooks, revoke their trust and disable or remove Matt. Leave other plugins alone. If individual revocation is unavailable, disable Matt and check with your host administrator.</li>
+            <li>Quit Claude Code and restart without Matt’s <code>--plugin-dir</code> argument. If a persistent copy is also installed, disable or uninstall it in plugin management and revoke its permissions.</li>
+            <li>In Devin, run <code>devin plugins info matt-pocock</code> to check the source. Follow <code>devin plugins --help</code> for the installed version to disable or uninstall only Matt and check its permissions.</li>
+          </ul>
+          <p>Restart and verify that neither the Matt MCP server nor its hooks load. Keep a copy of the old package and any edits before removing installation files.</p>
+        </details>
+        <details><summary>Back up, remove one project or restore</summary>
+          <ol>
+            <li>Quit all hosts and plugin processes using this root. Confirm the actual path. Copy the whole tree to private storage with paths intact and compare the file list and contents. A backup can include multiple projects. Keep it private.</li>
+            <li>In <code>host/index/sessionId</code> match the exact project path in <code>projectDir</code> to find all related sessions. Verify each <code>projectId</code> and <code>sessionId</code>. Substitute codex, claude or devin for host and use the actual IDs.</li>
+            <li>Once ownership is clear, move <code>host/projectId</code> and the matching index files outside the root, preserving their layout. The directory includes <code>sessionId.jsonl</code> with events and receipts, metadata, markers and possible quarantined files. Also check <code>host/index/corrupt</code> and <code>devin/calls</code> and move only verified matches. Stop at unknown files, links or locks. Keep shared logs and other projects intact.</li>
+            <li>Check that the target indexes and receipts are gone and other projects are intact. If Matt is still enabled, try resuming another project. To restore, stop all related processes. Return the project and matching indexes from one backup to vacant paths. Recheck the original session with a matching version. Keep newer records separate to avoid overwriting them.</li>
+          </ol>
+          <p>Discard moved copies and obsolete backups only when you can give up recovery. Check host history, forks and other backups separately. Reopening the project can create new records.</p>
+        </details>
+      </section>
 
       <section id="hosts"><h2>Check your host and available version first</h2>
-        <p>The same task core supports Codex, Claude Code, and Devin CLI. Current public downloads are <strong>Codex native.35 · 44 capabilities</strong>, <strong>Devin 0.1.14+devin.20261212 · 44 capabilities</strong> and <strong>Claude Code 0.1.13 · 44 capabilities</strong>. The Codex instructions below do not automatically apply to other hosts.</p>
+        <p>The same task core supports Codex, Claude Code, and Devin CLI. Current public downloads are <strong>Codex native.36 · 44 capabilities</strong>, <strong>Devin 0.1.15+devin.20261213 · 44 capabilities</strong> and <strong>Claude Code 0.1.14 · 44 capabilities</strong>. The Codex instructions below do not automatically apply to other hosts.</p>
+        <p>Prepare a working host account, Node.js and a test project. Read the <a href="#control">data and exit instructions</a> and check SHA256SUMS, the manifest, MCP and hooks before deciding whether to install.</p>
+        <p>The published releases on all three hosts have run a sample document review with a model. This interruption, resume and exit exercise still needs hands-on validation on each host. Enable only one Codex variant, native or legacy MCP. Native Desktop card display still needs direct confirmation.</p>
         <h3 id="devin">Devin CLI: separate package with TTY interaction</h3>
-        <p>Real Devin CLI tests covered workflows, menus, choice answers, custom input, recovery after Esc, optional questions, timeouts, and session recovery. Two later fixes for subdirectory startup and omitted question defaults received targeted rechecks.</p>
+        <p>Read about <a href="#control">data and access</a> first. Use a signed-in Devin CLI, Node.js and a TTY.</p>
+        <p>Earlier Devin CLI checks covered workflows, menus, choices, custom answers, recovery after Esc, optional questions, timeouts and session resume.</p>
         <p><strong>Interactive questions use a TTY terminal.</strong> The tested ACP/print path has no answer channel: native questions cancel automatically without a business answer, so it cannot validate interaction. Bounded real-host scenarios covered content redelivery after compaction, stale-lock recovery, and interruption recovery at two exact answer-submission boundaries. Trusted-session validation may reject the first automatic replay; a new invocation can recover the result without duplicate receipts. Cross-device identity and human interaction remain unverified; these samples do not cover every recovery path.</p>
-        <p><a href="https://ww880412.github.io/matt-pocock-guide/downloads/matt-pocock-devin.zip" download="matt-pocock-devin.zip">Download Devin 0.1.14+devin.20261212 · ZIP</a>, extract to a stable directory, then follow the bundled README to verify checksums, MCP, and hooks before installing. This version includes 44 capabilities, implement-spec / retro, and full ask-matt capability consultation. When upgrading an older local candidate, save its source path and session state first; preserve user changes.</p>
-        <pre><code>devin plugins info matt-pocock
-devin plugins install --local /absolute/path/matt-pocock-devin/plugins/matt-pocock</code></pre>
-        <p>Complete the host trust confirmation during installation, then use a new Devin TTY session to run <code>/matt-pocock:matt-pocock</code>. Existing tasks do not switch packages automatically. The bundled guide is a build-time snapshot; this website carries the latest distribution status.</p>
-        <h3 id="claude">Claude Code: standalone 0.1.13 package</h3>
-        <p><a href="https://ww880412.github.io/matt-pocock-guide/downloads/matt-pocock-claude.zip" download="matt-pocock-claude.zip">Download Claude Code 0.1.13 · ZIP</a>, extract to a stable directory, and verify files against the bundled README and SHA256SUMS. The package contains no account or user configuration; use your existing Claude login.</p>
+        <p><a href="https://ww880412.github.io/matt-pocock-guide/downloads/matt-pocock-devin.zip" download="matt-pocock-devin.zip">Download Devin 0.1.15+devin.20261213 · ZIP</a>, extract to a stable directory, then follow the bundled README to verify checksums, MCP, and hooks before installing. This version includes 44 capabilities, implement-spec / retro, and full ask-matt capability consultation. When upgrading an older local candidate, save its source path and session state first; preserve user changes.</p>
+        <pre><code>devin plugins info matt-pocock</code></pre>
+        <p>If already installed, record the source and keep the previous package and session state. When ready to install, substitute the actual extraction path in the next command.</p>
+        <pre><code>devin plugins install --local /absolute/path/matt-pocock-devin/plugins/matt-pocock</code></pre>
+        <p>After approving trust, start a new Devin TTY session and enter <code>/matt-pocock:matt-pocock</code>. Existing tasks do not switch packages automatically. The bundled guide is a build-time snapshot; this website carries the latest distribution status.</p>
+        <h3 id="claude">Claude Code: standalone 0.1.14 package</h3>
+        <p>Read about <a href="#control">data and access</a> first. Use a signed-in Claude Code and Node.js.</p>
+        <p><a href="https://ww880412.github.io/matt-pocock-guide/downloads/matt-pocock-claude.zip" download="matt-pocock-claude.zip">Download Claude Code 0.1.14 · ZIP</a>, extract to a stable directory, and verify files against the bundled README and SHA256SUMS. The package contains no account or user configuration; use your existing Claude login.</p>
         <pre><code>claude --plugin-dir /absolute/path/matt-pocock-claude/plugins/matt-pocock</code></pre>
-        <p>Confirm trust when the host prompts you, then use a new session to run <code>/matt-pocock:matt-pocock</code>. Keep the old package and session state when upgrading a candidate, and preserve user changes. Existing sessions do not hot-update automatically.</p>
-        <p>Historical package 0.1.0 passed 13 functional checks on Claude Code 2.1.284, including tool declarations, routes and phases, main content and reference loading, recovery, and ending workflows; the full ask description was delivered. The existing default-profile model invocation record is BLOCKED_AUTH, adding no acceptance evidence at that layer. Human question-answering experience, other host versions, hot loading, and business outcomes of implement-spec / retro remain unverified.</p>
+        <p>Check the requested permissions and approve only if you agree. In a new session, enter <code>/matt-pocock:matt-pocock</code>. Keep the old package and session state when upgrading a candidate, and preserve user changes. Existing sessions do not hot-update automatically.</p>
+        <p>On either CLI, send <code>/matt-pocock:matt-pocock status</code> to check status, then try <a href="#first-task">interrupting and resuming a task</a>. </p>
         <p>Three-option confirmation on one card applies only to synchronous Codex questions. All three hosts check new questions for blank or duplicate options and verify that the recommendation matches an option exactly.</p>
         <p class="section-note">The three hosts are packaged and validated separately. Their download entries define formal distribution status; a temporary validation install does not imply an ongoing installation.</p>
       </section>
 
       <section id="before"><h2>Install and enable</h2>
+        <p>Read about <a href="#control">data, backups and revocation</a> first. Check your Codex login, Node.js and the plugin source. Enable only one Codex variant.</p>
         <p>This plugin connects Matt Pocock methods into resumable workflows and integrates Codex native questions. For suitable use cases, see <a href="index.en.html#comparison">Two ways to use it</a>; the instructions below target Codex Desktop.</p>
         <p><a class="button primary" href="https://ww880412.github.io/matt-pocock-guide/downloads/matt-pocock-codex.zip" download="matt-pocock-codex.zip">Download Codex plugin · ZIP <span aria-hidden="true">↓</span></a></p>
         <ol>
@@ -63,22 +100,40 @@ devin plugins install --local /absolute/path/matt-pocock-devin/plugins/matt-poco
           <li>Drag the ZIP into a Codex Desktop conversation.</li>
           <li>Send the following message so Codex can extract and install it.</li>
         </ol>
-        <div class="code-block"><div class="code-top"><span>Copy and send with the ZIP</span><button class="copy" type="button" data-copy="prompt-install" aria-label="Copy installation prompt">Copy</button></div><pre><code id="prompt-install">Please extract and install this plugin, preserving my other plugins and configuration.</code></pre></div>
-        <p>After installation, Codex explains both hooks in the current conversation: restoring workflows at task startup and recognizing plugin entry points when you send a message. After you confirm <strong>“Trust and enable”</strong>, Codex configures them and checks the result. <strong>You do not need to find them in settings</strong>. If you defer enabling them, the installation remains and you can confirm later in the conversation.</p>
-        <p>Once ready, start a new task and use <code>@</code> to select Matt Pocock, then <a href="#start">start your first task</a>. Sending only <code>$matt-pocock</code> opens the route menu.</p>
+        <div class="code-block"><div class="code-top"><span>Copy and send with the ZIP</span><button class="copy" type="button" data-copy="prompt-install" aria-label="Copy installation prompt">Copy</button></div><pre><code id="prompt-install">Check the package checksums, manifest, MCP and hooks before installing. Keep existing settings and other plugins. Show the actual commands, paths and permissions and wait for separate approval before trusting hooks.</code></pre></div>
+        <p>Approve installation and hook trust separately. After installation, run <code>node scripts/trust-hooks.mjs --review</code> in the extracted directory for a read-only view of both events, commands, paths and trust status. You can decline. Enable only after reviewing the current definitions. In a new process, verify both are trusted and enabled.</p>
+        <p>Once ready, start a new task and use <code>@</code> to select Matt Pocock, then <a href="#first-task">start your first task</a>. Sending only <code>$matt-pocock</code> opens the route menu.</p>
         <details><summary>If Codex cannot read the ZIP attachment</summary><p>Send Codex the ZIP's local path. Alternatively, extract it yourself, open the folder in Codex, and ask it to install according to the README.</p></details>
         <details><summary>Manual installation (fallback)</summary>
           <p>The following macOS example requires the <code>node</code> and <code>codex</code> command in your terminal. Extract the ZIP, put the entire <code>matt-pocock-codex</code> folder in a location you intend to keep, and preserve the hidden <code>.agents</code> folder.</p>
           <p>In your terminal, enter the extracted directory containing the README and run:</p>
           <div class="code-block"><div class="code-top"><span>Terminal · Run inside the extracted folder</span><button class="copy" type="button" data-copy="command-install" aria-label="Copy manual installation command">Copy</button></div><pre><code id="command-install">codex plugin marketplace add .
 codex plugin add matt-pocock@matt-pocock-team</code></pre></div>
-          <p>In Codex, confirm the plugin is enabled and complete trust confirmation for the two <code>SessionStart</code> and <code>UserPromptSubmit</code> hooks before starting a new task. Restart Codex if it still shows the old state.</p>
+          <p>Check <code>SessionStart</code> and <code>UserPromptSubmit</code> before enabling them. Restart Codex and check again.</p>
         </details>
         <details><summary>How do I update an older version?</summary><p>Download the new ZIP and drag it into Codex. Ask it to save the old plugin package and its matching workflow state before updating, while preserving existing configuration. To roll back, use that matched save point; do not overwrite new records with an older version. Already trusted and enabled hooks do not require another prompt. If trust is required again, confirm in the current conversation and let Codex configure it. If a plugin with the same name comes from another source, ask Codex to check for duplicate installations so only one is enabled.</p></details>
         <div class="callout"><strong>Open the complete guide at any time</strong><p>Send only <code>$matt-pocock help</code>, or select the plugin and enter <code>help</code>. The agent opens the local webpage bundled with the installed package. Viewing the guide does not switch or end the current workflow. The preview URL varies with the preview process; this command is the stable entry point.</p></div>
       </section>
 
-      <section id="start"><h2>01 / Start your first task</h2>
+      <section id="first-task"><h2 id="start">Try interrupting and resuming a task</h2>
+        <p>Pick an installation guide in a test project and start in a session with no active workflow. Send both prompts below to Codex. In Claude Code and Devin CLI, replace the initial <code>$matt-pocock</code> in each command with <code>/matt-pocock:matt-pocock</code>. </p>
+        <div class="code-block"><div class="code-top"><span>1 · Record the first requirement</span><button class="copy" type="button" data-copy="task-hard-bug">Copy</button></div><pre><code id="task-hard-bug">$matt-pocock hard-bug Check the installation guide for broken links. Read only. Record this requirement first, report your findings and wait for my follow-up before closing.</code></pre></div>
+        <div class="code-block"><div class="code-top"><span>2 · Add a requirement in the same session</span><button class="copy" type="button" data-copy="task-triage">Copy</button></div><pre><code id="task-triage">$matt-pocock triage Also check which data remains after uninstall. Record this requirement first. Do not uninstall anything.</code></pre></div>
+        <p>Ask the assistant for both requirements, their IDs, file locations and open items. The model can miss a request in plain chat. Have it record missing items. Quit the process once both requirements are on record.</p>
+        <h3>3 · Reopen the original session in the same project</h3>
+        <ul>
+          <li><strong>Codex</strong> users can reopen the conversation and send <code>$matt-pocock status</code>. If nothing happens, check the plugin source, MCP server and both hooks for enablement and trust. On older builds, check for a symlink in the launch path.</li>
+          <li><strong>Claude Code</strong> users can run <code>claude --resume</code> with the same <code>--plugin-dir</code> argument and select the original conversation. Send <code>/matt-pocock:matt-pocock status</code>. If the entry is missing, check login, plugin directory and MCP. If resume fails, check transcript access.</li>
+          <li><strong>Devin CLI</strong> users can run <code>devin -r SESSION_ID</code> in a local interactive terminal with the original session ID. Send <code>/matt-pocock:matt-pocock status</code>. If nothing happens, check the installation source, five hooks, MCP and TTY.</li>
+        </ul>
+        <p>Expect the current route and stage. Ask the assistant to identify checked links, the pending uninstall check, open questions and the next step. If you only see a task reference, consult the original message. Resolve any path, account or session mismatch before closing.</p>
+        <h3>4 · Supply evidence, drop one requirement or stop</h3>
+        <p>Ask for the second check and evidence or gaps for each item. Pending questions and unresolved requirements block completion. After reviewing, send <code>$matt-pocock complete</code>. To cancel the whole workflow with open items preserved, send <code>$matt-pocock end</code>. Check the resulting status again.</p>
+        <p>To cancel one item, check its exact ID and send the command by itself. This release supports Chinese characters and internal spaces, as in <code>$matt-pocock cancel-requirement user docs</code>. For leading or trailing whitespace, quotes or escapes in an old ID, use an exact JSON string such as <code>$matt-pocock cancel-requirement-json " user docs "</code>. Verify only that item is cancelled and the remaining items and evidence are intact.</p>
+        <p class="section-note">The published ZIPs in the native.35 release lack this fix. If an old package cannot cancel an ID, preserve the records and a backup and retry on a fixed build. Avoid ending the whole workflow to cancel one item.</p>
+      </section>
+
+      <section id="feature"><h2>01 / Feature example · Discuss requirements</h2>
         <p id="direct-route-example">If you know the route, give it a task in the same command. For example, <code>$matt-pocock hard-bug Fix the lost selection after switching directories</code>. To use a capability with the same name on its own, enter <code>$matt-pocock use triage</code>. </p>
         <p>In the input box, use <code>@</code> to select the plugin, then describe the task you want to discuss. Here, <code>@</code> is the host's plugin selector; you do not need to type a plugin tool name in the message.</p>
         <div class="code-block"><div class="code-top"><span>After selecting the plugin · Example</span><button class="copy" type="button" data-copy="prompt-start" aria-label="Copy starting example">Copy</button></div><pre><code id="prompt-start">Add tag filtering to the task list. Discuss behavior first, then write a specification, break down tasks, implement, and review. Reuse existing components; add no dependencies. Save documents in the project, do not publish to external platforms, and do not commit or push code.</code></pre></div>
@@ -137,7 +192,7 @@ codex plugin add matt-pocock@matt-pocock-team</code></pre></div>
           <tr><td>Check evidence and try to complete the current workflow</td><td><code>$matt-pocock complete</code></td></tr>
           <tr><td>Cancel and record a reason</td><td><code>$matt-pocock cancel Plans have changed</code></td></tr>
           <tr><td>Cancel the current workflow and preserve outstanding requirements</td><td><code>$matt-pocock end</code></td></tr>
-          <tr><td>Explicitly cancel one registered requirement</td><td><code>$matt-pocock cancel-requirement REQUIREMENT_ID</code> (ask the agent to list the actual IDs first)</td></tr>
+          <tr><td>Explicitly cancel one registered requirement</td><td><code>$matt-pocock cancel-requirement REQUIREMENT_ID</code> (First list the actual IDs. <a href="#first-task">See examples with spaces and special characters</a>）</td></tr>
           <tr><td>Clean up only the specified code scope</td><td><code>$matt-pocock use deslop</code></td></tr>
         </tbody></table></div>
         <p>Use the switch menu if you are unsure what comes next. Available steps vary by route; you cannot arbitrarily switch to another route's steps.</p>
@@ -268,11 +323,11 @@ codex plugin add matt-pocock@matt-pocock-team</code></pre></div>
 
       <section id="updates"><h2>Release changes and upgrades</h2>
         <div class="release-current">
-          <p class="release-meta"><span class="release-flag-tag">Current release</span> <span>2026-12-12 · Codex native.35 / Claude Code 0.1.13 / Devin 0.1.14+devin.20261212</span></p>
-          <h3>Check added tasks before completing a workflow</h3>
-          <p>Tasks added when you switch routes stay open until accounted for. Completing earlier work does not close them.</p>
-          <p>When a session is busy, the plugin retries clearing a closed question once the lock is free.</p>
-          <p>Resuming a conversation restores missing material. Returning to an earlier point keeps added requirements and preserves completed or cancelled status.</p>
+          <p class="release-meta"><span class="release-flag-tag">Current release</span> <span>2026-12-13 · Codex native.36 / Claude Code 0.1.14 / Devin 0.1.15+devin.20261213</span></p>
+          <h3>Cancel one requirement and keep the rest of your progress</h3>
+          <p>Requirement IDs can contain Chinese characters and spaces. Answer or explicitly cancel a pending question before cancelling a requirement.</p>
+          <p>When the host resends an old end command with the same ID, your new task can continue. The plugin also starts through a symlink.</p>
+          <p>Review data use and removal before installing. This release corrects a missing viewer notice in native.35. Both architecture diagrams include the Archify license and no longer request remote fonts.</p>
         </div>
 
         <h3 id="upgrade">How to update</h3>
@@ -285,6 +340,13 @@ codex plugin add matt-pocock@matt-pocock-team</code></pre></div>
         <h3 id="history">Release history</h3>
         <p class="section-note">Newest first. Expand an entry to see its changes and the validation limits at that time.</p>
         <div class="release-history">
+<details><summary><strong>native.35 · Check added tasks before completing a workflow</strong></summary>
+          <p class="release-meta"><span class="release-flag-tag">Previous release</span> <span>2026-12-12 · Codex native.35 / Claude Code 0.1.13 / Devin 0.1.14+devin.20261212</span></p>
+          <h3>Check added tasks before completing a workflow</h3>
+          <p>Tasks added when you switch routes stay open until accounted for. Completing earlier work does not close them.</p>
+          <p>When a session is busy, the plugin retries clearing a closed question once the lock is free.</p>
+          <p>Resuming a conversation restores missing material. Returning to an earlier point keeps added requirements and preserves completed or cancelled status.</p>
+</details>
 <details><summary><strong>native.34 · Start a route with a task</strong></summary>
           <p class="release-meta"><span class="release-flag-tag">Previous release</span> <span>2026-12-12 · Codex native.34 / Claude Code 0.1.12 / Devin 0.1.13+devin.20261212</span></p>
           <h3>Start a route with a task</h3>
@@ -384,7 +446,7 @@ codex plugin add matt-pocock@matt-pocock-team</code></pre></div>
         <details><summary><strong>native.16 and earlier</strong></summary><p>native.16 completed optional-question terminal states: an empty answer or explicit end to optional waiting records no additional input without fabricating a choice. Required questions remain pending on empty answers. When the host restricts the question's purpose, use the agreed conversational path; an existing pending question must first be explicitly and successfully cancelled. Compatibility continues to check protocol and source evidence. Component and bounded real-host synthetic validation for native.16 cannot establish all interaction in later versions. After an asynchronous turn ends, send a recovery message to present the original question again.</p>
         <p>Earlier releases combined five improvements into one usage model: easier capability discovery, on-demand references, retained requirements after skipped steps, and distinct completion and cancellation.</p>
         <ul><li><strong>Unified capability catalog:</strong> The previous 36 included standalone deslop and Beta pr. native.22 added whole-spec implementation and retrospectives, bringing the total to 38.</li><li><strong>Complete reference loading:</strong> Required references load with the capability; optional attachments load when needed.</li><li><strong>Explicit progression paths:</strong> Normal progress and common rework can proceed autonomously; outstanding requirements remain when you change the path.</li><li><strong>Separate completion and cancellation:</strong> Check registered requirements and pending questions before completion; cancellation preserves unfinished items.</li><li><strong>Scoped cleanup after review:</strong> Reviews include AI slop checks; deslop edits and validates within the authorized scope.</li></ul>
-        <details><summary>Validation scope</summary><p>The earlier five improvements passed automated regression, package integrity, and specified real-host scenarios. Writing question recovery and selected artifacts, pending-question guards, and real instruction sources received additional validation. Evidence for this release’s new scenarios is described above. Other scenarios and human experience remain open. The 13 functional checks of Claude package 0.1.0 on Claude Code 2.1.284 are historical records. This round’s default-profile model invocation is BLOCKED_AUTH; business outcomes require separate validation.</p></details>
+        <details><summary>Validation scope</summary><p>Those five changes passed automated, package and selected host checks. Follow-up tests covered writing answers and artifacts, pending questions and command provenance. The 13 functional checks for Claude plugin 0.1.0 on Claude Code 2.1.284 are historical. The default profile returned BLOCKED_AUTH during that earlier run.</p></details>
         </details>
         </div>
       </section>

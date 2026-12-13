@@ -1,5 +1,8 @@
 {
   "name": "matt-pocock",
-  "version": "0.1.13",
-  "description": "BDD-first engineering and productivity skills adapted from Matt Pocock's skills"
+  "version": "0.1.14",
+  "description": "BDD-first engineering and productivity skills adapted from Matt Pocock's skills",
+  "author": {
+    "name": "ww880412"
+  }
 }
