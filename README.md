@@ -47,9 +47,9 @@
 
 | 宿主 | 当前状态 | 获取方式与限制 |
 | --- | --- | --- |
-| Codex | 已发布 native.35，44 项能力 | 下方公开 ZIP；包含整规格实施、复盘与完整能力咨询；三选项问题同屏暂选后确认 |
-| Devin CLI | 已发布 `0.1.14+devin.20261212`，44 项能力及完整能力咨询 | [独立 ZIP](https://ww880412.github.io/matt-pocock-guide/downloads/matt-pocock-devin.zip)；交互问答使用 TTY |
-| Claude Code | 已发布 `0.1.13`，44 项能力 | [独立 ZIP](https://ww880412.github.io/matt-pocock-guide/downloads/matt-pocock-claude.zip)；历史插件 0.1.0 在 2.1.284 的13项功能验收通过；默认 profile 的模型业务调用仍未验证（既有记录为 BLOCKED_AUTH），未外推真人体验与业务效果 |
+| Codex | 已发布 native.36，44 项能力 | 下方公开 ZIP；包含整规格实施、复盘与完整能力咨询；三选项问题同屏暂选后确认 |
+| Devin CLI | 已发布 `0.1.15+devin.20261213`，44 项能力及完整能力咨询 | [独立 ZIP](https://ww880412.github.io/matt-pocock-guide/downloads/matt-pocock-devin.zip)；交互问答使用 TTY |
+| Claude Code | 已发布 `0.1.14`，44 项能力 | [独立 ZIP](https://ww880412.github.io/matt-pocock-guide/downloads/matt-pocock-claude.zip)；历史插件 0.1.0 在 2.1.284 的13项功能验收通过；默认 profile 的模型业务调用仍未验证（既有记录为 BLOCKED_AUTH），未外推真人体验与业务效果 |
 
 Devin 的 ACP/print 在已测环境没有作答通道，问题自动取消且无业务答案。本机 TTY 与限定精确提交中断恢复已验；首次自动重放可能因可信会话校验失败而需要新一次调用，恢复后的回执不重复。跨设备身份与真人 U 未验证。详见[宿主支持说明](https://ww880412.github.io/matt-pocock-guide/guide.html#hosts)。
 
@@ -83,10 +83,10 @@ $matt-pocock 我想给项目增加一个导出功能，先帮我把需求和边�
 
 | 项目 | 状态（2026-10-24） |
 | --- | --- |
-| 公开下载 | Codex `0.1.0-native.35+codex.20261212084500`，44 项能力 |
+| 公开下载 | Codex `0.1.0-native.36+codex.20261213071000`，44 项能力 |
 | 本版修复 | 修复了点击“更多选项”后因字段写法不同而停在原页的问题。 |
-| Devin CLI | `0.1.14+devin.20261212` 独立分发，44 项能力；本机 TTY 与限定恢复证据为历史记录 |
-| Claude Code | `0.1.13` 更新分发；插件 0.1.0 在 2.1.284 的功能调用、资料加载和恢复验收为历史记录；默认 profile 模型业务调用仍未验证（既有记录为 BLOCKED_AUTH），真人问答、热加载及新增能力业务效果保留 |
+| Devin CLI | `0.1.15+devin.20261213` 独立分发，44 项能力；本机 TTY 与限定恢复证据为历史记录 |
+| Claude Code | `0.1.14` 更新分发；插件 0.1.0 在 2.1.284 的功能调用、资料加载和恢复验收为历史记录；默认 profile 模型业务调用仍未验证（既有记录为 BLOCKED_AUTH），真人问答、热加载及新增能力业务效果保留 |
 | Codex 原生问答 | 同步已有有限真人观察；新两步确认仅有合成客户端验证；异步卡片在回合结束后的入口仍受宿主限制 |
 | 通用 SDK | Task State SDK 0.5.2 已嵌入本版；RAC 仍使用已通过第二消费者组件验收的 0.4.1 固定快照 |
 
