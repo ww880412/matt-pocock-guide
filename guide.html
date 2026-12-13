@@ -6,30 +6,32 @@
   <meta name="theme-color" content="#ffffff"><title>完整使用指南 · Matt Pocock 工程工作流</title>
   <link rel="stylesheet" href="styles.css"><script src="site.js" defer></script>
   <link rel="stylesheet" href="language.css"><script src="language.js"></script>
-</head>
+<link rel="stylesheet" href="matt.css"><script src="matt.js" defer></script></head>
 <body>
   <a class="skip" href="#main">跳到主要内容</a>
-  <header class="header"><div class="header-inner">
-    <a class="brand" href="./" aria-label="Matt Pocock 首页"><span class="brand-mark" aria-hidden="true">m<span>.</span></span><span>Matt Pocock<span class="brand-sub">工程工作流</span></span></a>
-    <nav aria-label="主导航"><a href="./">概览</a><a href="architecture.html">架构设计</a><a href="guide.html" aria-current="page">使用指南</a><a href="#reference">操作速查</a></nav>
-    <span class="edition">宿主支持与指南</span>
-    <div class="language-switch" data-site-language role="group" aria-label="语言"><a data-language="zh" aria-current="true" href="guide.html?lang=zh">中文</a><a data-language="en" href="guide.en.html?lang=en">English</a></div>
-  </div></header>
+  
+  <header class="mast"><div class="shell mastin">
+  <a class="wordmark" href="index.html"><span class="mark" aria-hidden="true">m<span>.</span></span>Matt Pocock</a>
+  <button type="button" id="hamburger" class="menuBtn" aria-label="导航菜单" aria-controls="primary" aria-expanded="false"><i aria-hidden="true" class="ic" style="--symbol:url('assets/menu.svg')"></i></button>
+  <nav id="primary" aria-label="主导航"><a href="index.html">产品</a><a href="index.html#workflows">工作流</a><a href="guide.html" aria-current="page">使用指南</a><a href="architecture.html">架构设计</a><a href="releases.html">版本发布</a></nav>
+  <div class="navtools"><a href="guide.en.html?lang=en" class="lang" data-language="en" lang="en"><i aria-hidden="true" class="ic" style="--symbol:url('assets/globe.svg')"></i>English</a>
+  <a href="releases.html" class="btn mini"><i aria-hidden="true" class="ic" style="--symbol:url('assets/download.svg')"></i>下载插件</a>
+  </div></div></header>
   <div class="doc-layout">
     <aside class="doc-sidebar" aria-label="本页目录"><div class="doc-sidebar-inner">
       <p class="sidebar-label">使用指南</p>
       <nav class="doc-nav" aria-label="章节导航">
         <span class="doc-nav-group">第一次使用</span>
-        <a href="#control">授权与数据</a><a href="#hosts">宿主支持与获取</a><a href="#before">Codex 安装与启用</a><a href="#first-task">首次任务与恢复</a><span class="doc-nav-group">新功能示例</span><a href="#feature">01 讨论需求</a><a href="#spec">02 agent 如何推进</a><a href="#tickets">03 你如何介入</a><a href="#completion">完成与取消</a>
+        <a href="#control">授权与数据</a><a href="#hosts">宿主支持与获取</a><a href="#devin">Devin CLI</a><a href="#claude">Claude Code</a><a href="#before">Codex 安装与启用</a><a href="#first-task">首次任务与恢复</a><span class="doc-nav-group">新功能示例</span><a href="#feature">01 讨论需求</a><a href="#spec">02 agent 如何推进</a><a href="#tickets">03 你如何介入</a><a href="#completion">完成与取消</a>
         <span class="doc-nav-group">日常查阅</span>
         <a href="#reference">手动操作速查</a><a href="#entry">入口与自动触发</a><a href="#capabilities">独立使用能力</a><a href="#routes">工程路线</a><a href="#writing">可选写作路线</a><a href="#questions">问答与恢复</a><a href="#troubleshooting">常见故障</a>
         <span class="doc-nav-group">升级与深入了解</span>
-        <a href="#updates">本版变化与升级</a><a href="#history">版本历史</a><a href="#upstream-candidate">整规格实施与复盘</a><a href="#resources">资料如何加载</a><a href="#deslop">评审与代码清理</a>
+        <a href="#updates">本版变化与升级</a><a href="#upgrade">更新与回退</a><a href="#history">版本历史</a><a href="#upstream-candidate">整规格实施与复盘</a><a href="#resources">资料如何加载</a><a href="#deslop">评审与代码清理</a>
       </nav>
       <p class="sidebar-foot"><strong>先理清，再推进。</strong>下一步需要什么，<br>由任务和讨论结果决定。</p>
     </div></aside>
     <main class="article" id="main">
-      <div class="breadcrumb"><a href="./">文档首页</a><span aria-hidden="true">/</span><span>使用指南</span></div>
+      <div class="breadcrumb"><a href="index.html">文档首页</a><span aria-hidden="true">/</span><span>使用指南</span></div>
       <h1>中断后，接着做原来的任务</h1>
       <p class="intro">从检查安装文档开始，中途再加一项要求。回到原会话，看看哪些已完成、哪些还欠证据。</p>
       <p class="guide-shortcuts"><a href="#control">启用前先看数据说明</a> · <a href="#first-task">直接开始第一个任务</a> · <a href="#reference">查命令</a> · <a href="#updates">查看升级说明</a></p>
@@ -76,15 +78,15 @@
         <p>先看<a href="#control">数据与授权</a>，需要已登录的 Devin CLI、Node.js 和 TTY。</p>
         <p>此前的 Devin CLI 实测覆盖工作流、菜单、选项作答、自定义输入、Esc 后恢复、可选题、超时与会话恢复。</p>
         <p><strong>交互问答使用 TTY 终端。</strong>已测 ACP/print 路径没有作答通道，原生问题会自动取消且没有业务答案，不能用于交互验收。限定真实宿主场景已覆盖压缩后正文重投、残留锁自动恢复，以及答案提交两个精确边界的中断恢复；首次自动重放可能被可信会话校验拒绝，新一次调用可以恢复结果，回执没有重复。跨设备身份与真人交互仍未验证，现有样本不代表所有恢复路径通过。</p>
-        <p><a href="https://ww880412.github.io/matt-pocock-guide/downloads/matt-pocock-devin.zip" download="matt-pocock-devin.zip">下载 Devin 0.1.15+devin.20261213 · ZIP</a>，解压到稳定目录，按包内 README 核对校验值、MCP 和 hooks 后安装。新版包含 44 项能力、implement-spec / retro 与完整 ask-matt 能力咨询；从旧本地候选升级时，先保存原 source 路径和会话状态，不覆盖用户修改。</p>
+        <p><a href="downloads/matt-pocock-devin.zip" download="matt-pocock-devin.zip">下载 Devin 0.1.15+devin.20261213 · ZIP</a>，解压到稳定目录，按包内 README 核对校验值、MCP 和 hooks 后安装。新版包含 44 项能力、implement-spec / retro 与完整 ask-matt 能力咨询；从旧本地候选升级时，先保存原 source 路径和会话状态，不覆盖用户修改。</p>
         <pre><code>devin plugins info matt-pocock</code></pre>
-        <p>已有安装时，先记录来源，保留旧包和会话状态。确认可以安装后，换成实际解压路径执行下一条命令。</p>
-        <pre><code>devin plugins install --local /absolute/path/matt-pocock-devin/plugins/matt-pocock</code></pre>
+        <p>已有安装时，先记录来源，保留旧包和会话状态。确认无冲突并接受权限后再安装。</p>
+        <p>在 macOS 或 Linux 终端进入解压目录 <code>matt-pocock-devin</code></p><pre><code>devin plugins install --local "$PWD/plugins/matt-pocock"</code></pre>
         <p>确认信任后，在新的 Devin TTY 会话中使用 <code>/matt-pocock:matt-pocock</code>。已有任务不会自动切换到新包；随包指南保留构建时的快照，最新分发状态以本网站为准。</p>
         <h3 id="claude">Claude Code：0.1.14 独立安装包</h3>
         <p>先看<a href="#control">数据与授权</a>，需要已登录的 Claude Code 和 Node.js。</p>
-        <p><a href="https://ww880412.github.io/matt-pocock-guide/downloads/matt-pocock-claude.zip" download="matt-pocock-claude.zip">下载 Claude Code 0.1.14 · ZIP</a>，解压到稳定目录，按包内 README 与 SHA256SUMS 核对文件。包内不含账号或用户配置，使用你已有的 Claude 登录。</p>
-        <pre><code>claude --plugin-dir /absolute/path/matt-pocock-claude/plugins/matt-pocock</code></pre>
+        <p><a href="downloads/matt-pocock-claude.zip" download="matt-pocock-claude.zip">下载 Claude Code 0.1.14 · ZIP</a>，解压到稳定目录，按包内 README 与 SHA256SUMS 核对文件。包内不含账号或用户配置，使用你已有的 Claude 登录。</p>
+        <p>在 macOS 或 Linux 终端进入解压目录 <code>matt-pocock-claude</code></p><pre><code>claude --plugin-dir "$PWD/plugins/matt-pocock"</code></pre>
         <p>核对宿主提示的权限，认可后再确认信任。在新会话中使用 <code>/matt-pocock:matt-pocock</code>。从旧候选升级时保留旧包与会话状态，不覆盖用户修改；已有会话不会自动热更新。</p>
         <p>两端均可发送 <code>/matt-pocock:matt-pocock status</code> 查询当前状态，再试<a href="#first-task">中断与恢复</a>。</p>
         <p>三选项同屏确认只用于 Codex 同步问题卡。三个宿主都会检查新问题的选项是否为空、是否重复，以及推荐项是否与原文匹配。</p>
@@ -93,8 +95,8 @@
 
       <section id="before"><h2>安装与启用</h2>
         <p>请先看<a href="#control">数据、备份与撤销方法</a>。检查已登录的 Codex、Node.js 和插件来源。只启用一个 Codex 变体。</p>
-        <p>本插件把 Matt Pocock 方法串成可恢复的工作流，并接入 Codex 原生问题交互。适用场景见<a href="./#comparison">两种用法对比</a>；以下说明面向 Codex Desktop。</p>
-        <p><a class="button primary" href="https://ww880412.github.io/matt-pocock-guide/downloads/matt-pocock-codex.zip" download="matt-pocock-codex.zip">下载 Codex 插件 · ZIP <span aria-hidden="true">↓</span></a></p>
+        <p>本插件把 Matt Pocock 方法串成可恢复的工作流，并接入 Codex 原生问题交互。适用场景见<a href="index.html#comparison">两种用法对比</a>；以下说明面向 Codex Desktop。</p>
+        <p><a class="button primary" href="downloads/matt-pocock-codex.zip" download="matt-pocock-codex.zip">下载 Codex 插件 · ZIP <span aria-hidden="true">↓</span></a></p>
         <ol>
           <li>下载上面的 ZIP 安装包。</li>
           <li>把 ZIP 拖入 Codex Desktop 的对话框。</li>
@@ -128,8 +130,8 @@ codex plugin add matt-pocock@matt-pocock-team</code></pre></div>
         </ul>
         <p>应能看到当前路线和步骤。让助手对照原文列出已查链接、待查的卸载说明、待答问题和下一步。若只看到任务引用，回看原对话。状态不符时先核对项目路径、账号和会话，不要直接结单。</p>
         <h3>4 · 补证、取消单项或停止</h3>
-        <p>请助手补查第二项，逐项附上证据或说明缺口。待答问题和未解决要求会阻止完成。核对后发送 <code>$matt-pocock complete</code>。要停止整单，发送 <code>$matt-pocock end</code>，遗留要求仍保留。再查状态核对结果。</p>
-        <p>只取消一项时，先核对实际 ID，再单独发送对应命令。本版支持中文和内部空格，例如 <code>$matt-pocock cancel-requirement user docs</code>。旧 ID 有首尾空白、引号或转义字符时，用 JSON 字符串精确表示，例如 <code>$matt-pocock cancel-requirement-json " user docs "</code>。核对仅目标项变为 cancelled，其他项及证据保留。</p>
+        <p>请助手补查第二项，逐项附上证据或说明缺口。待答问题和未解决要求会阻止完成。核对后发送 <code data-command>$matt-pocock complete</code>。要停止整单，发送 <code data-command>$matt-pocock end</code>，遗留要求仍保留。再查状态核对结果。</p>
+        <p>只取消一项时，先核对实际 ID，再单独发送对应命令。本版支持中文和内部空格，例如 <code data-command>$matt-pocock cancel-requirement user docs</code>。旧 ID 有首尾空白、引号或转义字符时，用 JSON 字符串精确表示，例如 <code data-command>$matt-pocock cancel-requirement-json " user docs "</code>。核对仅目标项变为 cancelled，其他项及证据保留。</p>
         <p class="section-note">native.35 同批已发布 ZIP 不含这项修复。遇到旧包无法取消的 ID，先保留原记录和备份，改用含修复的版本再核对。不要用整单结束替代单项取消。</p>
       </section>
 
@@ -165,13 +167,13 @@ codex plugin add matt-pocock@matt-pocock-team</code></pre></div>
       </section>
 
       <section id="completion"><h2>完成、取消与遗留要求</h2>
-        <p>用 <code>$matt-pocock status</code> 查看当前阶段和可选的下一步。用 <code>$matt-pocock complete</code> 检查完成条件。要停止任务并留下原因，可以发送 <code>$matt-pocock cancel 计划已变更</code>。</p>
+        <p>用 <code>$matt-pocock status</code> 查看当前阶段和可选的下一步。用 <code data-command>$matt-pocock complete</code> 检查完成条件。要停止任务并留下原因，可以发送 <code data-command>$matt-pocock cancel 计划已变更</code>。</p>
         <p>例如你要求“先做原型，规格稍后补”，agent 可以按你的明确指令改变路径，并保留“规格待补”及其来源。只有等价成果已满足要求，或你明确取消该要求，才能关闭它；换一步不代表少做一项。</p>
         <p>你可以让 agent <strong>“列出本轮范围、未完成要求和对应证据”</strong>。agent 负责登记范围与要求、引用产物及验证结果；插件检查这些记录是否齐备，不代替你判断最终成果是否有用。</p>
         <div class="table-scroll"><table><thead><tr><th scope="col">情况</th><th scope="col">处理方式</th></tr></thead><tbody>
           <tr><td>本轮已登记要求全部解决，且没有待答问题</td><td>agent 核对证据后正式登记完成，保留结果摘要；重复登记不会再次结束后来开始的新任务。</td></tr>
           <tr><td>仍有遗留要求或未答问题</td><td>保持未完成，列出剩余事项；不能先切阶段清掉问题再宣称完成。</td></tr>
-          <tr><td>你决定停止这轮工作</td><td>发送 <code>$matt-pocock end</code> 取消工作流，保留遗留要求，不标记为成果通过。</td></tr>
+          <tr><td>你决定停止这轮工作</td><td>发送 <code data-command>$matt-pocock end</code> 取消工作流，保留遗留要求，不标记为成果通过。</td></tr>
           <tr><td>恢复旧版记录</td><td>承接可识别的步骤；旧记录没有完成证据时，不补成“已完成”。</td></tr>
         </tbody></table></div>
         <p>如果仅凭自然语言无法确认改路来源，agent 会请你使用已有切换命令或菜单，不要求重新论证已明确的选择。切阶段和结束都不会扩大外部操作授权。</p>
@@ -213,7 +215,7 @@ codex plugin add matt-pocock@matt-pocock-team</code></pre></div>
 <!-- CAPABILITIES:START -->
 <h2>能力目录与独立使用</h2>
 <p>44 项公开能力都能独立调用；其中 20 项也作为路线阶段。能力数量包含这些阶段，不与六条路线相加。</p>
-<p>不知道名称时，发送 <code>$matt-pocock skills 你的任务</code> 获得推荐；选定后使用 <code>$matt-pocock use 能力名</code> 并说明目标与范围。<a href="index.html#everyday">先看六个常用场景 →</a></p>
+<p>不知道名称时，发送 <code data-command>$matt-pocock skills 你的任务</code> 获得推荐；选定后使用 <code data-command>$matt-pocock use 能力名</code> 并说明目标与范围。<a href="index.html#everyday">先看六个常用场景 →</a></p>
 <p>三端均可查询下列能力。后台交接和 Git 拦截依赖 Claude Code，安装插件不会自动派发任务或启用拦截。</p>
 <div class="code-block"><div class="code-top"><span>Codex · 复制后发送</span><button class="copy" data-copy="exercise-example" aria-label="复制示例">复制</button></div><pre id="exercise-example">$matt-pocock use scaffold-exercises 按课程提纲生成编号练习和参考解答，保留已有学员文件。</pre></div>
 <div class="code-block"><div class="code-top"><span>Codex · 复制后发送</span><button class="copy" data-copy="handoff-example" aria-label="复制示例">复制</button></div><pre id="handoff-example">$matt-pocock use claude-handoff 准备脱敏交接稿，先给我核对，不启动后台任务。</pre></div>
@@ -274,7 +276,7 @@ codex plugin add matt-pocock@matt-pocock-team</code></pre></div>
       </section>
 
       <section id="routes"><h2>五条工程路线与可选写作路线</h2>
-        <p>可以通过插件入口描述任务，也可以用 <code>$matt-pocock 路线名</code> 明确启动对应路线。</p>
+        <p>可以通过插件入口描述任务，也可以用 <code data-command>$matt-pocock 路线名</code> 明确启动对应路线。</p>
         <div class="route-detail" id="idea-to-ship"><div><h3>从想法到交付</h3><code>idea-to-ship</code></div><p>适合新功能和多步骤实现。从需求讨论开始，可根据任务进入研究、原型、规格、拆解、实现、评审和交接。native.29 提供整规格实施与可选复盘，见<a href="#upstream-candidate">新增分支</a>。</p></div>
         <div class="route-detail" id="hard-bug"><div><h3>疑难故障</h3><code>hard-bug</code></div><p>适合难复现、偶发或回归问题。先建立能检验修复效果的反馈，再定位原因，随后进入实现和评审。</p></div>
         <div class="route-detail" id="triage"><div><h3>需求整理</h3><code>triage</code></div><p>适合零散请求和待处理问题。先整理成清楚的任务说明，再按需要形成规格、拆解和实现。</p></div>
@@ -282,7 +284,7 @@ codex plugin add matt-pocock@matt-pocock-team</code></pre></div>
         <div class="route-detail" id="architecture"><div><h3>架构改善</h3><code>architecture</code></div><p>适合模块、接口和代码结构改进。先寻找改进机会，再选择具体模块深入设计、实现和评审。</p></div>
       </section>
 
-      <section id="writing"><h2>可选写作路线</h2><p><code>$matt-pocock writing</code> 从素材采集开始。已有素材时，可以直接要求进入 <code>writing-shape</code> 逐段成文，或 <code>writing-beats</code> 逐节点选择走向，不必重新访谈。</p><p>每轮只写你确认的段落或节点；写前重读文件，保留你的编辑，成文时不改原始素材。恢复时核对素材、文章路径与接续位置，缺信息再补问。路线不自动发布；每段内容和实际结果仍由你判断。</p></section>
+      <section id="writing"><h2>可选写作路线</h2><p><code data-command>$matt-pocock writing</code> 从素材采集开始。已有素材时，可以直接要求进入 <code>writing-shape</code> 逐段成文，或 <code>writing-beats</code> 逐节点选择走向，不必重新访谈。</p><p>每轮只写你确认的段落或节点；写前重读文件，保留你的编辑，成文时不改原始素材。恢复时核对素材、文章路径与接续位置，缺信息再补问。路线不自动发布；每段内容和实际结果仍由你判断。</p></section>
 
       <section id="questions"><h2>问题卡与恢复</h2>
         <details open><summary>什么情况下会提问？</summary><p>有需要你决定的范围、成本、兼容性或体验取舍时，agent 才会提问。已经确定的选择、能自行查证的事实和已授权的实现工作应直接推进；没有卡片本身不表示能力没有执行。</p><p>如果宿主不允许用卡片收集某项必需产品决定，agent 会说明限制并在普通对话中讨论。如果已经有相关待答卡片，需要你明确取消该旧题，取消成功后才能按对话中的决定继续。普通聊天不会记作原卡的回答，取消也不会替你作出业务选择。</p></details>
@@ -296,7 +298,7 @@ codex plugin add matt-pocock@matt-pocock-team</code></pre></div>
         <details><summary>我能输入自己的答案吗？</summary><p>问题允许自定义回答时，可以直接在同一张卡上输入。菜单或不允许自定义的问题只接受列出的选项；宿主显示自由输入框，不代表所有题目都接受任意文字。</p></details>
         <details><summary>想取消问题，或结束整个工作流？</summary><p>取消当前问题时，在对话里明确说“取消当前问题”。如果要取消整个工作流，发送 <code>$matt-pocock end</code>，遗留要求会保留。取消不会登记为完成，两个操作的范围不同。</p></details>
         <details><summary>为什么没有自动走到下一步？</summary><p>先检查当前步骤是否已完成、是否有未答问题，以及你是否限定了“只讨论”或“先不实现”。如果下一步明确且没有这些阻塞，agent 应直接切换并继续；只因阶段结束而反复问“要不要继续”，不符合当前推进指引。可以要求它说明具体阻塞，并用 <code>$matt-pocock status</code> 查看保存的状态。</p></details>
-        <details><summary>已经有 Matt 原版 skills，还需要这个插件吗？</summary><p>原版 skills 也能互相组合、指导 agent 继续工作。插件增加的是统一路线、可恢复的步骤状态和 Codex 问题交互。只做一次评审或自由组合方法时，原版 skill 就可以；跨多个步骤、需要持续管理进度时，可以选择插件。详见<a href="./#comparison">两种用法对比</a>。</p></details>
+        <details><summary>已经有 Matt 原版 skills，还需要这个插件吗？</summary><p>原版 skills 也能互相组合、指导 agent 继续工作。插件增加的是统一路线、可恢复的步骤状态和 Codex 问题交互。只做一次评审或自由组合方法时，原版 skill 就可以；跨多个步骤、需要持续管理进度时，可以选择插件。详见<a href="index.html#comparison">两种用法对比</a>。</p></details>
       </section>
 
       <section id="troubleshooting"><h2>常见故障</h2>
@@ -310,8 +312,8 @@ codex plugin add matt-pocock@matt-pocock-team</code></pre></div>
       <section id="upstream-candidate"><h2>整规格实施与只读复盘</h2>
         <p><strong>已纳入 Codex native.29。</strong>在既有36项能力上加入 <code>implement-spec</code> 与 <code>retro</code>，共38项；ask-matt 已补齐有效正文咨询。Devin 独立发布包也包含这两项；Claude 0.1.7 也包含这两项能力；其实际业务验收与真人体验独立保留。</p>
         <div class="table-scroll" role="region" tabindex="0" aria-label="整规格实施与复盘能力对比"><table><thead><tr><th>你要做什么</th><th>独立入口</th><th>得到什么</th></tr></thead><tbody>
-          <tr><td>按整份规格实施多张票</td><td><code>$matt-pocock use implement-spec</code></td><td>整合分支、逐票证据、统一评审及剩余阻塞事项</td></tr>
-          <tr><td>回看一次会话，改善后续工作</td><td><code>$matt-pocock use retro</code></td><td>有会话证据的改进建议，先核对项目已有检查</td></tr>
+          <tr><td>按整份规格实施多张票</td><td><code data-command>$matt-pocock use implement-spec</code></td><td>整合分支、逐票证据、统一评审及剩余阻塞事项</td></tr>
+          <tr><td>回看一次会话，改善后续工作</td><td><code data-command>$matt-pocock use retro</code></td><td>有会话证据的改进建议，先核对项目已有检查</td></tr>
         </tbody></table></div>
         <p><strong>Idea to Ship 的新分支：</strong><code>to-tickets</code> 之后可逐票 <code>implement</code>，也可整规格 <code>implement-spec</code>；两者都进入 <code>code-review</code>。评审后可直接完成或交接，也可先做 <code>retro</code>。五条工程路线与写作路线保留；其他路线可独立调用复盘，原路线、阶段和待答问题不变。</p>
         <p>整规格实施先检查规格、票据、依赖与授权。每票分配唯一负责人和独立 worktree，只启动依赖已完成的票；整合负责人核对最新 integration tip，串行合并并处理冲突。每票做 TDD，最终整合候选统一评审。失败、阻塞或暂停时保留任务账本和接手信息，不把已派发当作已完成。</p>
@@ -333,7 +335,7 @@ codex plugin add matt-pocock@matt-pocock-team</code></pre></div>
         <h3 id="upgrade">如何更新</h3>
         <ol class="upgrade-steps">
           <li>下载对应宿主的新版 ZIP。Codex 拖入对话后，让它先保存旧插件包与工作流状态，再更新并保留现有配置，见<a href="#before">安装与启用</a>；Claude Code 与 Devin 按<a href="#hosts">各自安装说明</a>更新。</li>
-          <li>开始新任务确认新版生效。已保存的待答卡保持原题面，用“继续回答问题”恢复，不会自动改成两步确认。</li>
+          <li><a class="more" href="releases.html#install">关闭旧进程，重启并核对加载版本 <i aria-hidden="true" class="ic" style="--symbol:url('assets/arrow-right.svg')"></i></a>。已保存的待答卡保持原题面，用“继续回答问题”恢复，不会自动改成两步确认。</li>
         </ol>
         <p><strong>旧版升级：</strong>先备份已有状态，新版在新任务使用；继续旧 Matt 任务前保存进度，待其他任务结束后重启 Codex，避免新旧服务同时写同一任务。新版写入的 v2 日志不能由 native.17 读取；回退需隔离的旧状态快照。更新不会自动回答或取消原待答问题。</p>
 
@@ -463,7 +465,7 @@ codex plugin add matt-pocock@matt-pocock-team</code></pre></div>
         <p>agent 先列问题和修复意图，再按已有授权修改、验证和报告。缺少必要行为验证时只给问题清单，不自动重写；验证失败时停止这次清理，保留可恢复状态，不顺手修无关问题。deslop 不会默认插入每条路线，独立调用也不会切换原工作流。</p>
       </section>
 
-      <div class="doc-end"><a href="./">← 返回首页</a><a href="#main">回到顶部 ↑</a></div>
+      <div class="doc-end"><a href="index.html">← 返回首页</a><a href="#main">回到顶部 ↑</a></div>
     </main>
   </div>
   <footer class="footer wrap"><p>Matt Pocock <span>· 工程工作流</span></p><a href="#questions">常见问题 <span aria-hidden="true">↗</span></a></footer>
