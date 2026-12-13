@@ -2,7 +2,7 @@
 <html lang="zh-CN">
 <head>
   <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="在 Codex 中第一次使用 Matt Pocock 插件：启动工作流、讨论需求、形成规格、拆解任务，以及恢复问题与常用操作。">
+  <meta name="description" content="在 Codex、Claude Code 和 Devin CLI 上启用 Matt，追加任务，恢复原会话，核对进度或退出。">
   <meta name="theme-color" content="#ffffff"><title>完整使用指南 · Matt Pocock 工程工作流</title>
   <link rel="stylesheet" href="styles.css"><script src="site.js" defer></script>
   <link rel="stylesheet" href="language.css"><script src="language.js"></script>
@@ -20,7 +20,7 @@
       <p class="sidebar-label">使用指南</p>
       <nav class="doc-nav" aria-label="章节导航">
         <span class="doc-nav-group">第一次使用</span>
-        <a href="#hosts">宿主支持与获取</a><a href="#before">Codex 安装与启用</a><a href="#start">01 发起第一个任务</a><a href="#spec">02 agent 如何推进</a><a href="#tickets">03 你如何介入</a><a href="#completion">完成与取消</a>
+        <a href="#control">授权与数据</a><a href="#hosts">宿主支持与获取</a><a href="#before">Codex 安装与启用</a><a href="#first-task">首次任务与恢复</a><span class="doc-nav-group">新功能示例</span><a href="#feature">01 讨论需求</a><a href="#spec">02 agent 如何推进</a><a href="#tickets">03 你如何介入</a><a href="#completion">完成与取消</a>
         <span class="doc-nav-group">日常查阅</span>
         <a href="#reference">手动操作速查</a><a href="#entry">入口与自动触发</a><a href="#capabilities">独立使用能力</a><a href="#routes">工程路线</a><a href="#writing">可选写作路线</a><a href="#questions">问答与恢复</a><a href="#troubleshooting">常见故障</a>
         <span class="doc-nav-group">升级与深入了解</span>
@@ -30,32 +30,69 @@
     </div></aside>
     <main class="article" id="main">
       <div class="breadcrumb"><a href="./">文档首页</a><span aria-hidden="true">/</span><span>使用指南</span></div>
-      <h1>从一个想法开始</h1>
-      <p class="intro">先完成安装，再用“给任务列表增加标签筛选”走一遍：你提出目标与边界，agent 按进展推进，需要你决定时回到对话。</p>
-      <p class="guide-shortcuts">已经安装？<a href="#start">直接开始第一个任务</a> · <a href="#reference">查命令</a> · <a href="#updates">查看升级说明</a></p>
-      <div class="article-meta"><span>已发布：Codex Desktop · native.35</span><span>更新：2026-12-12</span></div>
+      <h1>中断后，接着做原来的任务</h1>
+      <p class="intro">从检查安装文档开始，中途再加一项要求。回到原会话，看看哪些已完成、哪些还欠证据。</p>
+      <p class="guide-shortcuts"><a href="#control">启用前先看数据说明</a> · <a href="#first-task">直接开始第一个任务</a> · <a href="#reference">查命令</a> · <a href="#updates">查看升级说明</a></p>
+      <div class="article-meta"><span>已发布：Codex Desktop · native.36</span><span>更新：2026-12-13</span></div>
 
-      <p class="section-note">安装与日常操作适用于 Codex native.35 的 44 项能力；整规格实施与只读复盘的用法见<a href="#upstream-candidate">新增能力说明</a>。</p>
+      <p class="section-note">安装与日常操作适用于 Codex native.36 的 44 项能力；整规格实施与只读复盘的用法见<a href="#upstream-candidate">新增能力说明</a>。</p>
+
+      <section id="control"><h2>启用前，先看 Matt 会记录什么</h2>
+        <p><strong>即使还没启动工作流，普通消息也可能留下本机记录。</strong>三个宿主都会在 <code>SessionStart</code> 读取会话和项目路径，在 <code>UserPromptSubmit</code> 读取输入以识别命令。hooks 可以写入路径索引、会话元数据和状态标记，并把上下文交回宿主。</p>
+        <p>任务记录可含范围、要求、证据、问题和带答案的回执。追加任务有时只存引用和摘要值。不要假定每条消息都被完整保存，也不要在输入里放密钥。宿主自己的对话、日志和模型请求另行管理。</p>
+        <ul>
+          <li><strong>Codex</strong> 新会话、分叉或历史路径变化时，可能读取当前会话记录，并在 <code>sessions</code> 和 <code>archived_sessions</code> 中查找父记录，按分叉位置读取。native 还会读取会话记录来核对问题与真实答复。</li>
+          <li><strong>Claude Code</strong> 恢复时可能读取宿主提供的会话文件，沿当前分支的父消息查找标记。两端都用本机记录核对标记。分叉可能继承进度，同一任务回到早期阶段仍可保留后续要求和结束状态。</li>
+          <li><strong>Devin CLI</strong> 用同一会话 ID 恢复，不沿父会话记录查找。<code>PreToolUse</code> 处理 Matt 工具身份和 <code>ask_user_question</code> 题面绑定。<code>PostToolUse</code> 保存成功匹配的回答与输出。<code>PostCompaction</code> 重置资料投递状态。</li>
+        </ul>
+        <p>状态根目录按以下顺序取首个有效设置，未设置时用最后一项。</p>
+        <p><code>MATT_POCOCK_STATE_ROOT</code> → <code>$XDG_STATE_HOME/matt-pocock</code> → <code>~/.local/state/matt-pocock/</code></p>
+        <p>事件日志持续追加，结束、停用或卸载后仍可能保留。本版 Codex 包内的指南和架构图可离线阅读。旧包里的图可能向 Google Fonts 请求字体。下载和外部链接需要联网，下载指向已发布版本。</p>
+        <details><summary>拒绝、撤销授权或卸载</summary>
+          <p>在启用前核对包内清单、MCP、hooks 的事件、命令和实际路径。可以拒绝或取消安装。定义或路径变化时重新审阅。结束工作流不会撤销授权。</p>
+          <ul>
+            <li>在 Codex 中停用 Matt 的两个 hooks，撤销对应信任并禁用或移除本插件。保留其他插件的授权。若当前版本无法单独撤销，先停用插件，再向宿主管理员确认。</li>
+            <li>退出 Claude Code，重开时去掉 Matt 的 <code>--plugin-dir</code> 参数。若还有持久安装，在插件管理中单独停用或卸载它，撤销相应授权。</li>
+            <li>在 Devin 运行 <code>devin plugins info matt-pocock</code> 核对来源。按 <code>devin plugins --help</code> 中本机版本提供的停用或卸载方式只移除 Matt，检查对应授权。</li>
+          </ul>
+          <p>重启后检查 Matt 的 MCP 和 hooks 都未加载。移除安装目录前先保留旧包和个人改动。</p>
+        </details>
+        <details><summary>备份、只清理一个项目、恢复</summary>
+          <ol>
+            <li>退出所有使用此目录的宿主和插件进程。核对实际根目录，将完整目录复制到仅自己可访问的位置，保留相对路径。核对文件清单和内容。备份可能包含多个项目，切勿公开。</li>
+            <li>在 <code>host/index/sessionId</code> 中按真实路径 <code>projectDir</code> 找出目标项目的全部会话，逐个核对 <code>projectId</code> 和 <code>sessionId</code>。将 host 换成 codex、claude 或 devin，其他字段换成实际值。</li>
+            <li>确认只属于这个项目后，将 <code>host/projectId</code> 和匹配的索引文件按原结构移到根目录外。目录含 <code>sessionId.jsonl</code> 事件和回执、元数据、标记及可能的隔离文件。另查 <code>host/index/corrupt</code> 和 <code>devin/calls</code>，只移动能核对归属的条目。遇到不明文件、链接或锁先停下，保留共享日志和其他项目。</li>
+            <li>核对目标索引和回执已移出，其他项目的文件仍在。如仍启用插件，试着恢复另一个项目的原会话。还原前先停进程，将同一备份的项目和索引成对放回空位置，用匹配版本复查原会话。若有新记录，隔离两份，避免覆盖。</li>
+          </ol>
+          <p>确认放弃恢复后再清理移出的副本和不再需要的备份。宿主历史、分叉副本和其他备份需另查。重新打开原项目可能重新创建记录。</p>
+        </details>
+      </section>
 
       <section id="hosts"><h2>先确认宿主与可获取的版本</h2>
-        <p>同一套任务核心已适配 Codex、Claude Code 和 Devin CLI。当前公开下载分别是 <strong>Codex native.35 · 44 项能力</strong>、<strong>Devin 0.1.14+devin.20261212 · 44 项能力</strong>和 <strong>Claude Code 0.1.13 · 44 项能力</strong>。以下 Codex 操作说明不自动适用于其他宿主。</p>
+        <p>同一套任务核心已适配 Codex、Claude Code 和 Devin CLI。当前公开下载分别是 <strong>Codex native.36 · 44 项能力</strong>、<strong>Devin 0.1.15+devin.20261213 · 44 项能力</strong>和 <strong>Claude Code 0.1.14 · 44 项能力</strong>。以下 Codex 操作说明不自动适用于其他宿主。</p>
+        <p>准备可用的宿主账号、Node.js 和测试项目。先看<a href="#control">数据和退出说明</a>，核对包内 SHA256SUMS、插件清单、MCP 和 hooks，再决定是否安装。</p>
+        <p>三端已发布版都做过样例文档的模型检查。这里的中断、恢复和退出步骤供你在本机复核，尚未逐端完成本例的真人验收。Codex native 和兼容 MCP 变体只能启用一个。原生 Desktop 卡片仍需现场确认。</p>
         <h3 id="devin">Devin CLI：独立安装包，使用 TTY 交互</h3>
-        <p>真实 Devin CLI 中已验证工作流、菜单、选项作答、自定义输入、Esc 后恢复、可选题、超时与会话恢复。随后对子目录启动和省略问答默认字段的两项修复完成定向复验。</p>
+        <p>先看<a href="#control">数据与授权</a>，需要已登录的 Devin CLI、Node.js 和 TTY。</p>
+        <p>此前的 Devin CLI 实测覆盖工作流、菜单、选项作答、自定义输入、Esc 后恢复、可选题、超时与会话恢复。</p>
         <p><strong>交互问答使用 TTY 终端。</strong>已测 ACP/print 路径没有作答通道，原生问题会自动取消且没有业务答案，不能用于交互验收。限定真实宿主场景已覆盖压缩后正文重投、残留锁自动恢复，以及答案提交两个精确边界的中断恢复；首次自动重放可能被可信会话校验拒绝，新一次调用可以恢复结果，回执没有重复。跨设备身份与真人交互仍未验证，现有样本不代表所有恢复路径通过。</p>
-        <p><a href="https://ww880412.github.io/matt-pocock-guide/downloads/matt-pocock-devin.zip" download="matt-pocock-devin.zip">下载 Devin 0.1.14+devin.20261212 · ZIP</a>，解压到稳定目录，按包内 README 核对校验值、MCP 和 hooks 后安装。新版包含 44 项能力、implement-spec / retro 与完整 ask-matt 能力咨询；从旧本地候选升级时，先保存原 source 路径和会话状态，不覆盖用户修改。</p>
-        <pre><code>devin plugins info matt-pocock
-devin plugins install --local /absolute/path/matt-pocock-devin/plugins/matt-pocock</code></pre>
-        <p>安装时按宿主提示完成信任确认，再在新的 Devin TTY 会话中使用 <code>/matt-pocock:matt-pocock</code>。已有任务不会自动切换到新包；随包指南保留构建时的快照，最新分发状态以本网站为准。</p>
-        <h3 id="claude">Claude Code：0.1.13 独立安装包</h3>
-        <p><a href="https://ww880412.github.io/matt-pocock-guide/downloads/matt-pocock-claude.zip" download="matt-pocock-claude.zip">下载 Claude Code 0.1.13 · ZIP</a>，解压到稳定目录，按包内 README 与 SHA256SUMS 核对文件。包内不含账号或用户配置，使用你已有的 Claude 登录。</p>
+        <p><a href="https://ww880412.github.io/matt-pocock-guide/downloads/matt-pocock-devin.zip" download="matt-pocock-devin.zip">下载 Devin 0.1.15+devin.20261213 · ZIP</a>，解压到稳定目录，按包内 README 核对校验值、MCP 和 hooks 后安装。新版包含 44 项能力、implement-spec / retro 与完整 ask-matt 能力咨询；从旧本地候选升级时，先保存原 source 路径和会话状态，不覆盖用户修改。</p>
+        <pre><code>devin plugins info matt-pocock</code></pre>
+        <p>已有安装时，先记录来源，保留旧包和会话状态。确认可以安装后，换成实际解压路径执行下一条命令。</p>
+        <pre><code>devin plugins install --local /absolute/path/matt-pocock-devin/plugins/matt-pocock</code></pre>
+        <p>确认信任后，在新的 Devin TTY 会话中使用 <code>/matt-pocock:matt-pocock</code>。已有任务不会自动切换到新包；随包指南保留构建时的快照，最新分发状态以本网站为准。</p>
+        <h3 id="claude">Claude Code：0.1.14 独立安装包</h3>
+        <p>先看<a href="#control">数据与授权</a>，需要已登录的 Claude Code 和 Node.js。</p>
+        <p><a href="https://ww880412.github.io/matt-pocock-guide/downloads/matt-pocock-claude.zip" download="matt-pocock-claude.zip">下载 Claude Code 0.1.14 · ZIP</a>，解压到稳定目录，按包内 README 与 SHA256SUMS 核对文件。包内不含账号或用户配置，使用你已有的 Claude 登录。</p>
         <pre><code>claude --plugin-dir /absolute/path/matt-pocock-claude/plugins/matt-pocock</code></pre>
-        <p>按宿主提示确认信任，在新会话中使用 <code>/matt-pocock:matt-pocock</code>。从旧候选升级时保留旧包与会话状态，不覆盖用户修改；已有会话不会自动热更新。</p>
-        <p>历史插件 0.1.0 已在 Claude Code 2.1.284 验证工具声明、路线与阶段、正文及参考资料加载、恢复和结束等13项功能；ask描述完整下发。既有默认 profile 模型调用记录为 BLOCKED_AUTH，未新增该层验收。真人问答体验、其他宿主版本、热加载，以及 implement-spec / retro 的实际业务效果仍未验证。</p>
+        <p>核对宿主提示的权限，认可后再确认信任。在新会话中使用 <code>/matt-pocock:matt-pocock</code>。从旧候选升级时保留旧包与会话状态，不覆盖用户修改；已有会话不会自动热更新。</p>
+        <p>两端均可发送 <code>/matt-pocock:matt-pocock status</code> 查询当前状态，再试<a href="#first-task">中断与恢复</a>。</p>
         <p>三选项同屏确认只用于 Codex 同步问题卡。三个宿主都会检查新问题的选项是否为空、是否重复，以及推荐项是否与原文匹配。</p>
         <p class="section-note">三种宿主分别打包、分别验收。正式分发状态以各自下载入口为准，不能把验收时的临时安装当作持续安装。</p>
       </section>
 
       <section id="before"><h2>安装与启用</h2>
+        <p>请先看<a href="#control">数据、备份与撤销方法</a>。检查已登录的 Codex、Node.js 和插件来源。只启用一个 Codex 变体。</p>
         <p>本插件把 Matt Pocock 方法串成可恢复的工作流，并接入 Codex 原生问题交互。适用场景见<a href="./#comparison">两种用法对比</a>；以下说明面向 Codex Desktop。</p>
         <p><a class="button primary" href="https://ww880412.github.io/matt-pocock-guide/downloads/matt-pocock-codex.zip" download="matt-pocock-codex.zip">下载 Codex 插件 · ZIP <span aria-hidden="true">↓</span></a></p>
         <ol>
@@ -63,22 +100,40 @@ devin plugins install --local /absolute/path/matt-pocock-devin/plugins/matt-poco
           <li>把 ZIP 拖入 Codex Desktop 的对话框。</li>
           <li>发送下面这句话，让 Codex 完成解压和安装。</li>
         </ol>
-        <div class="code-block"><div class="code-top"><span>复制后，与 ZIP 一起发送</span><button class="copy" type="button" data-copy="prompt-install" aria-label="复制安装提示">复制</button></div><pre><code id="prompt-install">请解压并安装这个插件，保留我已有的其他插件和配置。</code></pre></div>
-        <p>安装后，Codex 会直接在当前对话说明两个 hooks 的用途：开始任务时恢复工作流、发送消息时识别插件入口。你确认<strong>“信任并启用”</strong>后，Codex 自动完成设置并检查结果，<strong>无需自己去设置里查找</strong>。选择暂不启用时保留安装，稍后可在对话中继续确认。</p>
-        <p>确认就绪后，在新任务中通过 <code>@</code> 选择 Matt Pocock，接着<a href="#start">发起第一个任务</a>。只发送 <code>$matt-pocock</code> 则会打开路线菜单。</p>
+        <div class="code-block"><div class="code-top"><span>复制后，与 ZIP 一起发送</span><button class="copy" type="button" data-copy="prompt-install" aria-label="复制安装提示">复制</button></div><pre><code id="prompt-install">请检查包内校验文件、插件清单、MCP 和 hooks，再安装。保留已有配置和其他插件。信任前先展示实际命令、路径和权限，等我单独确认。</code></pre></div>
+        <p>安装和信任分开确认。安装后，可在解压目录执行 <code>node scripts/trust-hooks.mjs --review</code> 只读查看两个 hooks 的事件、命令、路径和信任状态。可以暂不授权。确认当前定义后再启用，在新进程复查两项均为 trusted 且 enabled。</p>
+        <p>确认就绪后，在新任务中通过 <code>@</code> 选择 Matt Pocock，接着<a href="#first-task">发起第一个任务</a>。只发送 <code>$matt-pocock</code> 则会打开路线菜单。</p>
         <details><summary>如果 Codex 读不到 ZIP 附件</summary><p>把 ZIP 的本地文件路径发给 Codex；也可以自己解压后，在 Codex 中打开文件夹，再让它按 README 安装。</p></details>
         <details><summary>手动安装（备用）</summary>
           <p>以下步骤以 macOS 为例，需要终端可用的 <code>node</code> 和 <code>codex</code> 命令。解压 ZIP，将整个 <code>matt-pocock-codex</code> 文件夹放到准备长期保留的位置，并保留隐藏的 <code>.agents</code> 文件夹。</p>
           <p>在终端进入包含 README 的解压目录，执行：</p>
           <div class="code-block"><div class="code-top"><span>终端 · 在解压后的文件夹内执行</span><button class="copy" type="button" data-copy="command-install" aria-label="复制手动安装命令">复制</button></div><pre><code id="command-install">codex plugin marketplace add .
 codex plugin add matt-pocock@matt-pocock-team</code></pre></div>
-          <p>在 Codex 中确认插件已启用，并完成 <code>SessionStart</code> 和 <code>UserPromptSubmit</code> 两个 hooks 的信任确认，再开始新任务；仍显示旧状态时重启 Codex。</p>
+          <p>核对 <code>SessionStart</code> 和 <code>UserPromptSubmit</code> 的实际定义。认可后再启用，重启 Codex 并复查。</p>
         </details>
         <details><summary>已有旧版，如何更新？</summary><p>下载新版 ZIP，拖入 Codex，让它先保存旧插件包和对应的工作流状态，再更新并保留现有配置。需要回退时使用这组匹配的保存点，不要用旧版覆盖新产生的记录。已信任且启用的 hooks 不重复询问；需要重新信任时，仍在当前对话确认，由 Codex 完成设置。若有其他来源的同名插件，让 Codex 检查重复安装，避免同时启用两份。</p></details>
         <div class="callout"><strong>随时打开完整指南</strong><p>单独发送 <code>$matt-pocock help</code>，或选中插件后输入 <code>help</code>。agent 会打开随安装包附带的本地网页；查看指南不会切换或结束当前工作流。网页地址随预览进程变化，固定入口始终是这条命令。</p></div>
       </section>
 
-      <section id="start"><h2>01 / 发起第一个任务</h2>
+      <section id="first-task"><h2 id="start">试一次中断和恢复</h2>
+        <p>在测试项目里选一份安装文档，用没有活动工作流的会话开始。以下两段可直接发给 Codex。Claude Code 和 Devin CLI 将每条命令开头的 <code>$matt-pocock</code> 换成 <code>/matt-pocock:matt-pocock</code>。</p>
+        <div class="code-block"><div class="code-top"><span>1 · 先登记要求</span><button class="copy" type="button" data-copy="task-hard-bug">复制</button></div><pre><code id="task-hard-bug">$matt-pocock hard-bug 只读检查安装说明里的失效链接。先登记要求，报告检查结果，等我补充后再结束。</code></pre></div>
+        <div class="code-block"><div class="code-top"><span>2 · 同一会话再加一项</span><button class="copy" type="button" data-copy="task-triage">复制</button></div><pre><code id="task-triage">$matt-pocock triage 还要检查卸载后保留哪些数据。先记录这项要求，不要执行卸载。</code></pre></div>
+        <p>让助手列出两项要求、实际 ID、文件位置和未完成项。只说自然语言时模型可能漏记，缺项就先补录。确认两项都已登记，再退出进程。</p>
+        <h3>3 · 回到同一项目的原会话</h3>
+        <ul>
+          <li><strong>Codex</strong> 重新打开原对话，发送 <code>$matt-pocock status</code>。无响应时，检查插件来源、MCP 和两个 hooks 是否已启用并受信任。在旧包上还应核对启动路径是否经过符号链接。</li>
+          <li><strong>Claude Code</strong> 在终端执行 <code>claude --resume</code> 选回原对话，保留安装时的 <code>--plugin-dir</code> 参数。发送 <code>/matt-pocock:matt-pocock status</code>。入口缺失时检查登录、插件目录和 MCP，恢复失败时检查原会话记录是否可读。</li>
+          <li><strong>Devin CLI</strong> 在本机交互终端执行 <code>devin -r SESSION_ID</code>，换成原会话 ID。发送 <code>/matt-pocock:matt-pocock status</code>。无响应时核对安装来源、五个 hooks、MCP 和 TTY。</li>
+        </ul>
+        <p>应能看到当前路线和步骤。让助手对照原文列出已查链接、待查的卸载说明、待答问题和下一步。若只看到任务引用，回看原对话。状态不符时先核对项目路径、账号和会话，不要直接结单。</p>
+        <h3>4 · 补证、取消单项或停止</h3>
+        <p>请助手补查第二项，逐项附上证据或说明缺口。待答问题和未解决要求会阻止完成。核对后发送 <code>$matt-pocock complete</code>。要停止整单，发送 <code>$matt-pocock end</code>，遗留要求仍保留。再查状态核对结果。</p>
+        <p>只取消一项时，先核对实际 ID，再单独发送对应命令。本版支持中文和内部空格，例如 <code>$matt-pocock cancel-requirement user docs</code>。旧 ID 有首尾空白、引号或转义字符时，用 JSON 字符串精确表示，例如 <code>$matt-pocock cancel-requirement-json " user docs "</code>。核对仅目标项变为 cancelled，其他项及证据保留。</p>
+        <p class="section-note">native.35 同批已发布 ZIP 不含这项修复。遇到旧包无法取消的 ID，先保留原记录和备份，改用含修复的版本再核对。不要用整单结束替代单项取消。</p>
+      </section>
+
+      <section id="feature"><h2>01 / 新功能示例 · 讨论需求</h2>
         <p id="direct-route-example">已确定路线时，把路线和任务写在一起。例如 <code>$matt-pocock hard-bug 修复切换目录后丢失选择的问题</code>。只想单独使用同名能力时，请写 <code>$matt-pocock use triage</code>。</p>
         <p>在输入框通过 <code>@</code> 选择插件，随后输入你要讨论的任务。这里的 <code>@</code> 是宿主里的插件选择入口，不需要在消息里手写插件工具名。</p>
         <div class="code-block"><div class="code-top"><span>选中插件后输入 · 示例</span><button class="copy" type="button" data-copy="prompt-start" aria-label="复制启动示例">复制</button></div><pre><code id="prompt-start">给任务列表增加标签筛选。先讨论行为，再形成规格、拆解任务、实现并评审。复用现有组件，不新增依赖；文档保存在项目内，不发布到外部平台，不提交或推送代码。</code></pre></div>
@@ -137,7 +192,7 @@ codex plugin add matt-pocock@matt-pocock-team</code></pre></div>
           <tr><td>核对证据并尝试完成当前工作流</td><td><code>$matt-pocock complete</code></td></tr>
           <tr><td>取消并记录原因</td><td><code>$matt-pocock cancel 计划已变更</code></td></tr>
           <tr><td>取消当前工作流，保留遗留要求</td><td><code>$matt-pocock end</code></td></tr>
-          <tr><td>明确取消一项已登记要求</td><td><code>$matt-pocock cancel-requirement 要求ID</code>（先让 agent 列出实际 ID）</td></tr>
+          <tr><td>明确取消一项已登记要求</td><td><code>$matt-pocock cancel-requirement 要求ID</code>（先列出实际 ID，<a href="#first-task">查看含空格和特殊字符的例子</a>）</td></tr>
           <tr><td>单独清理指定范围的代码</td><td><code>$matt-pocock use deslop</code></td></tr>
         </tbody></table></div>
         <p>不确定下一步有哪些选择时，使用切换菜单。每条路线可用的步骤不同，不能任意切换到其他路线的步骤。</p>
@@ -268,11 +323,11 @@ codex plugin add matt-pocock@matt-pocock-team</code></pre></div>
 
       <section id="updates"><h2>本版变化与升级</h2>
         <div class="release-current">
-          <p class="release-meta"><span class="release-flag-tag">当前版本</span><span>2026-12-12 · Codex native.35 / Claude Code 0.1.13 / Devin 0.1.14+devin.20261212</span></p>
-          <h3>追加的任务也要核对后才能完成</h3>
-          <p>切换路线时补充的新任务会保留。即使之前的工作已经做完，也要逐项核对新增要求。</p>
-          <p>关掉问题后，如果会话暂时被占用，插件会在解锁后自动清理待答标记。</p>
-          <p>恢复对话时补发缺少的资料。回到较早记录时，保留当前任务的新增要求和完成或取消状态。</p>
+          <p class="release-meta"><span class="release-flag-tag">当前版本</span><span>2026-12-13 · Codex native.36 / Claude Code 0.1.14 / Devin 0.1.15+devin.20261213</span></p>
+          <h3>单独取消一项要求，保留其他进度</h3>
+          <p>要求 ID 可以包含中文和空格。有待答问题时，先回答或明确取消该问题，再取消单项要求。</p>
+          <p>宿主重复发送带相同标识的旧结束命令时，新任务仍可继续。链接目录也能启动插件。</p>
+          <p>安装前可查看数据使用与退出说明。本版修正 native.35 的查看器许可遗漏，中英文架构图均附 Archify 许可并移除远程字体。</p>
         </div>
 
         <h3 id="upgrade">如何更新</h3>
@@ -285,6 +340,13 @@ codex plugin add matt-pocock@matt-pocock-team</code></pre></div>
         <h3 id="history">版本历史</h3>
         <p class="section-note">按发布时间倒序；展开查看各版变化与当时的验证边界。</p>
         <div class="release-history">
+<details><summary><strong>native.35 · 追加的任务也要核对后才能完成</strong></summary>
+          <p class="release-meta"><span class="release-flag-tag">历史版本</span><span>2026-12-12 · Codex native.35 / Claude Code 0.1.13 / Devin 0.1.14+devin.20261212</span></p>
+          <h3>追加的任务也要核对后才能完成</h3>
+          <p>切换路线时补充的新任务会保留。即使之前的工作已经做完，也要逐项核对新增要求。</p>
+          <p>关掉问题后，如果会话暂时被占用，插件会在解锁后自动清理待答标记。</p>
+          <p>恢复对话时补发缺少的资料。回到较早记录时，保留当前任务的新增要求和完成或取消状态。</p>
+</details>
 <details><summary><strong>native.34 · 指定路线时可以直接带上任务</strong></summary>
           <p class="release-meta"><span class="release-flag-tag">历史版本</span><span>2026-12-12 · Codex native.34 / Claude Code 0.1.12 / Devin 0.1.13+devin.20261212</span></p>
           <h3>指定路线时可以直接带上任务</h3>
@@ -384,7 +446,7 @@ codex plugin add matt-pocock@matt-pocock-team</code></pre></div>
         <details><summary><strong>native.16 及更早版本</strong></summary><p>native.16 补齐可选问题的结束状态：可选题空答或明确结束可选等待后记录为未补充，不伪造用户选择；必需题空答仍保持待答。提问用途受宿主限制时，采用已约定的普通对话路径；已有未答题须先明确取消成功。兼容性继续按协议与来源证据校验。native.16 当时通过组件与限定真实宿主合成场景验证，不能外推新版全部交互。异步回合结束后仍需发送恢复消息才能重呈现原题。</p>
         <p>此前版本将五项增量放进同一套使用方式：能力更容易找到，资料按需跟上，跳步后仍记得欠什么，结束时分清完成和取消。</p>
         <ul><li><strong>统一能力目录：</strong>此前36项包含独立 deslop 与 Beta pr；native.22 新增整规格实施与复盘，共38项。</li><li><strong>完整资料加载：</strong>必需参考随能力一起读取，可选附件需要时再读。</li><li><strong>明确推进路径：</strong>正常推进与常见返工可自主进行，你改变路径时保留遗留要求。</li><li><strong>完成和取消分开：</strong>完成前核对已登记要求与待答问题；取消保留未完成事项。</li><li><strong>评审后限定清理：</strong>评审增加 AI slop 检查，deslop 在授权范围内修改并验证。</li></ul>
-        <details><summary>验证范围</summary><p>此前五项增量已通过自动化回归、包完整性及指定真实宿主场景验证；写作问答恢复与所选产物、待答守卫和真实指令来源已补验。本版新增场景的证据范围见上方说明。其他场景及真人体验继续保留；Claude 插件 0.1.0 在 Claude Code 2.1.284 的13项功能验收属于历史记录。本轮默认 profile 模型调用为 BLOCKED_AUTH，实际业务效果另行验证。</p></details>
+        <details><summary>验证范围</summary><p>此前五项增量已通过自动化回归、包完整性及指定真实宿主场景验证；写作问答恢复与所选产物、待答守卫和真实指令来源已补验。本版新增场景的证据范围见上方说明。其他场景及真人体验继续保留；Claude 插件 0.1.0 在 Claude Code 2.1.284 的13项功能验收属于历史记录。当时默认 profile 的模型调用为 BLOCKED_AUTH，仅反映旧版那次登录状态。</p></details>
         </details>
         </div>
       </section>
