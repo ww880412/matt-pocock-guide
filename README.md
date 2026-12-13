@@ -44,11 +44,11 @@
 
 | 工具 | 版本 | 下载和说明 |
 | --- | --- | --- |
-| Codex | `0.1.0-native.36+codex.20261213071000` | [ZIP · SHA-256 · 安装](https://ww880412.github.io/matt-pocock-guide/releases.html?host=codex) |
-| Claude Code | `0.1.14` | [ZIP · SHA-256 · 安装](https://ww880412.github.io/matt-pocock-guide/releases.html?host=claude) |
-| Devin CLI | `0.1.15+devin.20261213` | [ZIP · SHA-256 · 安装](https://ww880412.github.io/matt-pocock-guide/releases.html?host=devin) |
+| Codex | `0.1.0-native.37+codex.20261213134500` | [ZIP · SHA-256 · 安装](https://ww880412.github.io/matt-pocock-guide/releases.html?host=codex) |
+| Claude Code | `0.1.15` | [ZIP · SHA-256 · 安装](https://ww880412.github.io/matt-pocock-guide/releases.html?host=claude) |
+| Devin CLI | `0.1.16+devin.20261213` | [ZIP · SHA-256 · 安装](https://ww880412.github.io/matt-pocock-guide/releases.html?host=devin) |
 
-三个包均含 Task State SDK 0.6.5 和 44 项能力。请准备好 Node.js 和可用的宿主账号。Devin 问答需要交互终端，Codex 同时只启用一个变体。
+三个包均含 Task State SDK 0.6.6 和 44 项能力。请准备好 Node.js 和可用的宿主账号。Devin 问答需要交互终端，Codex 同时只启用一个变体。
 
 1. 先看[本地数据与退出方式](https://ww880412.github.io/matt-pocock-guide/guide.html#control)，校验 ZIP，检查清单、MCP 和 hooks。升级前备份状态并退出旧进程。
 2. 从上表选择工具，按对应步骤安装并单独确认信任。在新会话中核对实际加载路径与版本，只有 `status` 响应还无法判断升级是否成功。
@@ -56,7 +56,7 @@
 
 ## 版本说明 · 2026-12-13
 
-现在可以[单独取消一项要求](https://ww880412.github.io/matt-pocock-guide/releases.html#changes)，保留其他进度。独立 Codex CLI、Claude Code 和 Devin CLI 已验证恢复与单项取消。Codex Desktop 内置进程验证了文档审查，自动恢复与原生翻页尚未验证。
+本版会[逐项核对追加任务](https://ww880412.github.io/matt-pocock-guide/releases.html#changes)。仅在证据中提到任务编号，任务仍保留在待办里。用 status 查看待核对项。原生 Desktop 窗口的真人翻页仍未验证。
 
 ## 方法与来源
 
