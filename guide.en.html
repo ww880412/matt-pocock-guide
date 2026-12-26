@@ -35,9 +35,9 @@
       <h1>Pick up where you left off</h1>
       <p class="intro">Check an installation guide, add a requirement partway through and come back to the original session. See what is done and what still needs evidence.</p>
       <p class="guide-shortcuts"><a href="#control">Review data use before enabling</a> · <a href="#first-task">Start your first task</a> · <a href="#reference">Find a command</a> · <a href="#updates">Read upgrade notes</a></p>
-      <div class="article-meta"><span>Released: Codex Desktop · native.38</span> <span>Updated: 2026-12-25</span></div>
+      <div class="article-meta"><span>Released: Codex Desktop · native.39</span> <span>Updated: 2026-12-26</span></div>
 
-      <p class="section-note">Installation and daily operations cover the 44 capabilities in Codex native.38. For whole-spec implementation and read-only retrospectives, see <a href="#upstream-candidate">New capabilities</a>. </p>
+      <p class="section-note">Installation and daily operations cover the 44 capabilities in Codex native.39. For whole-spec implementation and read-only retrospectives, see <a href="#upstream-candidate">New capabilities</a>. </p>
 
       <section id="control"><h2>Before enabling Matt, review what it records</h2>
         <p><strong>Even an ordinary message outside a workflow can leave a local record.</strong> On all three hosts, <code>SessionStart</code> reads session and project information. <code>UserPromptSubmit</code> reads your input to recognize commands. The hooks can write a path index, session metadata and state markers, then return context to the host.</p>
@@ -71,21 +71,21 @@
       </section>
 
       <section id="hosts"><h2>Check your host and available version first</h2>
-        <p>The same task core supports Codex, Claude Code, and Devin CLI. Current public downloads are <strong>Codex native.38 · 44 capabilities</strong>, <strong>Devin 0.1.16+devin.20261213 · 44 capabilities</strong> and <strong>Claude Code 0.1.15 · 44 capabilities</strong>. The Codex instructions below do not automatically apply to other hosts.</p>
+        <p>The same task core supports Codex, Claude Code, and Devin CLI. Current public downloads are <strong>Codex native.39 · 44 capabilities</strong>, <strong>Devin 0.1.17+devin.20261226 · 44 capabilities</strong> and <strong>Claude Code 0.1.16 · 44 capabilities</strong>. The Codex instructions below do not automatically apply to other hosts.</p>
         <p>Prepare a working host account, Node.js and a test project. Read the <a href="#control">data and exit instructions</a> and check SHA256SUMS, the manifest, MCP and hooks before deciding whether to install.</p>
         <p>The published releases on all three hosts have run a sample document review with a model. This interruption, resume and exit exercise still needs hands-on validation on each host. Enable only one Codex variant, native or legacy MCP. Native Desktop card display still needs direct confirmation.</p>
         <h3 id="devin">Devin CLI: separate package with TTY interaction</h3>
         <p>Read about <a href="#control">data and access</a> first. Use a signed-in Devin CLI, Node.js and a TTY.</p>
         <p>Earlier Devin CLI checks covered workflows, menus, choices, custom answers, recovery after Esc, optional questions, timeouts and session resume.</p>
         <p><strong>Interactive questions use a TTY terminal.</strong> The tested ACP/print path has no answer channel: native questions cancel automatically without a business answer, so it cannot validate interaction. Bounded real-host scenarios covered content redelivery after compaction, stale-lock recovery, and interruption recovery at two exact answer-submission boundaries. Trusted-session validation may reject the first automatic replay; a new invocation can recover the result without duplicate receipts. Cross-device identity and human interaction remain unverified; these samples do not cover every recovery path.</p>
-        <p><a href="downloads/matt-pocock-devin.zip" download="matt-pocock-devin.zip">Download Devin 0.1.16+devin.20261213 · ZIP</a>, extract to a stable directory, then follow the bundled README to verify checksums, MCP, and hooks before installing. This version includes 44 capabilities, implement-spec / retro, and full ask-matt capability consultation. When upgrading an older local candidate, save its source path and session state first; preserve user changes.</p>
+        <p><a href="downloads/matt-pocock-devin.zip" download="matt-pocock-devin.zip">Download Devin 0.1.17+devin.20261226 · ZIP</a>, extract to a stable directory, then follow the bundled README to verify checksums, MCP, and hooks before installing. This version includes 44 capabilities, implement-spec / retro, and full ask-matt capability consultation. When upgrading an older local candidate, save its source path and session state first; preserve user changes.</p>
         <pre><code>devin plugins info matt-pocock</code></pre>
         <p>If already installed, record the source and keep the previous package and session state. Install only after resolving conflicts and reviewing access.</p>
         <p>In a macOS or Linux terminal, enter the extracted folder <code>matt-pocock-devin</code></p><pre><code>devin plugins install --local "$PWD/plugins/matt-pocock"</code></pre>
         <p>After approving trust, start a new Devin TTY session and enter <code>/matt-pocock:matt-pocock</code>. Existing tasks do not switch packages automatically. The bundled guide is a build-time snapshot; this website carries the latest distribution status.</p>
-        <h3 id="claude">Claude Code: standalone 0.1.15 package</h3>
+        <h3 id="claude">Claude Code: standalone 0.1.16 package</h3>
         <p>Read about <a href="#control">data and access</a> first. Use a signed-in Claude Code and Node.js.</p>
-        <p><a href="downloads/matt-pocock-claude.zip" download="matt-pocock-claude.zip">Download Claude Code 0.1.15 · ZIP</a>, extract to a stable directory, and verify files against the bundled README and SHA256SUMS. The package contains no account or user configuration; use your existing Claude login.</p>
+        <p><a href="downloads/matt-pocock-claude.zip" download="matt-pocock-claude.zip">Download Claude Code 0.1.16 · ZIP</a>, extract to a stable directory, and verify files against the bundled README and SHA256SUMS. The package contains no account or user configuration; use your existing Claude login.</p>
         <p>In a macOS or Linux terminal, enter the extracted folder <code>matt-pocock-claude</code></p><pre><code>claude --plugin-dir "$PWD/plugins/matt-pocock"</code></pre>
         <p>Check the requested permissions and approve only if you agree. In a new session, enter <code>/matt-pocock:matt-pocock</code>. Keep the old package and session state when upgrading a candidate, and preserve user changes. Existing sessions do not hot-update automatically.</p>
         <p>On either CLI, send <code>/matt-pocock:matt-pocock status</code> to check status, then try <a href="#first-task">interrupting and resuming a task</a>. </p>
@@ -223,7 +223,7 @@ codex plugin add matt-pocock@matt-pocock-team</code></pre></div>
 <div class="code-block"><div class="code-top"><span>Codex · Copy and send</span><button class="copy" data-copy="beta-factory" aria-label="Copy example">Copy</button></div><pre id="beta-factory">$matt-pocock Use software-factory to design a review process for our PR backlog and deliver a draft.</pre></div>
 <div class="code-block"><div class="code-top"><span>Codex · Copy and send</span><button class="copy" data-copy="beta-chief" aria-label="Copy example">Copy</button></div><pre id="beta-chief">$matt-pocock Use chief-of-staff to coordinate two investigations and write the findings and next steps in my designated handoff record.</pre></div>
 <div class="code-block"><div class="code-top"><span>Codex · Copy and send</span><button class="copy" data-copy="beta-docs" aria-label="Copy example">Copy</button></div><pre id="beta-docs">$matt-pocock use perfect-docs Audit the library docs without editing. Cite broken examples, missing API entries and broken links.</pre></div>
-<p>To learn about a capability, ask “How do I use chief-of-staff?” To run it, name the capability and give it a task.</p>
+<p>For help, ask “How do I use chief-of-staff?” You can also use <code data-command>$matt-pocock use ea</code> to run the same capability.</p>
 <div class="catalog-controls" hidden><div><label for="cap-search">Search names, purposes, or outputs</label><input id="cap-search" type="search" placeholder="For example: explain, test, skill" autocomplete="off"></div><div><label for="cap-category">Filter by task</label><select id="cap-category"><option value="">All tasks</option><option>Understand and plan</option><option>Implement and improve quality</option><option>Write and learn</option><option>Project setup</option><option>Reflect and deliver</option></select></div><button type="button" class="filter-reset" id="cap-reset">Reset</button></div>
 <p id="cap-count" role="status" aria-live="polite">Showing 44 / 44 capabilities</p><p id="cap-empty" hidden>No matching capabilities. Try another keyword or reset the filters.</p>
 <div class="capability-list"><details class="capability" id="cap-ask-matt" data-capability="ask-matt" data-category="Understand and plan"><summary><span><strong>Choose a capability or engineering route to understand triggers and handoffs</strong> <code>ask-matt</code></span> <span class="relation-tag">Not a route dependency</span></summary><div class="capability-body"><p><strong>Output:</strong> Capability and workflow map</p><p><strong>Task category:</strong> Understand and plan · engineering</p><p><strong>Route relationship:</strong> Not a route dependency. All public capabilities can run independently and preserve the original route afterward.</p><div class="code-block"><div class="code-top"><span>Codex · Copy and send</span><button class="copy" data-copy="cap-command-ask-matt" aria-label="Copy ask-matt command">Copy</button></div><pre id="cap-command-ask-matt">$matt-pocock use ask-matt</pre></div></div></details>
@@ -325,12 +325,11 @@ codex plugin add matt-pocock@matt-pocock-team</code></pre></div>
 
       <section id="updates"><h2>Release changes and upgrades</h2>
         <div class="release-current">
-          <p class="release-meta"><span class="release-flag-tag">Current release</span> <span>2026-12-25 · Codex native.38 / Claude Code 0.1.15 / Devin 0.1.16+devin.20261213</span></p>
-          <h3>Check each added task before marking work complete</h3>
-          <p>New Codex sessions use Task State SDK 0.7.0 and SQLite. Existing sessions keep their journals. Back up and exit older processes before upgrading. Use an isolated pre-upgrade backup for rollback.</p>
-          <p>A task stays pending if its ID only appears in evidence. Use status to see which tasks still need review.</p>
-          <p>When a completed requirement covers an added task, the assistant must identify the requirement and explain why. New work still needs a new requirement.</p>
-          <p>Codex reads less repeated data for synchronous questions. Transport failures are logged by category without exception text.</p>
+          <p class="release-meta"><span class="release-flag-tag">Current release</span> <span>2026-12-26 · Codex native.39 / Claude Code 0.1.16 / Devin 0.1.17+devin.20261226</span></p>
+          <h3>Review the entire task and preserve saved settings</h3>
+          <p>Code review covers every commit in the task. Commit only the changes for this task and leave unrelated work staged.</p>
+          <p>The wizard asks again when it cannot safely read a saved value. Interrupted input leaves the original file intact.</p>
+          <p>Use ea to call chief-of-staff. Shorter idle prompts still give access to all 44 capabilities.</p>
         </div>
 
         <h3 id="upgrade">How to update</h3>
