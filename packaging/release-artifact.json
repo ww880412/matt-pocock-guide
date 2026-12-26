@@ -1,6 +1,6 @@
 {
-  "version": "0.1.0-native.37+codex.20261213134500",
-  "sha256": "f936ffb5b798fb3c2e3ec9eca7f2e0d7d56d2392f3b954747d42ba2aabc8c7dc",
+  "version": "0.1.0-native.38+codex.20261225103700",
+  "sha256": "7ecb6d0940282e0afa9ad7219b1725b53065bd85c72213855f2cc419862762be",
   "artifacts": {
     "claude": {
       "version": "0.1.15",
