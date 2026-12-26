@@ -13,19 +13,19 @@
   <a href="#install" class="btn mini"><i aria-hidden="true" class="ic" style="--symbol:url('assets/book-open.svg')"></i>安装步骤</a>
   </div></div></header><main id="main">
  <div class="shell rel">
- <section class="reltop"><div><div class="kicker">最新发布<span>2026.12.13</span></div>
+ <section class="reltop"><div><div class="kicker">最新发布<span>2026.12.25</span></div>
  <h1>下载与发布</h1>
  <p>逐项核对追加任务，避免提前完成。 <a class="more" href="#changes">本版变化 <i aria-hidden="true" class="ic" style="--symbol:url('assets/arrow-right.svg')"></i></a></p></div><img class="art" alt="" fetchpriority="high" width="1020" height="378" src="assets/parcel.webp"></section>
  <section class="get" aria-label="选择宿主">
  <nav class="switch" aria-label="插件下载"><a class="pick" href="releases.html?host=codex" data-choice="codex" aria-current="true"><img src="assets/codex.svg" alt="" width="24" height="24">Codex</a><a class="pick" href="releases.html?host=claude" data-choice="claude" aria-current="false"><img src="assets/claude.svg" alt="" width="24" height="24">Claude Code</a><a class="pick" href="releases.html?host=devin" data-choice="devin" aria-current="false"><img src="assets/devin.svg" alt="" width="24" height="24">Devin CLI</a></nav>
  <div aria-live="polite"><div data-host="codex"><div class="downloadbox">
-  <div class="fileline"><div class="filelabel"><i aria-hidden="true" class="ic" style="--symbol:url('assets/file-archive.svg')"></i><div><h2>matt-pocock-codex.zip</h2><code>0.1.0-native.37+codex.20261213134500</code></div></div>
-  <a class="btn blue" href="downloads/matt-pocock-codex.zip" download="matt-pocock-codex.zip"><i aria-hidden="true" class="ic" style="--symbol:url('assets/download.svg')"></i>下载 Codex ZIP <span>1.19 MB</span></a></div>
+  <div class="fileline"><div class="filelabel"><i aria-hidden="true" class="ic" style="--symbol:url('assets/file-archive.svg')"></i><div><h2>matt-pocock-codex.zip</h2><code>0.1.0-native.38+codex.20261225103700</code></div></div>
+  <a class="btn blue" href="downloads/matt-pocock-codex.zip" download="matt-pocock-codex.zip"><i aria-hidden="true" class="ic" style="--symbol:url('assets/download.svg')"></i>下载 Codex ZIP <span>1.20 MB</span></a></div>
   <p class="summary">适用于 Codex Desktop，使用原生问题卡。 <a href="#install">查看安装步骤<i aria-hidden="true" class="ic" style="--symbol:url('assets/arrow-right.svg')"></i></a></p>
-  <div class="checkarea"><div class="digest"><span>SHA-256</span><code>f936ffb5b798fb3c2e3ec9eca7f2e0d7d56d2392f3b954747d42ba2aabc8c7dc</code><button type="button" data-clip class="clip" aria-label="复制 SHA-256"><i aria-hidden="true" class="ic" style="--symbol:url('assets/copy.svg')"></i></button>
+  <div class="checkarea"><div class="digest"><span>SHA-256</span><code>7ecb6d0940282e0afa9ad7219b1725b53065bd85c72213855f2cc419862762be</code><button type="button" data-clip class="clip" aria-label="复制 SHA-256"><i aria-hidden="true" class="ic" style="--symbol:url('assets/copy.svg')"></i></button>
   <a href="downloads/matt-pocock-codex.zip.sha256" download="matt-pocock-codex.zip.sha256">下载校验文件 <i aria-hidden="true" class="ic" style="--symbol:url('assets/download.svg')"></i></a></div>
   <div class="checker"><input type="file" id="file-codex" hidden>
-  <button type="button" data-check="codex" data-bytes="1188460" class="verify" ><i aria-hidden="true" class="ic" style="--symbol:url('assets/shield-check.svg')"></i>校验本地 ZIP</button>
+  <button type="button" data-check="codex" data-bytes="1202718" class="verify" ><i aria-hidden="true" class="ic" style="--symbol:url('assets/shield-check.svg')"></i>校验本地 ZIP</button>
   <span role="status">仅在浏览器内计算，不上传文件。</span></div></div>
   </div></div><div data-host="claude" hidden><div class="downloadbox">
   <div class="fileline"><div class="filelabel"><i aria-hidden="true" class="ic" style="--symbol:url('assets/file-archive.svg')"></i><div><h2>matt-pocock-claude.zip</h2><code>0.1.15</code></div></div>
@@ -55,8 +55,8 @@
  </li>
  <li><h3>核对进程实际加载的版本</h3>
  <p>完全退出并重开 Codex。对照当前插件详情中的启用来源、两个受信 hook 与 MCP 的实际启动路径，确认它们来自同一版本目录，再读该目录下的 .codex-plugin/plugin.json。 只核对 ZIP、目录或 status 响应都无法确认实际版本。</p>
- <div class="version-test" data-version="0.1.0-native.37+codex.20261213134500">
- <p>期望版本 <code>0.1.0-native.37+codex.20261213134500</code></p>
+ <div class="version-test" data-version="0.1.0-native.38+codex.20261225103700">
+ <p>期望版本 <code>0.1.0-native.38+codex.20261225103700</code></p>
  <label><input type="checkbox" data-answer> 新会话已响应</label>
  <label>从当前进程核实的版本号<input type="text" autocomplete="off" spellcheck="false" placeholder="无法核实时留空"></label>
  <p role="status">当前版本尚未确认</p>
@@ -95,15 +95,15 @@
  <a class="more" href="guide.html#first-task">验证后试第一个任务 <i aria-hidden="true" class="ic" style="--symbol:url('assets/arrow-right.svg')"></i></a>
  <a class="more" href="guide.html#devin">Devin CLI 完整指南 <i aria-hidden="true" class="ic" style="--symbol:url('assets/arrow-right.svg')"></i></a></li></ol></div></div></section>
  </div>
- <section id="changes" class="wash"><div class="shell rel split"><div><div class="kicker">本版变化</div><div class="release-version"><span data-tool>Codex</span><div data-host="codex"><code>0.1.0-native.37+codex.20261213134500</code></div><div data-host="claude" hidden><code>0.1.15</code></div><div data-host="devin" hidden><code>0.1.16+devin.20261213</code></div></div><p>2026.12.13</p></div>
- <div class="notes"><h3>追加任务单独核对</h3>
+ <section id="changes" class="wash"><div class="shell rel split"><div><div class="kicker">本版变化</div><div class="release-version"><span data-tool>Codex</span><div data-host="codex"><code>0.1.0-native.38+codex.20261225103700</code></div><div data-host="claude" hidden><code>0.1.15</code></div><div data-host="devin" hidden><code>0.1.16+devin.20261213</code></div></div><p>2026.12.25</p></div>
+ <div class="notes"><div data-host="codex"><h3>新会话使用 SQLite</h3><p>Codex native.38 使用 Task State SDK 0.7.0，按需读取历史。旧会话保留原格式。升级前请退出旧进程并备份，回退时使用隔离的旧版备份。</p></div><div data-host="claude" hidden><p>此宿主沿用原安装包和 SDK 0.6.6。</p></div><div data-host="devin" hidden><p>此宿主沿用原安装包和 SDK 0.6.6。</p></div><h3>追加任务单独核对</h3>
  <p>在证据里提到任务编号，甚至写下“尚未核对”，都不会让任务被划掉。用 status 查看待核对项。助手要登记新要求，或指明哪项已满足的要求覆盖了它并说明理由。</p>
  <h3>减少重复读取和日志内容</h3>
  <p>Codex 同步提问减少重复读取。传输失败时，诊断日志只记录错误分类。</p>
  <h3>如何单独取消一项要求</h3>
  <p>先处理待答问题，再用实际要求编号替换下例中的 user docs。</p>
  <div data-host="codex"><div class="code"><code>$matt-pocock cancel-requirement user docs</code><button type="button" data-clip class="clip" ><i aria-hidden="true" class="ic" style="--symbol:url('assets/copy.svg')"></i><span>复制</span></button></div></div><div data-host="claude" hidden><div class="code"><code>/matt-pocock:matt-pocock cancel-requirement user docs</code><button type="button" data-clip class="clip" ><i aria-hidden="true" class="ic" style="--symbol:url('assets/copy.svg')"></i><span>复制</span></button></div></div><div data-host="devin" hidden><div class="code"><code>/matt-pocock:matt-pocock cancel-requirement user docs</code><button type="button" data-clip class="clip" ><i aria-hidden="true" class="ic" style="--symbol:url('assets/copy.svg')"></i><span>复制</span></button></div></div>
- <details class="faq" ><summary>哪些行为经过验证？<i aria-hidden="true" class="ic" style="--symbol:url('assets/chevron-down.svg')"></i></summary><div class="body">本版在隔离环境验证了追加任务、重启和分叉恢复。三端此前已用真实模型审查过示例文档。原生 Desktop 窗口的真人翻页仍未验证。</div></details>
+ <details class="faq" ><summary>哪些行为经过验证？<i aria-hidden="true" class="ic" style="--symbol:url('assets/chevron-down.svg')"></i></summary><div class="body">Codex native.38 在新进程中验证了工作流与待办恢复。三端此前已用真实模型审查过示例文档。原生 Desktop 窗口的真人翻页仍未验证。</div></details>
  </div></div></section>
  <section class="shell rel split" id="history"><div><div class="kicker">近期发布</div><h2>版本记录</h2>
  <a class="more" href="guide.html#history">查看完整历史 <i aria-hidden="true" class="ic" style="--symbol:url('assets/arrow-right.svg')"></i></a></div><div><details class="faq" ><summary><span class="past"><code>native.36</code><span>单独取消一项要求，保留其他进度</span></span><i aria-hidden="true" class="ic" style="--symbol:url('assets/chevron-down.svg')"></i></summary><div class="body">
