@@ -1,14 +1,14 @@
 {
-  "version": "0.1.0-native.38+codex.20261225103700",
-  "sha256": "7ecb6d0940282e0afa9ad7219b1725b53065bd85c72213855f2cc419862762be",
+  "version": "0.1.0-native.39+codex.20261226114700",
+  "sha256": "6d78d8aa0155fe599f8f89cc68b9ed2cc054b5c45063622da6ecab220dfb7607",
   "artifacts": {
     "claude": {
-      "version": "0.1.15",
-      "sha256": "5f83f3333de610fb900c010064e30d765e97d31e092064aa96f71d5a436d818c"
+      "version": "0.1.16",
+      "sha256": "ec2b88bfb6f89826ab0e07c21a0c0bfcd5fe367d10c4e0c0c80105329e1c2772"
     },
     "devin": {
-      "version": "0.1.16+devin.20261213",
-      "sha256": "998b3b27a06b7ffad2ffbe2f9e08607b33b45738053d95a3aaaf8fc86e9dc959"
+      "version": "0.1.17+devin.20261226",
+      "sha256": "ce1120521c998a22cf1c019a2ba45d1250e50dd4784015319116879c3bb8d367"
     }
   }
 }
