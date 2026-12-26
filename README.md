@@ -44,17 +44,17 @@
 
 | 工具 | 版本 | 下载和说明 |
 | --- | --- | --- |
-| Codex | `0.1.0-native.37+codex.20261213134500` | [ZIP · SHA-256 · 安装](https://ww880412.github.io/matt-pocock-guide/releases.html?host=codex) |
+| Codex | `0.1.0-native.38+codex.20261225103700` | [ZIP · SHA-256 · 安装](https://ww880412.github.io/matt-pocock-guide/releases.html?host=codex) |
 | Claude Code | `0.1.15` | [ZIP · SHA-256 · 安装](https://ww880412.github.io/matt-pocock-guide/releases.html?host=claude) |
 | Devin CLI | `0.1.16+devin.20261213` | [ZIP · SHA-256 · 安装](https://ww880412.github.io/matt-pocock-guide/releases.html?host=devin) |
 
-三个包均含 Task State SDK 0.6.6 和 44 项能力。请准备好 Node.js 和可用的宿主账号。Devin 问答需要交互终端，Codex 同时只启用一个变体。
+Codex 升级至 Task State SDK 0.7.0，新会话使用 SQLite，旧会话沿用原日志。Claude Code 和 Devin CLI 保持 SDK 0.6.6。三端各有 44 项能力。请准备好 Node.js 和可用的宿主账号。Devin 问答需要交互终端，Codex 同时只启用一个变体。
 
 1. 先看[本地数据与退出方式](https://ww880412.github.io/matt-pocock-guide/guide.html#control)，校验 ZIP，检查清单、MCP 和 hooks。升级前备份状态并退出旧进程。
 2. 从上表选择工具，按对应步骤安装并单独确认信任。在新会话中核对实际加载路径与版本，只有 `status` 响应还无法判断升级是否成功。
 3. 试一次[追加任务和恢复原会话](https://ww880412.github.io/matt-pocock-guide/guide.html#first-task)。离开前确认两项要求都已登记，重开原会话后检查哪些还缺证据。
 
-## 版本说明 · 2026-12-13
+## 版本说明 · 2026-12-25
 
 本版会[逐项核对追加任务](https://ww880412.github.io/matt-pocock-guide/releases.html#changes)。仅在证据中提到任务编号，任务仍保留在待办里。用 status 查看待核对项。原生 Desktop 窗口的真人翻页仍未验证。
 

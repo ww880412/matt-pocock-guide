@@ -13,19 +13,19 @@
   <a href="#install" class="btn mini"><i aria-hidden="true" class="ic" style="--symbol:url('assets/book-open.svg')"></i>Install</a>
   </div></div></header><main id="main">
  <div class="shell rel">
- <section class="reltop"><div><div class="kicker">LATEST RELEASE<span>2026.12.13</span></div>
+ <section class="reltop"><div><div class="kicker">LATEST RELEASE<span>2026.12.25</span></div>
  <h1>Downloads & releases</h1>
  <p>Check each added task before marking work complete. <a class="more" href="#changes">Release notes <i aria-hidden="true" class="ic" style="--symbol:url('assets/arrow-right.svg')"></i></a></p></div><img class="art" alt="" fetchpriority="high" width="1020" height="378" src="assets/parcel.webp"></section>
  <section class="get" aria-label="Choose a host">
  <nav class="switch" aria-label="Plugin downloads"><a class="pick" href="releases.en.html?host=codex" data-choice="codex" aria-current="true"><img src="assets/codex.svg" alt="" width="24" height="24">Codex</a><a class="pick" href="releases.en.html?host=claude" data-choice="claude" aria-current="false"><img src="assets/claude.svg" alt="" width="24" height="24">Claude Code</a><a class="pick" href="releases.en.html?host=devin" data-choice="devin" aria-current="false"><img src="assets/devin.svg" alt="" width="24" height="24">Devin CLI</a></nav>
  <div aria-live="polite"><div data-host="codex"><div class="downloadbox">
-  <div class="fileline"><div class="filelabel"><i aria-hidden="true" class="ic" style="--symbol:url('assets/file-archive.svg')"></i><div><h2>matt-pocock-codex.zip</h2><code>0.1.0-native.37+codex.20261213134500</code></div></div>
-  <a class="btn blue" href="downloads/matt-pocock-codex.zip" download="matt-pocock-codex.zip"><i aria-hidden="true" class="ic" style="--symbol:url('assets/download.svg')"></i>Download Codex ZIP <span>1.19 MB</span></a></div>
+  <div class="fileline"><div class="filelabel"><i aria-hidden="true" class="ic" style="--symbol:url('assets/file-archive.svg')"></i><div><h2>matt-pocock-codex.zip</h2><code>0.1.0-native.38+codex.20261225103700</code></div></div>
+  <a class="btn blue" href="downloads/matt-pocock-codex.zip" download="matt-pocock-codex.zip"><i aria-hidden="true" class="ic" style="--symbol:url('assets/download.svg')"></i>Download Codex ZIP <span>1.20 MB</span></a></div>
   <p class="summary">For Codex Desktop with native question cards. <a href="#install">Installation steps<i aria-hidden="true" class="ic" style="--symbol:url('assets/arrow-right.svg')"></i></a></p>
-  <div class="checkarea"><div class="digest"><span>SHA-256</span><code>f936ffb5b798fb3c2e3ec9eca7f2e0d7d56d2392f3b954747d42ba2aabc8c7dc</code><button type="button" data-clip class="clip" aria-label="Copy SHA-256"><i aria-hidden="true" class="ic" style="--symbol:url('assets/copy.svg')"></i></button>
+  <div class="checkarea"><div class="digest"><span>SHA-256</span><code>7ecb6d0940282e0afa9ad7219b1725b53065bd85c72213855f2cc419862762be</code><button type="button" data-clip class="clip" aria-label="Copy SHA-256"><i aria-hidden="true" class="ic" style="--symbol:url('assets/copy.svg')"></i></button>
   <a href="downloads/matt-pocock-codex.zip.sha256" download="matt-pocock-codex.zip.sha256">Checksum file <i aria-hidden="true" class="ic" style="--symbol:url('assets/download.svg')"></i></a></div>
   <div class="checker"><input type="file" id="file-codex" hidden>
-  <button type="button" data-check="codex" data-bytes="1188460" class="verify" ><i aria-hidden="true" class="ic" style="--symbol:url('assets/shield-check.svg')"></i>Verify local ZIP</button>
+  <button type="button" data-check="codex" data-bytes="1202718" class="verify" ><i aria-hidden="true" class="ic" style="--symbol:url('assets/shield-check.svg')"></i>Verify local ZIP</button>
   <span role="status">Computed in this browser. No file upload.</span></div></div>
   </div></div><div data-host="claude" hidden><div class="downloadbox">
   <div class="fileline"><div class="filelabel"><i aria-hidden="true" class="ic" style="--symbol:url('assets/file-archive.svg')"></i><div><h2>matt-pocock-claude.zip</h2><code>0.1.15</code></div></div>
@@ -55,8 +55,8 @@
  </li>
  <li><h3>Check the running version</h3>
  <p>Quit and reopen Codex. Match the enabled source, both trusted hook paths and the running MCP launch path to the same version directory. Read its .codex-plugin/plugin.json. Neither a ZIP, an installed folder nor status alone identifies the running version.</p>
- <div class="version-test" data-version="0.1.0-native.37+codex.20261213134500">
- <p>Expected <code>0.1.0-native.37+codex.20261213134500</code></p>
+ <div class="version-test" data-version="0.1.0-native.38+codex.20261225103700">
+ <p>Expected <code>0.1.0-native.38+codex.20261225103700</code></p>
  <label><input type="checkbox" data-answer> A fresh session responded</label>
  <label>Version verified from the running process<input type="text" autocomplete="off" spellcheck="false" placeholder="Leave blank if unknown"></label>
  <p role="status">Running version unconfirmed</p>
@@ -95,15 +95,15 @@
  <a class="more" href="guide.en.html#first-task">Try your first task after checking <i aria-hidden="true" class="ic" style="--symbol:url('assets/arrow-right.svg')"></i></a>
  <a class="more" href="guide.en.html#devin">Devin CLI guide <i aria-hidden="true" class="ic" style="--symbol:url('assets/arrow-right.svg')"></i></a></li></ol></div></div></section>
  </div>
- <section id="changes" class="wash"><div class="shell rel split"><div><div class="kicker">RELEASE NOTES</div><div class="release-version"><span data-tool>Codex</span><div data-host="codex"><code>0.1.0-native.37+codex.20261213134500</code></div><div data-host="claude" hidden><code>0.1.15</code></div><div data-host="devin" hidden><code>0.1.16+devin.20261213</code></div></div><p>2026.12.13</p></div>
- <div class="notes"><h3>Check each added task</h3>
+ <section id="changes" class="wash"><div class="shell rel split"><div><div class="kicker">RELEASE NOTES</div><div class="release-version"><span data-tool>Codex</span><div data-host="codex"><code>0.1.0-native.38+codex.20261225103700</code></div><div data-host="claude" hidden><code>0.1.15</code></div><div data-host="devin" hidden><code>0.1.16+devin.20261213</code></div></div><p>2026.12.25</p></div>
+ <div class="notes"><div data-host="codex"><h3>New sessions use SQLite</h3><p>Codex native.38 uses Task State SDK 0.7.0 to read history on demand. Existing sessions keep their format. Stop old processes and back up before upgrading. Roll back with a separate pre-upgrade backup.</p></div><div data-host="claude" hidden><p>This host retains its existing package and SDK 0.6.6.</p></div><div data-host="devin" hidden><p>This host retains its existing package and SDK 0.6.6.</p></div><h3>Check each added task</h3>
  <p>Mentioning a task ID in evidence leaves it pending. Use status to see outstanding tasks. The assistant must register new work or explain which satisfied requirement covers each task.</p>
  <h3>Fewer repeated reads and less detail in error logs</h3>
  <p>Codex avoids repeated reads for synchronous questions. Transport errors are logged by category without exception text.</p>
  <h3>How to cancel one requirement</h3>
  <p>Resolve pending questions first. Replace user docs with the exact requirement ID.</p>
  <div data-host="codex"><div class="code"><code>$matt-pocock cancel-requirement user docs</code><button type="button" data-clip class="clip" ><i aria-hidden="true" class="ic" style="--symbol:url('assets/copy.svg')"></i><span>Copy</span></button></div></div><div data-host="claude" hidden><div class="code"><code>/matt-pocock:matt-pocock cancel-requirement user docs</code><button type="button" data-clip class="clip" ><i aria-hidden="true" class="ic" style="--symbol:url('assets/copy.svg')"></i><span>Copy</span></button></div></div><div data-host="devin" hidden><div class="code"><code>/matt-pocock:matt-pocock cancel-requirement user docs</code><button type="button" data-clip class="clip" ><i aria-hidden="true" class="ic" style="--symbol:url('assets/copy.svg')"></i><span>Copy</span></button></div></div>
- <details class="faq" ><summary>What has been checked?<i aria-hidden="true" class="ic" style="--symbol:url('assets/chevron-down.svg')"></i></summary><div class="body">Isolated tests for this release cover added tasks, restarts and forked sessions. Earlier releases used real models on all three hosts to review sample docs. Pagination in the native Desktop window still awaits user verification.</div></details>
+ <details class="faq" ><summary>What has been checked?<i aria-hidden="true" class="ic" style="--symbol:url('assets/chevron-down.svg')"></i></summary><div class="body">A fresh Codex process resumed workflow and pending tasks with native.38. Earlier releases used real models on all three hosts to review sample docs. Pagination in the native Desktop window still awaits user verification.</div></details>
  </div></div></section>
  <section class="shell rel split" id="history"><div><div class="kicker">PREVIOUS RELEASES</div><h2>Changelog</h2>
  <a class="more" href="guide.en.html#history">View full history <i aria-hidden="true" class="ic" style="--symbol:url('assets/arrow-right.svg')"></i></a></div><div><details class="faq" ><summary><span class="past"><code>native.36</code><span>Cancel one requirement and keep the rest of your progress</span></span><i aria-hidden="true" class="ic" style="--symbol:url('assets/chevron-down.svg')"></i></summary><div class="body">

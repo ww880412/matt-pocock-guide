@@ -35,9 +35,9 @@
       <h1>Pick up where you left off</h1>
       <p class="intro">Check an installation guide, add a requirement partway through and come back to the original session. See what is done and what still needs evidence.</p>
       <p class="guide-shortcuts"><a href="#control">Review data use before enabling</a> · <a href="#first-task">Start your first task</a> · <a href="#reference">Find a command</a> · <a href="#updates">Read upgrade notes</a></p>
-      <div class="article-meta"><span>Released: Codex Desktop · native.37</span> <span>Updated: 2026-12-13</span></div>
+      <div class="article-meta"><span>Released: Codex Desktop · native.38</span> <span>Updated: 2026-12-25</span></div>
 
-      <p class="section-note">Installation and daily operations cover the 44 capabilities in Codex native.37. For whole-spec implementation and read-only retrospectives, see <a href="#upstream-candidate">New capabilities</a>. </p>
+      <p class="section-note">Installation and daily operations cover the 44 capabilities in Codex native.38. For whole-spec implementation and read-only retrospectives, see <a href="#upstream-candidate">New capabilities</a>. </p>
 
       <section id="control"><h2>Before enabling Matt, review what it records</h2>
         <p><strong>Even an ordinary message outside a workflow can leave a local record.</strong> On all three hosts, <code>SessionStart</code> reads session and project information. <code>UserPromptSubmit</code> reads your input to recognize commands. The hooks can write a path index, session metadata and state markers, then return context to the host.</p>
@@ -71,7 +71,7 @@
       </section>
 
       <section id="hosts"><h2>Check your host and available version first</h2>
-        <p>The same task core supports Codex, Claude Code, and Devin CLI. Current public downloads are <strong>Codex native.37 · 44 capabilities</strong>, <strong>Devin 0.1.16+devin.20261213 · 44 capabilities</strong> and <strong>Claude Code 0.1.15 · 44 capabilities</strong>. The Codex instructions below do not automatically apply to other hosts.</p>
+        <p>The same task core supports Codex, Claude Code, and Devin CLI. Current public downloads are <strong>Codex native.38 · 44 capabilities</strong>, <strong>Devin 0.1.16+devin.20261213 · 44 capabilities</strong> and <strong>Claude Code 0.1.15 · 44 capabilities</strong>. The Codex instructions below do not automatically apply to other hosts.</p>
         <p>Prepare a working host account, Node.js and a test project. Read the <a href="#control">data and exit instructions</a> and check SHA256SUMS, the manifest, MCP and hooks before deciding whether to install.</p>
         <p>The published releases on all three hosts have run a sample document review with a model. This interruption, resume and exit exercise still needs hands-on validation on each host. Enable only one Codex variant, native or legacy MCP. Native Desktop card display still needs direct confirmation.</p>
         <h3 id="devin">Devin CLI: separate package with TTY interaction</h3>
@@ -325,8 +325,9 @@ codex plugin add matt-pocock@matt-pocock-team</code></pre></div>
 
       <section id="updates"><h2>Release changes and upgrades</h2>
         <div class="release-current">
-          <p class="release-meta"><span class="release-flag-tag">Current release</span> <span>2026-12-13 · Codex native.37 / Claude Code 0.1.15 / Devin 0.1.16+devin.20261213</span></p>
+          <p class="release-meta"><span class="release-flag-tag">Current release</span> <span>2026-12-25 · Codex native.38 / Claude Code 0.1.15 / Devin 0.1.16+devin.20261213</span></p>
           <h3>Check each added task before marking work complete</h3>
+          <p>New Codex sessions use Task State SDK 0.7.0 and SQLite. Existing sessions keep their journals. Back up and exit older processes before upgrading. Use an isolated pre-upgrade backup for rollback.</p>
           <p>A task stays pending if its ID only appears in evidence. Use status to see which tasks still need review.</p>
           <p>When a completed requirement covers an added task, the assistant must identify the requirement and explain why. New work still needs a new requirement.</p>
           <p>Codex reads less repeated data for synchronous questions. Transport failures are logged by category without exception text.</p>
