@@ -44,19 +44,19 @@ The [architecture page](https://ww880412.github.io/matt-pocock-guide/architectur
 
 | Host | Version | Package and instructions |
 | --- | --- | --- |
-| Codex | `0.1.0-native.39+codex.20261226114700` | [ZIP · SHA-256 · Setup](https://ww880412.github.io/matt-pocock-guide/releases.en.html?host=codex) |
-| Claude Code | `0.1.16` | [ZIP · SHA-256 · Setup](https://ww880412.github.io/matt-pocock-guide/releases.en.html?host=claude) |
-| Devin CLI | `0.1.17+devin.20261226` | [ZIP · SHA-256 · Setup](https://ww880412.github.io/matt-pocock-guide/releases.en.html?host=devin) |
+| Codex | `0.1.0-native.40+codex.20261227014500` | [ZIP · SHA-256 · Setup](https://ww880412.github.io/matt-pocock-guide/releases.en.html?host=codex) |
+| Claude Code | `0.1.17` | [ZIP · SHA-256 · Setup](https://ww880412.github.io/matt-pocock-guide/releases.en.html?host=claude) |
+| Devin CLI | `0.1.18+devin.20261227` | [ZIP · SHA-256 · Setup](https://ww880412.github.io/matt-pocock-guide/releases.en.html?host=devin) |
 
-All three packages include Task State SDK 0.7.0. Save progress and back up your state before updating. All three packages offer 44 capabilities. You need Node.js and a working host account. Devin questions require an interactive TTY. Use one Codex variant at a time.
+All three packages include Task State SDK 0.7.1. Save progress and back up your state before updating. All three packages offer 44 capabilities. You need Node.js and a working host account. Devin questions require an interactive TTY. Use one Codex variant at a time.
 
 1. Review [local data and removal](https://ww880412.github.io/matt-pocock-guide/guide.en.html#control). Verify the ZIP and inspect its manifest, MCP and hooks. Back up state and stop old processes before an upgrade.
 2. Choose your host above. Follow its installation steps and review trust separately. In a new session, verify the active path and version. A response to `status` alone does not identify the loaded release.
 3. Try [adding and resuming a requirement](https://ww880412.github.io/matt-pocock-guide/guide.en.html#first-task). Check both IDs before leaving. Return to the same session to see what still needs evidence.
 
-## Release notes · 2026-12-26
+## Release notes · 2026-12-27
 
-[All three packages](https://ww880412.github.io/matt-pocock-guide/releases.en.html#changes) now cover all task commits in review, protect saved wizard values and support the ea alias. Pagination in the native Desktop window still awaits user verification.
+[All three packages](https://ww880412.github.io/matt-pocock-guide/releases.en.html#changes) include SDK 0.7.1. Codex can rebuild an index from a verified legacy journal and identifies missing node:sqlite support. Pagination in the native Desktop window still awaits user verification.
 
 ## Credits
 
