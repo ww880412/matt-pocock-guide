@@ -35,9 +35,9 @@
       <h1>Pick up where you left off</h1>
       <p class="intro">Check an installation guide, add a requirement partway through and come back to the original session. See what is done and what still needs evidence.</p>
       <p class="guide-shortcuts"><a href="#control">Review data use before enabling</a> · <a href="#first-task">Start your first task</a> · <a href="#reference">Find a command</a> · <a href="#updates">Read upgrade notes</a></p>
-      <div class="article-meta"><span>Released: Codex Desktop · native.39</span> <span>Updated: 2026-12-26</span></div>
+      <div class="article-meta"><span>Released: Codex Desktop · native.40</span> <span>Updated: 2026-12-27</span></div>
 
-      <p class="section-note">Installation and daily operations cover the 44 capabilities in Codex native.39. For whole-spec implementation and read-only retrospectives, see <a href="#upstream-candidate">New capabilities</a>. </p>
+      <p class="section-note">Installation and daily operations cover the 44 capabilities in Codex native.40. For whole-spec implementation and read-only retrospectives, see <a href="#upstream-candidate">New capabilities</a>. </p>
 
       <section id="control"><h2>Before enabling Matt, review what it records</h2>
         <p><strong>Even an ordinary message outside a workflow can leave a local record.</strong> On all three hosts, <code>SessionStart</code> reads session and project information. <code>UserPromptSubmit</code> reads your input to recognize commands. The hooks can write a path index, session metadata and state markers, then return context to the host.</p>
@@ -63,7 +63,7 @@
           <ol>
             <li>Quit all hosts and plugin processes using this root. Confirm the actual path. Copy the whole tree to private storage with paths intact and compare the file list and contents. A backup can include multiple projects. Keep it private.</li>
             <li>In <code>host/index/sessionId</code> match the exact project path in <code>projectDir</code> to find all related sessions. Verify each <code>projectId</code> and <code>sessionId</code>. Substitute codex, claude or devin for host and use the actual IDs.</li>
-            <li>Once ownership is clear, move <code>host/projectId</code> and the matching index files outside the root, preserving their layout. The directory includes <code>sessionId.jsonl</code> with events and receipts, metadata, markers and possible quarantined files. Also check <code>host/index/corrupt</code> and <code>devin/calls</code> and move only verified matches. Stop at unknown files, links or locks. Keep shared logs and other projects intact.</li>
+            <li>Once ownership is clear, move <code>host/projectId</code> and the matching index files outside the root, preserving their layout. The directory includes <code>sessionId.sqlite</code> or <code>sessionId.jsonl</code> with events and receipts, metadata, markers and possible quarantined files. Also check <code>host/index/corrupt</code> and <code>devin/calls</code> and move only verified matches. Stop at unknown files, links or locks. Keep shared logs and other projects intact.</li>
             <li>Check that the target indexes and receipts are gone and other projects are intact. If Matt is still enabled, try resuming another project. To restore, stop all related processes. Return the project and matching indexes from one backup to vacant paths. Recheck the original session with a matching version. Keep newer records separate to avoid overwriting them.</li>
           </ol>
           <p>Discard moved copies and obsolete backups only when you can give up recovery. Check host history, forks and other backups separately. Reopening the project can create new records.</p>
@@ -71,21 +71,21 @@
       </section>
 
       <section id="hosts"><h2>Check your host and available version first</h2>
-        <p>The same task core supports Codex, Claude Code, and Devin CLI. Current public downloads are <strong>Codex native.39 · 44 capabilities</strong>, <strong>Devin 0.1.17+devin.20261226 · 44 capabilities</strong> and <strong>Claude Code 0.1.16 · 44 capabilities</strong>. The Codex instructions below do not automatically apply to other hosts.</p>
+        <p>The same task core supports Codex, Claude Code, and Devin CLI. Current public downloads are <strong>Codex native.40 · 44 capabilities</strong>, <strong>Devin 0.1.18+devin.20261227 · 44 capabilities</strong> and <strong>Claude Code 0.1.17 · 44 capabilities</strong>. The Codex instructions below do not automatically apply to other hosts.</p>
         <p>Prepare a working host account, Node.js and a test project. Read the <a href="#control">data and exit instructions</a> and check SHA256SUMS, the manifest, MCP and hooks before deciding whether to install.</p>
         <p>The published releases on all three hosts have run a sample document review with a model. This interruption, resume and exit exercise still needs hands-on validation on each host. Enable only one Codex variant, native or legacy MCP. Native Desktop card display still needs direct confirmation.</p>
         <h3 id="devin">Devin CLI: separate package with TTY interaction</h3>
         <p>Read about <a href="#control">data and access</a> first. Use a signed-in Devin CLI, Node.js and a TTY.</p>
         <p>Earlier Devin CLI checks covered workflows, menus, choices, custom answers, recovery after Esc, optional questions, timeouts and session resume.</p>
         <p><strong>Interactive questions use a TTY terminal.</strong> The tested ACP/print path has no answer channel: native questions cancel automatically without a business answer, so it cannot validate interaction. Bounded real-host scenarios covered content redelivery after compaction, stale-lock recovery, and interruption recovery at two exact answer-submission boundaries. Trusted-session validation may reject the first automatic replay; a new invocation can recover the result without duplicate receipts. Cross-device identity and human interaction remain unverified; these samples do not cover every recovery path.</p>
-        <p><a href="downloads/matt-pocock-devin.zip" download="matt-pocock-devin.zip">Download Devin 0.1.17+devin.20261226 · ZIP</a>, extract to a stable directory, then follow the bundled README to verify checksums, MCP, and hooks before installing. This version includes 44 capabilities, implement-spec / retro, and full ask-matt capability consultation. When upgrading an older local candidate, save its source path and session state first; preserve user changes.</p>
+        <p><a href="downloads/matt-pocock-devin.zip" download="matt-pocock-devin.zip">Download Devin 0.1.18+devin.20261227 · ZIP</a>, extract to a stable directory, then follow the bundled README to verify checksums, MCP, and hooks before installing. This version includes 44 capabilities, implement-spec / retro, and full ask-matt capability consultation. When upgrading an older local candidate, save its source path and session state first; preserve user changes.</p>
         <pre><code>devin plugins info matt-pocock</code></pre>
         <p>If already installed, record the source and keep the previous package and session state. Install only after resolving conflicts and reviewing access.</p>
         <p>In a macOS or Linux terminal, enter the extracted folder <code>matt-pocock-devin</code></p><pre><code>devin plugins install --local "$PWD/plugins/matt-pocock"</code></pre>
         <p>After approving trust, start a new Devin TTY session and enter <code>/matt-pocock:matt-pocock</code>. Existing tasks do not switch packages automatically. The bundled guide is a build-time snapshot; this website carries the latest distribution status.</p>
-        <h3 id="claude">Claude Code: standalone 0.1.16 package</h3>
+        <h3 id="claude">Claude Code: standalone 0.1.17 package</h3>
         <p>Read about <a href="#control">data and access</a> first. Use a signed-in Claude Code and Node.js.</p>
-        <p><a href="downloads/matt-pocock-claude.zip" download="matt-pocock-claude.zip">Download Claude Code 0.1.16 · ZIP</a>, extract to a stable directory, and verify files against the bundled README and SHA256SUMS. The package contains no account or user configuration; use your existing Claude login.</p>
+        <p><a href="downloads/matt-pocock-claude.zip" download="matt-pocock-claude.zip">Download Claude Code 0.1.17 · ZIP</a>, extract to a stable directory, and verify files against the bundled README and SHA256SUMS. The package contains no account or user configuration; use your existing Claude login.</p>
         <p>In a macOS or Linux terminal, enter the extracted folder <code>matt-pocock-claude</code></p><pre><code>claude --plugin-dir "$PWD/plugins/matt-pocock"</code></pre>
         <p>Check the requested permissions and approve only if you agree. In a new session, enter <code>/matt-pocock:matt-pocock</code>. Keep the old package and session state when upgrading a candidate, and preserve user changes. Existing sessions do not hot-update automatically.</p>
         <p>On either CLI, send <code>/matt-pocock:matt-pocock status</code> to check status, then try <a href="#first-task">interrupting and resuming a task</a>. </p>
@@ -94,7 +94,7 @@
       </section>
 
       <section id="before"><h2>Install and enable</h2>
-        <p>Read about <a href="#control">data, backups and revocation</a> first. Check your Codex login, Node.js and the plugin source. Enable only one Codex variant.</p>
+        <p>Read about <a href="#control">data, backups and revocation</a> first. Check your Codex login and plugin source. Use Node.js with built-in <code>node:sqlite</code> enabled (tested on 24.13.0). Enable only one Codex variant.</p>
         <p>This plugin connects Matt Pocock methods into resumable workflows and integrates Codex native questions. For suitable use cases, see <a href="index.en.html#comparison">Two ways to use it</a>; the instructions below target Codex Desktop.</p>
         <p><a class="button primary" href="downloads/matt-pocock-codex.zip" download="matt-pocock-codex.zip">Download Codex plugin · ZIP <span aria-hidden="true">↓</span></a></p>
         <ol>
@@ -325,11 +325,11 @@ codex plugin add matt-pocock@matt-pocock-team</code></pre></div>
 
       <section id="updates"><h2>Release changes and upgrades</h2>
         <div class="release-current">
-          <p class="release-meta"><span class="release-flag-tag">Current release</span> <span>2026-12-26 · Codex native.39 / Claude Code 0.1.16 / Devin 0.1.17+devin.20261226</span></p>
-          <h3>Review the entire task and preserve saved settings</h3>
-          <p>Code review covers every commit in the task. Commit only the changes for this task and leave unrelated work staged.</p>
-          <p>The wizard asks again when it cannot safely read a saved value. Interrupted input leaves the original file intact.</p>
-          <p>Use ea to call chief-of-staff. Shorter idle prompts still give access to all 44 capabilities.</p>
+          <p class="release-meta"><span class="release-flag-tag">Current release</span> <span>2026-12-27 · Codex native.40 / Claude Code 0.1.17 / Devin 0.1.18+devin.20261227</span></p>
+          <h3>Recover older Codex sessions with damaged indexes</h3>
+          <p>When an index is missing or damaged, Codex verifies the full JSONL journal before rebuilding the index.</p>
+          <p>The original journal stays in place. If both SQLite and JSONL exist for the same session, the plugin stops writing.</p>
+          <p>When creating or reopening a SQLite session, the plugin explains how to enable SQLite if it is unavailable in Node.js.</p>
         </div>
 
         <h3 id="upgrade">How to update</h3>

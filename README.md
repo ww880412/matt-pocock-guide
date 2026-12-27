@@ -44,19 +44,19 @@
 
 | 工具 | 版本 | 下载和说明 |
 | --- | --- | --- |
-| Codex | `0.1.0-native.39+codex.20261226114700` | [ZIP · SHA-256 · 安装](https://ww880412.github.io/matt-pocock-guide/releases.html?host=codex) |
-| Claude Code | `0.1.16` | [ZIP · SHA-256 · 安装](https://ww880412.github.io/matt-pocock-guide/releases.html?host=claude) |
-| Devin CLI | `0.1.17+devin.20261226` | [ZIP · SHA-256 · 安装](https://ww880412.github.io/matt-pocock-guide/releases.html?host=devin) |
+| Codex | `0.1.0-native.40+codex.20261227014500` | [ZIP · SHA-256 · 安装](https://ww880412.github.io/matt-pocock-guide/releases.html?host=codex) |
+| Claude Code | `0.1.17` | [ZIP · SHA-256 · 安装](https://ww880412.github.io/matt-pocock-guide/releases.html?host=claude) |
+| Devin CLI | `0.1.18+devin.20261227` | [ZIP · SHA-256 · 安装](https://ww880412.github.io/matt-pocock-guide/releases.html?host=devin) |
 
-三端随包提供 Task State SDK 0.7.0。升级前请保存进度并备份状态。三端各有 44 项能力。请准备好 Node.js 和可用的宿主账号。Devin 问答需要交互终端，Codex 同时只启用一个变体。
+三端随包提供 Task State SDK 0.7.1。升级前请保存进度并备份状态。三端各有 44 项能力。请准备好 Node.js 和可用的宿主账号。Devin 问答需要交互终端，Codex 同时只启用一个变体。
 
 1. 先看[本地数据与退出方式](https://ww880412.github.io/matt-pocock-guide/guide.html#control)，校验 ZIP，检查清单、MCP 和 hooks。升级前备份状态并退出旧进程。
 2. 从上表选择工具，按对应步骤安装并单独确认信任。在新会话中核对实际加载路径与版本，只有 `status` 响应还无法判断升级是否成功。
 3. 试一次[追加任务和恢复原会话](https://ww880412.github.io/matt-pocock-guide/guide.html#first-task)。离开前确认两项要求都已登记，重开原会话后检查哪些还缺证据。
 
-## 版本说明 · 2026-12-26
+## 版本说明 · 2026-12-27
 
-[三端更新](https://ww880412.github.io/matt-pocock-guide/releases.html#changes)覆盖整项任务的代码评审、配置向导旧值保护和 ea 别名。原生 Desktop 窗口的真人翻页仍未验证。
+[三端更新](https://ww880412.github.io/matt-pocock-guide/releases.html#changes)包含 SDK 0.7.1。Codex 可从完整旧日志重建索引，并在缺少 node:sqlite 时提示如何处理。原生 Desktop 窗口的真人翻页仍未验证。
 
 ## 方法与来源
 
