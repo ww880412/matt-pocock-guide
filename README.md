@@ -44,9 +44,9 @@
 
 | 工具 | 版本 | 下载和说明 |
 | --- | --- | --- |
-| Codex | `0.1.0-native.40+codex.20261227014500` | [ZIP · SHA-256 · 安装](https://ww880412.github.io/matt-pocock-guide/releases.html?host=codex) |
-| Claude Code | `0.1.17` | [ZIP · SHA-256 · 安装](https://ww880412.github.io/matt-pocock-guide/releases.html?host=claude) |
-| Devin CLI | `0.1.18+devin.20261227` | [ZIP · SHA-256 · 安装](https://ww880412.github.io/matt-pocock-guide/releases.html?host=devin) |
+| Codex | `0.1.0-native.41+codex.20261227053000` | [ZIP · SHA-256 · 安装](https://ww880412.github.io/matt-pocock-guide/releases.html?host=codex) |
+| Claude Code | `0.1.18` | [ZIP · SHA-256 · 安装](https://ww880412.github.io/matt-pocock-guide/releases.html?host=claude) |
+| Devin CLI | `0.1.19+devin.20261227` | [ZIP · SHA-256 · 安装](https://ww880412.github.io/matt-pocock-guide/releases.html?host=devin) |
 
 三端随包提供 Task State SDK 0.7.1。升级前请保存进度并备份状态。三端各有 44 项能力。请准备好 Node.js 和可用的宿主账号。Devin 问答需要交互终端，Codex 同时只启用一个变体。
 
@@ -56,7 +56,7 @@
 
 ## 版本说明 · 2026-12-27
 
-[三端更新](https://ww880412.github.io/matt-pocock-guide/releases.html#changes)包含 SDK 0.7.1。Codex 可从完整旧日志重建索引，并在缺少 node:sqlite 时提示如何处理。原生 Desktop 窗口的真人翻页仍未验证。
+[三端更新](https://ww880412.github.io/matt-pocock-guide/releases.html#changes)包含 SDK 0.7.1。追加或合并任务后，菜单和状态会显示相同的待核对数量。原生 Desktop 窗口的真人翻页仍未验证。
 
 ## 方法与来源
 
