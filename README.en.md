@@ -44,9 +44,9 @@ The [architecture page](https://ww880412.github.io/matt-pocock-guide/architectur
 
 | Host | Version | Package and instructions |
 | --- | --- | --- |
-| Codex | `0.1.0-native.41+codex.20261227053000` | [ZIP · SHA-256 · Setup](https://ww880412.github.io/matt-pocock-guide/releases.en.html?host=codex) |
-| Claude Code | `0.1.18` | [ZIP · SHA-256 · Setup](https://ww880412.github.io/matt-pocock-guide/releases.en.html?host=claude) |
-| Devin CLI | `0.1.19+devin.20261227` | [ZIP · SHA-256 · Setup](https://ww880412.github.io/matt-pocock-guide/releases.en.html?host=devin) |
+| Codex | `0.1.0-native.42+codex.20270101022500` | [ZIP · SHA-256 · Setup](https://ww880412.github.io/matt-pocock-guide/releases.en.html?host=codex) |
+| Claude Code | `0.1.19` | [ZIP · SHA-256 · Setup](https://ww880412.github.io/matt-pocock-guide/releases.en.html?host=claude) |
+| Devin CLI | `0.1.20+devin.20270101` | [ZIP · SHA-256 · Setup](https://ww880412.github.io/matt-pocock-guide/releases.en.html?host=devin) |
 
 All three packages include Task State SDK 0.7.1. Save progress and back up your state before updating. All three packages offer 44 capabilities. You need Node.js and a working host account. Devin questions require an interactive TTY. Use one Codex variant at a time.
 
@@ -54,9 +54,9 @@ All three packages include Task State SDK 0.7.1. Save progress and back up your 
 2. Choose your host above. Follow its installation steps and review trust separately. In a new session, verify the active path and version. A response to `status` alone does not identify the loaded release.
 3. Try [adding and resuming a requirement](https://ww880412.github.io/matt-pocock-guide/guide.en.html#first-task). Check both IDs before leaving. Return to the same session to see what still needs evidence.
 
-## Release notes · 2026-12-27
+## Release notes · 2027-01-01
 
-[All three packages](https://ww880412.github.io/matt-pocock-guide/releases.en.html#changes) include SDK 0.7.1. After you add or merge tasks, the menu and status show the same number of pending checks. Pagination in the native Desktop window still awaits user verification.
+[All three packages](https://ww880412.github.io/matt-pocock-guide/releases.en.html#changes) include SDK 0.7.1. Run the test and confirm it fails for the expected reason before changing the code to make it pass. Pagination in the native Desktop window still awaits user verification.
 
 ## Credits
 
